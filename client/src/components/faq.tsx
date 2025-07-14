@@ -121,7 +121,7 @@ export function FAQ() {
                   rel="noopener noreferrer"
                   className="bg-ocean-600 hover:bg-ocean-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors duration-300"
                 >
-                  Contatta su WhatsApp
+                  Contattaci su WhatsApp
                 </a>
                 <a
                   href="mailto:info@casavacanzegiada.it"
