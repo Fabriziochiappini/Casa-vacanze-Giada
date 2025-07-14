@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero-section";
 import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DynamicBackground } from "@/components/dynamic-background";
 
 export default function HomePage() {
   return (
@@ -19,8 +20,9 @@ export default function HomePage() {
       <HeroSection />
 
       {/* Features Section */}
-      <div className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="py-20 animate-gradient-wave relative">
+        <DynamicBackground />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold text-gray-900 mb-4">Perché Scegliere Casa Vacanze Giada</h2>

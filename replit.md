@@ -4,6 +4,17 @@
 
 This is a full-stack web application for Casa Vacanze Giada, a holiday rental property in Reggio Calabria, Italy. The application serves as a modern, responsive website that showcases the property, provides information about services, and allows potential guests to contact the property owners through a contact form.
 
+## Recent Changes (July 2025)
+
+✓ Changed orange buttons to ocean blue color palette
+✓ Added floating WhatsApp button with animation
+✓ Modernized navigation menu with stylized button design
+✓ Added Privacy and Cookie Policy links in footer
+✓ Implemented cookie consent popup with ocean theme
+✓ Reorganized footer with copyright left, "Powered by WEBPROITALIA" right
+✓ Created dynamic gradient backgrounds with animated particles
+✓ Fixed HTML nesting validation errors
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

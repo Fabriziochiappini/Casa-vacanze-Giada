@@ -30,7 +30,7 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <div className="py-20 bg-gradient-to-br from-ocean-50 to-sky-50">
+    <div className="py-20 animate-gradient">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-16">
