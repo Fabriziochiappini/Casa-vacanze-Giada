@@ -37,16 +37,17 @@ export function Navigation() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-4">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <motion.span
-                  className={`px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 cursor-pointer ${
                     isActive(item.href)
-                      ? "text-ocean-600 border-b-2 border-ocean-500"
-                      : "text-gray-700 hover:text-ocean-600"
+                      ? "bg-ocean-600 text-white shadow-lg"
+                      : "text-gray-700 hover:bg-ocean-50 hover:text-ocean-600 bg-white/70 backdrop-blur-sm border border-gray-200"
                   }`}
-                  whileHover={{ y: -2 }}
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {item.label}
@@ -76,17 +77,18 @@ export function Navigation() {
               transition={{ duration: 0.3 }}
               className="md:hidden bg-white border-t overflow-hidden"
             >
-              <div className="px-2 pt-2 pb-3 space-y-1">
+              <div className="px-4 pt-4 pb-3 space-y-3">
                 {navItems.map((item) => (
                   <Link key={item.href} href={item.href}>
                     <motion.span
-                      className={`block px-3 py-2 text-base font-medium cursor-pointer ${
+                      className={`block px-4 py-3 text-base font-medium rounded-xl cursor-pointer transition-all duration-300 ${
                         isActive(item.href)
-                          ? "text-ocean-600 bg-ocean-50"
-                          : "text-gray-700 hover:text-ocean-600 hover:bg-gray-50"
+                          ? "bg-ocean-600 text-white shadow-lg"
+                          : "text-gray-700 hover:bg-ocean-50 hover:text-ocean-600 bg-gray-50"
                       }`}
                       onClick={() => setIsMenuOpen(false)}
-                      whileHover={{ x: 5 }}
+                      whileHover={{ scale: 1.02, x: 5 }}
+                      whileTap={{ scale: 0.98 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       {item.label}

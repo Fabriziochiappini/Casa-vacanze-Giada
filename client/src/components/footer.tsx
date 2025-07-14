@@ -25,10 +25,10 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Link Utili</h4>
             <ul className="space-y-2">
-              <li><Link href="/"><a className="text-ocean-200 hover:text-white transition-colors">Home</a></Link></li>
-              <li><Link href="/chi-siamo"><a className="text-ocean-200 hover:text-white transition-colors">Chi Siamo</a></Link></li>
-              <li><Link href="/servizi"><a className="text-ocean-200 hover:text-white transition-colors">Servizi</a></Link></li>
-              <li><Link href="/contatti"><a className="text-ocean-200 hover:text-white transition-colors">Contatti</a></Link></li>
+              <li><Link href="/"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Home</span></Link></li>
+              <li><Link href="/chi-siamo"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Chi Siamo</span></Link></li>
+              <li><Link href="/servizi"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Servizi</span></Link></li>
+              <li><Link href="/contatti"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Contatti</span></Link></li>
             </ul>
           </div>
           
@@ -55,9 +55,9 @@ export function Footer() {
         
         <div className="border-t border-ocean-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
-            <Link href="#"><a className="text-ocean-200 hover:text-white text-sm transition-colors">Privacy Policy</a></Link>
+            <Link href="#"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Privacy Policy</span></Link>
             <span className="text-ocean-800 hidden md:block">•</span>
-            <Link href="#"><a className="text-ocean-200 hover:text-white text-sm transition-colors">Cookie Policy</a></Link>
+            <Link href="#"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
             <p>&copy; 2024 Casa Vacanze Giada. Tutti i diritti riservati.</p>
