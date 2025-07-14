@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Building, Waves, Plane, Facebook, Instagram, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Building, Waves, Plane } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DynamicBackground } from "@/components/dynamic-background";
 
 
 export default function Contatti() {
@@ -25,8 +26,9 @@ export default function Contatti() {
         </div>
       </div>
 
-      <div className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="py-20 animate-gradient-wave relative">
+        <DynamicBackground />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold gradient-heading mb-4">Informazioni di Contatto</h2>
@@ -88,37 +90,7 @@ export default function Contatti() {
             </ScrollReveal>
           </div>
           
-          <ScrollReveal delay={0.5}>
-            <div className="bg-gradient-to-r from-ocean-50 to-jade-50 p-8 rounded-2xl text-center">
-              <h3 className="text-2xl font-bold gradient-heading mb-6">Seguici sui Social</h3>
-              <div className="flex justify-center space-x-6">
-                <motion.a 
-                  href="#" 
-                  className="bg-ocean-600 hover:bg-ocean-700 text-white w-14 h-14 rounded-full flex items-center justify-center transition-colors shadow-lg"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Facebook size={24} />
-                </motion.a>
-                <motion.a 
-                  href="#" 
-                  className="bg-ocean-600 hover:bg-ocean-700 text-white w-14 h-14 rounded-full flex items-center justify-center transition-colors shadow-lg"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Instagram size={24} />
-                </motion.a>
-                <motion.a 
-                  href="#" 
-                  className="bg-ocean-600 hover:bg-ocean-700 text-white w-14 h-14 rounded-full flex items-center justify-center transition-colors shadow-lg"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <MessageCircle size={24} />
-                </motion.a>
-              </div>
-            </div>
-          </ScrollReveal>
+
         </div>
       </div>
 
