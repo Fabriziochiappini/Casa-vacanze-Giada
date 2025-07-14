@@ -50,7 +50,7 @@ export function Navigation() {
                 <motion.span
                   className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${
                     isActive(item.href)
-                      ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg animate-gradient-wave"
+                      ? "nav-active-gradient text-white shadow-lg"
                       : "text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
                   }`}
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -100,7 +100,7 @@ export function Navigation() {
                     <motion.span
                       className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 ${
                         isActive(item.href)
-                          ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg animate-gradient-wave"
+                          ? "nav-active-gradient text-white shadow-lg"
                           : "text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50"
                       }`}
                       onClick={() => setIsMenuOpen(false)}

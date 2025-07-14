@@ -276,6 +276,17 @@
   animation: gradientShift 6s ease-in-out infinite;
 }
 
+.nav-active-gradient {
+  background: linear-gradient(135deg, 
+    var(--ocean-500), 
+    var(--jade-500), 
+    var(--ocean-600), 
+    var(--jade-400)
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
 .hover\:bg-coral-500:hover {
   background-color: var(--coral-500);
 }
