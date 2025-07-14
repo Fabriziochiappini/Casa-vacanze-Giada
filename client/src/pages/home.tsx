@@ -90,7 +90,7 @@ export default function HomePage() {
       <div className="py-20 bg-ocean-600">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <h2 className="text-4xl font-bold gradient-heading-white mb-6">Pronto per la Tua Vacanza da Sogno?</h2>
+            <h2 className="text-4xl font-bold text-white mb-6">Pronto per la Tua Vacanza da Sogno?</h2>
             <p className="text-xl text-ocean-100 mb-8">
               Prenota ora e scopri l'esperienza unica di Casa Vacanze Giada
             </p>
