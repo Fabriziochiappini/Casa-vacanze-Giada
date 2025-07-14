@@ -114,7 +114,7 @@ export default function ChiSiamo() {
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="bg-gradient-to-br from-ocean-500 to-jade-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
+                  className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
@@ -132,7 +132,7 @@ export default function ChiSiamo() {
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="bg-gradient-to-br from-ocean-500 to-jade-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
+                  className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
@@ -150,7 +150,7 @@ export default function ChiSiamo() {
                 transition={{ duration: 0.3 }}
               >
                 <motion.div 
-                  className="bg-gradient-to-br from-ocean-500 to-jade-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
+                  className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
@@ -193,7 +193,7 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Users className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Gestione & Accoglienza</h3>
@@ -209,7 +209,7 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Gem className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Pulizie & Manutenzione</h3>
@@ -225,7 +225,7 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Heart className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Concierge Service</h3>

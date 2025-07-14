@@ -16,6 +16,7 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Fixed HTML nesting validation errors
 ✓ Applied blue-to-jade gradient effect to all headings across the entire website
 ✓ Modernized "Chi Siamo" page with dynamic backgrounds, glassmorphism effects, and enhanced UX
+✓ Standardized all icon backgrounds to consistent blue (ocean-600) across the entire Chi Siamo page
 
 ## User Preferences
 
