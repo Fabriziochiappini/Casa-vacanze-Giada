@@ -22,17 +22,17 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 border-b border-gray-200/50 shadow-lg">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 border-b border-gray-200/30 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-4">
             <Link href="/">
               <motion.div 
-                className="flex items-center space-x-3 cursor-pointer"
+                className="flex items-center space-x-4 cursor-pointer"
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="w-10 h-10 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-2">
+                <div className="w-14 h-14 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-3">
                   <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
                 </div>
                 <div>
@@ -50,7 +50,7 @@ export function Navigation() {
                 <motion.span
                   className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${
                     isActive(item.href)
-                      ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg"
+                      ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg animate-gradient-wave"
                       : "text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
                   }`}
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -100,7 +100,7 @@ export function Navigation() {
                     <motion.span
                       className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 ${
                         isActive(item.href)
-                          ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg"
+                          ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg animate-gradient-wave"
                           : "text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50"
                       }`}
                       onClick={() => setIsMenuOpen(false)}

@@ -8,8 +8,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-2">
+            <div className="flex items-center space-x-4 mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-3">
                 <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
               </div>
               <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
