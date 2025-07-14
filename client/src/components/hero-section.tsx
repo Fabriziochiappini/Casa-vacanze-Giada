@@ -20,7 +20,7 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-black/30 backdrop-blur-sm rounded-3xl -z-10"></div>
         <div className="relative z-10 py-12 px-8">
         <motion.h1 
-          className="text-4xl md:text-6xl font-bold mb-6 gradient-heading-white"
+          className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-ocean-100 to-jade-200 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
