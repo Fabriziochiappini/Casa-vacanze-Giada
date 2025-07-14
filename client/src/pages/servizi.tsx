@@ -7,9 +7,7 @@ import {
   Wind, 
   Tv, 
   Bell, 
-  CarTaxiFront, 
   Sparkles, 
-  ShoppingCart, 
   Bike, 
   Baby 
 } from "lucide-react";
@@ -54,38 +52,22 @@ const additionalServices = [
   {
     icon: <Bell className="text-white" size={32} />,
     title: "Servizio Concierge",
-    description: "Assistenza per prenotazioni ristoranti, escursioni e attività",
-    price: "€15/giorno"
-  },
-  {
-    icon: <CarTaxiFront className="text-white" size={32} />,
-    title: "Transfer Aeroporto",
-    description: "Servizio di trasporto da/per l'aeroporto di Reggio Calabria",
-    price: "€25/tratta"
+    description: "Assistenza per prenotazioni ristoranti, escursioni e attività"
   },
   {
     icon: <Sparkles className="text-white" size={32} />,
     title: "Pulizia Extra",
-    description: "Servizio di pulizia aggiuntivo durante il soggiorno",
-    price: "€30/servizio"
-  },
-  {
-    icon: <ShoppingCart className="text-white" size={32} />,
-    title: "Spesa a Domicilio",
-    description: "Servizio di spesa e consegna prodotti alimentari",
-    price: "€10 + spesa"
+    description: "Servizio di pulizia aggiuntivo durante il soggiorno"
   },
   {
     icon: <Bike className="text-white" size={32} />,
     title: "Noleggio Biciclette",
-    description: "Biciclette per esplorare la città e il lungomare",
-    price: "€8/giorno"
+    description: "Biciclette per esplorare la città e il lungomare"
   },
   {
     icon: <Baby className="text-white" size={32} />,
     title: "Attrezzature Bambini",
-    description: "Lettino, seggiolone e altri accessori per bambini",
-    price: "€5/giorno"
+    description: "Lettino, seggiolone e altri accessori per bambini"
   }
 ];
 
@@ -170,10 +152,7 @@ export default function Servizi() {
                     {service.icon}
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">{service.title}</h3>
-                  <p className="text-gray-600 text-center mb-4">{service.description}</p>
-                  <div className="text-center">
-                    <span className="text-ocean-600 font-semibold">{service.price}</span>
-                  </div>
+                  <p className="text-gray-600 text-center">{service.description}</p>
                 </motion.div>
               </ScrollReveal>
             ))}
