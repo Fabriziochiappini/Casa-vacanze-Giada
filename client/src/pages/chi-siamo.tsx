@@ -167,15 +167,16 @@ export default function ChiSiamo() {
       </div>
 
       {/* Team Section */}
-      <div className="py-20 bg-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="py-20 animate-gradient-wave relative">
+        <DynamicBackground />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 bg-ocean-50 rounded-full px-6 py-3 mb-6 border border-ocean-200"
+                className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-6 border border-white/30"
               >
                 <Users className="text-ocean-600" size={20} />
                 <span className="text-ocean-800 font-semibold">Il Nostro Team</span>
@@ -190,13 +191,17 @@ export default function ChiSiamo() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <ScrollReveal delay={0.1}>
               <motion.div 
-                className="bg-gradient-to-br from-ocean-50 to-sky-50 p-8 rounded-3xl shadow-xl text-center border border-ocean-100 hover:shadow-2xl transition-all duration-300"
+                className="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center border border-white/20 hover:bg-white/95 transition-all duration-300"
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <motion.div 
+                  className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
                   <UserCheck className="text-white" size={32} />
-                </div>
+                </motion.div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Gestione & Accoglienza</h3>
                 <p className="text-gray-600">
                   Il nostro team di accoglienza è sempre disponibile per assistere gli ospiti e garantire un soggiorno perfetto
@@ -206,13 +211,17 @@ export default function ChiSiamo() {
 
             <ScrollReveal delay={0.2}>
               <motion.div 
-                className="bg-gradient-to-br from-ocean-50 to-sky-50 p-8 rounded-3xl shadow-xl text-center border border-ocean-100 hover:shadow-2xl transition-all duration-300"
+                className="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center border border-white/20 hover:bg-white/95 transition-all duration-300"
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <motion.div 
+                  className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
                   <Sparkles className="text-white" size={32} />
-                </div>
+                </motion.div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Pulizie & Manutenzione</h3>
                 <p className="text-gray-600">
                   Staff specializzato nella cura e manutenzione degli spazi, garantendo sempre la massima igiene e comfort
@@ -222,13 +231,17 @@ export default function ChiSiamo() {
 
             <ScrollReveal delay={0.3}>
               <motion.div 
-                className="bg-gradient-to-br from-ocean-50 to-sky-50 p-8 rounded-3xl shadow-xl text-center border border-ocean-100 hover:shadow-2xl transition-all duration-300"
+                className="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center border border-white/20 hover:bg-white/95 transition-all duration-300"
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                <motion.div 
+                  className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
                   <Headphones className="text-white" size={32} />
-                </div>
+                </motion.div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Concierge Service</h3>
                 <p className="text-gray-600">
                   Servizio personalizzato per consigli, prenotazioni e tutto ciò che può rendere speciale il vostro soggiorno
