@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Instagram, MessageCircle } from "lucide-react";
+import logoPath from "@assets/Progetto_senza_titolo_-_2025-07-14T151733.857-removebg-preview_1752505961554.png";
 
 export function Footer() {
   return (
@@ -7,7 +8,12 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4">Casa Vacanze Giada</h3>
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-2">
+                <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
+              </div>
+              <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
+            </div>
             <p className="text-ocean-200 mb-4">La tua casa vacanze ideale nel cuore di Reggio Calabria</p>
             <div className="flex space-x-4">
               <a href="#" className="text-ocean-200 hover:text-white transition-colors">

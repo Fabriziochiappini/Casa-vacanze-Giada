@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logoPath from "@assets/Progetto_senza_titolo_-_2025-07-14T151733.857-removebg-preview_1752505961554.png";
 
 export function Navigation() {
   const [location] = useLocation();
@@ -21,36 +22,50 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 border-b border-gray-200/50 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
+        <div className="flex justify-between items-center h-20">
+          <div className="flex items-center space-x-3">
             <Link href="/">
-              <motion.h1 
-                className="text-xl font-bold text-ocean-800 cursor-pointer"
-                whileHover={{ scale: 1.05 }}
+              <motion.div 
+                className="flex items-center space-x-3 cursor-pointer"
+                whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                Casa Vacanze Giada
-              </motion.h1>
+                <div className="w-10 h-10 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-2">
+                  <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <h1 className="text-xl font-bold gradient-heading">Casa Vacanze Giada</h1>
+                  <p className="text-xs text-gray-500 -mt-1">Reggio Calabria</p>
+                </div>
+              </motion.div>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-4">
+          <div className="hidden md:flex space-x-2">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <motion.span
-                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${
                     isActive(item.href)
-                      ? "bg-ocean-600 text-white shadow-lg"
-                      : "text-gray-700 hover:bg-ocean-50 hover:text-ocean-600 bg-white/70 backdrop-blur-sm border border-gray-200"
+                      ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg"
+                      : "text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
                   }`}
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {item.label}
+                  {!isActive(item.href) && (
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-ocean-50 to-jade-50 -z-10"
+                      initial={{ opacity: 0 }}
+                      whileHover={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
                 </motion.span>
               </Link>
             ))}
@@ -58,12 +73,14 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
-            <button
+            <motion.button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-700 hover:text-ocean-600 p-2"
+              className="text-gray-700 hover:text-ocean-600 p-3 rounded-xl bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            </motion.button>
           </div>
         </div>
 
@@ -75,16 +92,16 @@ export function Navigation() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden bg-white border-t overflow-hidden"
+              className="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200/50 overflow-hidden"
             >
-              <div className="px-4 pt-4 pb-3 space-y-3">
+              <div className="px-4 pt-4 pb-6 space-y-2">
                 {navItems.map((item) => (
                   <Link key={item.href} href={item.href}>
                     <motion.span
-                      className={`block px-4 py-3 text-base font-medium rounded-xl cursor-pointer transition-all duration-300 ${
+                      className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 ${
                         isActive(item.href)
-                          ? "bg-ocean-600 text-white shadow-lg"
-                          : "text-gray-700 hover:bg-ocean-50 hover:text-ocean-600 bg-gray-50"
+                          ? "bg-gradient-to-r from-ocean-500 to-jade-500 text-white shadow-lg"
+                          : "text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50"
                       }`}
                       onClick={() => setIsMenuOpen(false)}
                       whileHover={{ scale: 1.02, x: 5 }}
