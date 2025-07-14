@@ -57,9 +57,9 @@ export function Footer() {
         
         <div className="border-t border-ocean-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
-            <Link href="#"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Privacy Policy</span></Link>
+            <Link href="/privacy-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Privacy Policy</span></Link>
             <span className="text-ocean-800 hidden md:block">•</span>
-            <Link href="#"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
+            <Link href="/cookie-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
             <p>&copy; 2024 Casa Vacanze Giada. Tutti i diritti riservati.</p>

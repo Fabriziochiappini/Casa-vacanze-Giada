@@ -26,6 +26,8 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Updated phone number to 3279824261 with WhatsApp integration
 ✓ Removed check-in and check-out times from footer and contact form
 ✓ Modified scroll to top button to appear only at 70% of page scroll
+✓ Created Privacy Policy and Cookie Policy pages compliant with GDPR and Italian laws
+✓ Fixed footer links to properly navigate to policy pages
 
 ## User Preferences
 

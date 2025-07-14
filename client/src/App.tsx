@@ -13,6 +13,8 @@ import Home from "@/pages/home";
 import ChiSiamo from "@/pages/chi-siamo";
 import Servizi from "@/pages/servizi";
 import Contatti from "@/pages/contatti";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import CookiePolicy from "@/pages/cookie-policy";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -28,6 +30,8 @@ function Router() {
           <Route path="/chi-siamo" component={ChiSiamo} />
           <Route path="/servizi" component={Servizi} />
           <Route path="/contatti" component={Contatti} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/cookie-policy" component={CookiePolicy} />
           <Route component={NotFound} />
         </Switch>
       </main>
