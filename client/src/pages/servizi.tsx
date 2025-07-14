@@ -110,7 +110,7 @@ export default function Servizi() {
         </div>
       </div>
 
-      <div className="py-20 relative overflow-hidden bg-gradient-to-br from-ocean-500 via-ocean-600 to-jade-500">
+      <div className="py-20 animate-gradient-wave relative">
         <DynamicBackground />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
