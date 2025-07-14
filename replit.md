@@ -18,6 +18,10 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Modernized "Chi Siamo" page with dynamic backgrounds, glassmorphism effects, and enhanced UX
 ✓ Standardized all icon backgrounds to consistent blue (ocean-600) across the entire Chi Siamo page
 ✓ Applied alternating background pattern to Servizi page with dynamic gradient in middle section
+✓ Modernized cookie popup with glassmorphism design and improved UX
+✓ Added automatic scroll to top on page navigation
+✓ Implemented scroll to top button positioned to avoid WhatsApp button overlap
+✓ Cookie popup now shows only on first visit with 1-second delay
 
 ## User Preferences
 

@@ -7,6 +7,8 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { CookiePopup } from "@/components/cookie-popup";
+import { ScrollToTop } from "@/components/scroll-to-top";
+import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import Home from "@/pages/home";
 import ChiSiamo from "@/pages/chi-siamo";
 import Servizi from "@/pages/servizi";
@@ -14,6 +16,9 @@ import Contatti from "@/pages/contatti";
 import NotFound from "@/pages/not-found";
 
 function Router() {
+  // Hook per scroll automatico al cambio pagina
+  useScrollToTop();
+  
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
@@ -28,6 +33,7 @@ function Router() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <ScrollToTop />
       <CookiePopup />
     </div>
   );
