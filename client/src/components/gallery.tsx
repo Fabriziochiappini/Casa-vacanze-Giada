@@ -35,7 +35,7 @@ export function Gallery() {
           </div>
         </ScrollReveal>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {galleryImages.map((image, index) => (
             <ScrollReveal key={index} delay={index * 0.1}>
               <motion.div 
