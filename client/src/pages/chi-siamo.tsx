@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Heart, Gem, Handshake, Star, Users, Award, UserCheck, Sparkles, Headphones } from "lucide-react";
+import { Heart, Gem, Handshake, Star, Users, Award } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
@@ -194,8 +194,8 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg relative z-10">
-                  <UserCheck className="text-white relative z-20" size={32} />
+                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                  <Users className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Gestione & Accoglienza</h3>
                 <p className="text-gray-600">
@@ -210,8 +210,8 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg relative z-10">
-                  <Sparkles className="text-white relative z-20" size={32} />
+                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                  <Gem className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Pulizie & Manutenzione</h3>
                 <p className="text-gray-600">
@@ -226,8 +226,8 @@ export default function ChiSiamo() {
                 whileHover={{ scale: 1.02, y: -5 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg relative z-10">
-                  <Headphones className="text-white relative z-20" size={32} />
+                <div className="w-20 h-20 bg-gradient-to-br from-ocean-500 to-jade-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                  <Heart className="text-white" size={32} />
                 </div>
                 <h3 className="text-xl font-semibold gradient-heading mb-3">Concierge Service</h3>
                 <p className="text-gray-600">
