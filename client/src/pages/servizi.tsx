@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { 
   Wifi, 
-  Car, 
-  Waves, 
   Utensils, 
   Wind, 
   Tv, 
@@ -22,16 +20,6 @@ const mainServices = [
     description: "Connessione internet ad alta velocità in tutti gli ambienti"
   },
   {
-    icon: <Car className="text-white" size={24} />,
-    title: "Parcheggio Privato",
-    description: "Posto auto riservato per ogni appartamento"
-  },
-  {
-    icon: <Waves className="text-white" size={24} />,
-    title: "Piscina",
-    description: "Piscina esterna con area relax e sdraio"
-  },
-  {
     icon: <Utensils className="text-white" size={24} />,
     title: "Cucina Completa",
     description: "Cucina attrezzata con tutti gli elettrodomestici moderni"
@@ -44,7 +32,7 @@ const mainServices = [
   {
     icon: <Tv className="text-white" size={24} />,
     title: "TV Satellitare",
-    description: "Televisore con canali satellitari e servizi streaming"
+    description: "Televisore con canali satellitari"
   }
 ];
 
