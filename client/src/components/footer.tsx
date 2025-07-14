@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Instagram, MessageCircle } from "lucide-react";
+
 import logoPath from "@assets/Progetto_senza_titolo_-_2025-07-14T151733.857-removebg-preview_1752505961554.png";
 
 export function Footer() {
@@ -15,17 +15,6 @@ export function Footer() {
               <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
             </div>
             <p className="text-ocean-200 mb-4">"Le dee sullo Stretto" - La tua casa vacanze ideale nel cuore di Reggio Calabria</p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-ocean-200 hover:text-white transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="text-ocean-200 hover:text-white transition-colors">
-                <Instagram size={20} />
-              </a>
-              <a href="#" className="text-ocean-200 hover:text-white transition-colors">
-                <MessageCircle size={20} />
-              </a>
-            </div>
           </div>
           
           <div>
