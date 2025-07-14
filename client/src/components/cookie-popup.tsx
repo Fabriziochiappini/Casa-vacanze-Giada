@@ -42,7 +42,7 @@ export function CookiePopup() {
               <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-6 md:p-8">
                 <div className="flex items-start gap-4">
                   <motion.div 
-                    className="bg-gradient-to-br from-ocean-500 to-jade-500 p-3 rounded-full shadow-lg"
+                    className="bg-ocean-600 p-3 rounded-full shadow-lg"
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   >
