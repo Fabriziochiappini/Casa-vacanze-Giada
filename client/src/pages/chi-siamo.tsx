@@ -12,7 +12,7 @@ export default function ChiSiamo() {
         description="Scopri la storia di Casa Vacanze Giada a Reggio Calabria. La nostra passione per l'ospitalità e l'amore per la Calabria al servizio dei nostri ospiti."
       />
       
-      <div className="pt-20 pb-16 bg-white relative">
+      <div className="pt-32 pb-16 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">

@@ -11,7 +11,7 @@ export default function CookiePolicy() {
         description="Cookie Policy di Casa Vacanze Giada. Informazioni sui cookie utilizzati, finalità e come gestire le tue preferenze in conformità alle normative."
       />
       
-      <div className="pt-20 pb-16 bg-gradient-to-br from-ocean-50 to-sky-50">
+      <div className="pt-32 pb-16 bg-gradient-to-br from-ocean-50 to-sky-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
