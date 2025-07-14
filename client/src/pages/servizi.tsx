@@ -15,35 +15,36 @@ import {
 } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DynamicBackground } from "@/components/dynamic-background";
 
 const mainServices = [
   {
-    icon: <Wifi className="text-ocean-600" size={24} />,
+    icon: <Wifi className="text-white" size={24} />,
     title: "WiFi Gratuito",
     description: "Connessione internet ad alta velocità in tutti gli ambienti"
   },
   {
-    icon: <Car className="text-ocean-600" size={24} />,
+    icon: <Car className="text-white" size={24} />,
     title: "Parcheggio Privato",
     description: "Posto auto riservato per ogni appartamento"
   },
   {
-    icon: <Waves className="text-ocean-600" size={24} />,
+    icon: <Waves className="text-white" size={24} />,
     title: "Piscina",
     description: "Piscina esterna con area relax e sdraio"
   },
   {
-    icon: <Utensils className="text-ocean-600" size={24} />,
+    icon: <Utensils className="text-white" size={24} />,
     title: "Cucina Completa",
     description: "Cucina attrezzata con tutti gli elettrodomestici moderni"
   },
   {
-    icon: <Wind className="text-ocean-600" size={24} />,
+    icon: <Wind className="text-white" size={24} />,
     title: "Aria Condizionata",
     description: "Climatizzazione in tutti gli ambienti"
   },
   {
-    icon: <Tv className="text-ocean-600" size={24} />,
+    icon: <Tv className="text-white" size={24} />,
     title: "TV Satellitare",
     description: "Televisore con canali satellitari e servizi streaming"
   }
@@ -51,37 +52,37 @@ const mainServices = [
 
 const additionalServices = [
   {
-    icon: <Bell className="text-ocean-600" size={32} />,
+    icon: <Bell className="text-white" size={32} />,
     title: "Servizio Concierge",
     description: "Assistenza per prenotazioni ristoranti, escursioni e attività",
     price: "€15/giorno"
   },
   {
-    icon: <CarTaxiFront className="text-ocean-600" size={32} />,
+    icon: <CarTaxiFront className="text-white" size={32} />,
     title: "Transfer Aeroporto",
     description: "Servizio di trasporto da/per l'aeroporto di Reggio Calabria",
     price: "€25/tratta"
   },
   {
-    icon: <Sparkles className="text-ocean-600" size={32} />,
+    icon: <Sparkles className="text-white" size={32} />,
     title: "Pulizia Extra",
     description: "Servizio di pulizia aggiuntivo durante il soggiorno",
     price: "€30/servizio"
   },
   {
-    icon: <ShoppingCart className="text-ocean-600" size={32} />,
+    icon: <ShoppingCart className="text-white" size={32} />,
     title: "Spesa a Domicilio",
     description: "Servizio di spesa e consegna prodotti alimentari",
     price: "€10 + spesa"
   },
   {
-    icon: <Bike className="text-ocean-600" size={32} />,
+    icon: <Bike className="text-white" size={32} />,
     title: "Noleggio Biciclette",
     description: "Biciclette per esplorare la città e il lungomare",
     price: "€8/giorno"
   },
   {
-    icon: <Baby className="text-ocean-600" size={32} />,
+    icon: <Baby className="text-white" size={32} />,
     title: "Attrezzature Bambini",
     description: "Lettino, seggiolone e altri accessori per bambini",
     price: "€5/giorno"
@@ -109,8 +110,9 @@ export default function Servizi() {
         </div>
       </div>
 
-      <div className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="py-20 relative overflow-hidden">
+        <DynamicBackground />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <ScrollReveal>
               <div>
@@ -124,7 +126,7 @@ export default function Servizi() {
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
                     >
-                      <div className="bg-ocean-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                      <div className="bg-ocean-600 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
                         {service.icon}
                       </div>
                       <div>
@@ -148,7 +150,7 @@ export default function Servizi() {
         </div>
       </div>
 
-      <div className="py-20 bg-slate-50">
+      <div className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
@@ -164,7 +166,7 @@ export default function Servizi() {
                   className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300"
                   whileHover={{ y: -5 }}
                 >
-                  <div className="bg-ocean-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                  <div className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
                     {service.icon}
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">{service.title}</h3>
