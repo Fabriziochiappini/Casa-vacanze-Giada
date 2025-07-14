@@ -53,8 +53,26 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-ocean-800 mt-8 pt-8 text-center text-ocean-200">
-          <p>&copy; 2024 Casa Vacanze Giada. Tutti i diritti riservati.</p>
+        <div className="border-t border-ocean-800 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4 mb-6">
+            <Link href="#"><a className="text-ocean-200 hover:text-white text-sm transition-colors">Privacy Policy</a></Link>
+            <span className="text-ocean-800 hidden md:block">•</span>
+            <Link href="#"><a className="text-ocean-200 hover:text-white text-sm transition-colors">Cookie Policy</a></Link>
+          </div>
+          <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
+            <p>&copy; 2024 Casa Vacanze Giada. Tutti i diritti riservati.</p>
+            <p>
+              Powered by{" "}
+              <a 
+                href="https://webproitalia.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-ocean-300 hover:text-white transition-colors"
+              >
+                WEBPROITALIA
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

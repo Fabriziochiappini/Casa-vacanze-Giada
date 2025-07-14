@@ -42,7 +42,7 @@ export function HeroSection() {
         >
           <Link href="/contatti">
             <motion.button 
-              className="bg-coral-500 hover:bg-coral-600 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300 cursor-pointer"
+              className="bg-ocean-600 hover:bg-ocean-700 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { CookiePopup } from "@/components/cookie-popup";
 import Home from "@/pages/home";
 import ChiSiamo from "@/pages/chi-siamo";
 import Servizi from "@/pages/servizi";
@@ -25,6 +27,8 @@ function Router() {
         </Switch>
       </main>
       <Footer />
+      <WhatsAppButton />
+      <CookiePopup />
     </div>
   );
 }

@@ -40,7 +40,7 @@ export function Navigation() {
           <div className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
-                <motion.a
+                <motion.span
                   className={`px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${
                     isActive(item.href)
                       ? "text-ocean-600 border-b-2 border-ocean-500"
@@ -50,7 +50,7 @@ export function Navigation() {
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {item.label}
-                </motion.a>
+                </motion.span>
               </Link>
             ))}
           </div>
@@ -79,7 +79,7 @@ export function Navigation() {
               <div className="px-2 pt-2 pb-3 space-y-1">
                 {navItems.map((item) => (
                   <Link key={item.href} href={item.href}>
-                    <motion.a
+                    <motion.span
                       className={`block px-3 py-2 text-base font-medium cursor-pointer ${
                         isActive(item.href)
                           ? "text-ocean-600 bg-ocean-50"
@@ -90,7 +90,7 @@ export function Navigation() {
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       {item.label}
-                    </motion.a>
+                    </motion.span>
                   </Link>
                 ))}
               </div>
