@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.5rem;
+  
+  /* Ocean color palette */
+  --ocean-50: hsl(203, 100%, 97%);
+  --ocean-100: hsl(204, 100%, 94%);
+  --ocean-200: hsl(204, 100%, 86%);
+  --ocean-300: hsl(204, 93%, 76%);
+  --ocean-400: hsl(204, 91%, 63%);
+  --ocean-500: hsl(204, 91%, 54%);
+  --ocean-600: hsl(207, 87%, 46%);
+  --ocean-700: hsl(209, 83%, 37%);
+  --ocean-800: hsl(212, 84%, 30%);
+  --ocean-900: hsl(217, 91%, 22%);
+  
+  /* Coral accent */
+  --coral-500: hsl(24, 95%, 53%);
+  --coral-600: hsl(24, 94%, 50%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .ocean-50 { color: var(--ocean-50); }
+  .ocean-100 { color: var(--ocean-100); }
+  .ocean-200 { color: var(--ocean-200); }
+  .ocean-300 { color: var(--ocean-300); }
+  .ocean-400 { color: var(--ocean-400); }
+  .ocean-500 { color: var(--ocean-500); }
+  .ocean-600 { color: var(--ocean-600); }
+  .ocean-700 { color: var(--ocean-700); }
+  .ocean-800 { color: var(--ocean-800); }
+  .ocean-900 { color: var(--ocean-900); }
+  
+  .bg-ocean-50 { background-color: var(--ocean-50); }
+  .bg-ocean-100 { background-color: var(--ocean-100); }
+  .bg-ocean-200 { background-color: var(--ocean-200); }
+  .bg-ocean-300 { background-color: var(--ocean-300); }
+  .bg-ocean-400 { background-color: var(--ocean-400); }
+  .bg-ocean-500 { background-color: var(--ocean-500); }
+  .bg-ocean-600 { background-color: var(--ocean-600); }
+  .bg-ocean-700 { background-color: var(--ocean-700); }
+  .bg-ocean-800 { background-color: var(--ocean-800); }
+  .bg-ocean-900 { background-color: var(--ocean-900); }
+  
+  .text-ocean-50 { color: var(--ocean-50); }
+  .text-ocean-100 { color: var(--ocean-100); }
+  .text-ocean-200 { color: var(--ocean-200); }
+  .text-ocean-300 { color: var(--ocean-300); }
+  .text-ocean-400 { color: var(--ocean-400); }
+  .text-ocean-500 { color: var(--ocean-500); }
+  .text-ocean-600 { color: var(--ocean-600); }
+  .text-ocean-700 { color: var(--ocean-700); }
+  .text-ocean-800 { color: var(--ocean-800); }
+  .text-ocean-900 { color: var(--ocean-900); }
+  
+  .border-ocean-50 { border-color: var(--ocean-50); }
+  .border-ocean-100 { border-color: var(--ocean-100); }
+  .border-ocean-200 { border-color: var(--ocean-200); }
+  .border-ocean-300 { border-color: var(--ocean-300); }
+  .border-ocean-400 { border-color: var(--ocean-400); }
+  .border-ocean-500 { border-color: var(--ocean-500); }
+  .border-ocean-600 { border-color: var(--ocean-600); }
+  .border-ocean-700 { border-color: var(--ocean-700); }
+  .border-ocean-800 { border-color: var(--ocean-800); }
+  .border-ocean-900 { border-color: var(--ocean-900); }
+  
+  .coral-500 { color: var(--coral-500); }
+  .coral-600 { color: var(--coral-600); }
+  .bg-coral-500 { background-color: var(--coral-500); }
+  .bg-coral-600 { background-color: var(--coral-600); }
+  .text-coral-500 { color: var(--coral-500); }
+  .text-coral-600 { color: var(--coral-600); }
+  
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.hover\:bg-coral-500:hover {
+  background-color: var(--coral-500);
+}
+
+.hover\:bg-coral-600:hover {
+  background-color: var(--coral-600);
+}
+
+.hover\:text-ocean-600:hover {
+  color: var(--ocean-600);
+}
+
+.hover\:bg-ocean-700:hover {
+  background-color: var(--ocean-700);
+}
+
+.hover\:text-ocean-600:hover {
+  color: var(--ocean-600);
+}
+
+.hover\:border-ocean-500:hover {
+  border-color: var(--ocean-500);
+}
+
+.focus\:ring-ocean-500:focus {
+  --tw-ring-color: var(--ocean-500);
+}
+
+.focus\:border-ocean-500:focus {
+  border-color: var(--ocean-500);
+}

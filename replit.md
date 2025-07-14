@@ -1,0 +1,121 @@
+# Casa Vacanze Giada - Holiday Rental Website
+
+## Overview
+
+This is a full-stack web application for Casa Vacanze Giada, a holiday rental property in Reggio Calabria, Italy. The application serves as a modern, responsive website that showcases the property, provides information about services, and allows potential guests to contact the property owners through a contact form.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React with TypeScript
+- **Build Tool**: Vite for fast development and optimized builds
+- **Styling**: Tailwind CSS with custom ocean-themed color palette
+- **UI Components**: Radix UI primitives with shadcn/ui component library
+- **Routing**: wouter for client-side routing
+- **State Management**: React Query (@tanstack/react-query) for server state
+- **Forms**: React Hook Form with Zod validation
+- **Animations**: Framer Motion for smooth interactions and scroll reveals
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js
+- **Language**: TypeScript with ES modules
+- **Database**: PostgreSQL with Drizzle ORM
+- **Database Provider**: Neon Database (@neondatabase/serverless)
+- **API**: RESTful API with JSON responses
+- **Validation**: Zod schemas for request/response validation
+
+### Development Setup
+- **Development Server**: Vite with HMR for frontend, tsx for backend
+- **Type Checking**: TypeScript with strict mode enabled
+- **Build Process**: Vite for client build, esbuild for server bundle
+- **Database Migrations**: Drizzle Kit for schema management
+
+## Key Components
+
+### Frontend Components
+- **Navigation**: Fixed navigation with glass effect, responsive mobile menu
+- **Hero Section**: Full-screen hero with parallax background image
+- **Gallery**: Image gallery with scroll reveal animations
+- **Reviews**: Customer testimonials with star ratings
+- **Contact Form**: Validated form with real-time feedback
+- **Footer**: Comprehensive footer with contact information and social links
+
+### Backend Components
+- **Storage Layer**: Abstracted storage interface with in-memory implementation
+- **Contact API**: Endpoints for creating and retrieving contact submissions
+- **Validation**: Zod schemas for data validation
+- **Error Handling**: Centralized error handling with proper HTTP status codes
+
+### Database Schema
+- **Users Table**: Basic user authentication (id, username, password)
+- **Contacts Table**: Contact form submissions with processing status
+  - Personal information (firstName, lastName, email, phone)
+  - Booking details (checkIn, checkOut dates)
+  - Message content and metadata (createdAt, processed)
+
+## Data Flow
+
+### Contact Form Submission
+1. User fills out contact form on frontend
+2. Form data validated client-side using Zod schema
+3. POST request sent to `/api/contacts` endpoint
+4. Server validates data again using shared Zod schema
+5. Contact record created in database
+6. Success/error response sent back to client
+7. Client displays toast notification to user
+
+### Content Management
+- Static content managed through React components
+- SEO metadata dynamically updated per page
+- Image assets served from Unsplash CDN
+- Responsive design ensures optimal viewing on all devices
+
+## External Dependencies
+
+### Frontend Dependencies
+- **UI Library**: Radix UI primitives for accessible components
+- **Styling**: Tailwind CSS for utility-first styling
+- **Icons**: Lucide React for consistent iconography
+- **Animations**: Framer Motion for smooth interactions
+- **Date Handling**: date-fns for date manipulation
+- **HTTP Client**: Native fetch API with custom wrapper
+
+### Backend Dependencies
+- **Database**: Neon Database serverless PostgreSQL
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Validation**: Zod for schema validation
+- **Session Management**: PostgreSQL session store (connect-pg-simple)
+
+### Development Dependencies
+- **Build Tools**: Vite, esbuild, TypeScript
+- **Development**: tsx for running TypeScript directly
+- **Replit Integration**: Replit-specific plugins for development environment
+
+## Deployment Strategy
+
+### Production Build
+- Frontend built with Vite to static assets in `dist/public`
+- Backend bundled with esbuild as ESM module in `dist/index.js`
+- Database migrations applied using Drizzle Kit
+- Environment variables required: `DATABASE_URL`
+
+### Development Environment
+- Frontend served by Vite development server with HMR
+- Backend runs with tsx for TypeScript execution
+- Database schema synchronized with `db:push` command
+- Replit-specific development tooling integrated
+
+### File Structure
+```
+├── client/          # Frontend React application
+├── server/          # Backend Express application
+├── shared/          # Shared TypeScript types and schemas
+├── dist/            # Production build output
+└── migrations/      # Database migration files
+```
+
+The application follows a monorepo structure with clear separation between client, server, and shared code, enabling efficient development and deployment workflows.
