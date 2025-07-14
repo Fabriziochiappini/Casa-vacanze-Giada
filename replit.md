@@ -14,6 +14,7 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Reorganized footer with copyright left, "Powered by WEBPROITALIA" right
 ✓ Created dynamic gradient backgrounds with animated particles
 ✓ Fixed HTML nesting validation errors
+✓ Applied blue-to-jade gradient effect to all headings across the entire website
 
 ## User Preferences
 

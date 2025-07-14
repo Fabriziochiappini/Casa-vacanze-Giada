@@ -61,7 +61,7 @@ export function ContactForm() {
   return (
     <Card className="max-w-2xl">
       <CardHeader>
-        <CardTitle className="text-2xl font-bold text-gray-900">Invia un Messaggio</CardTitle>
+        <CardTitle className="text-2xl font-bold gradient-heading">Invia un Messaggio</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

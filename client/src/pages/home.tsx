@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">Perché Scegliere Casa Vacanze Giada</h2>
+              <h2 className="text-4xl font-bold gradient-heading mb-4">Perché Scegliere Casa Vacanze Giada</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Un'esperienza unica nel cuore della Calabria, dove ogni dettaglio è pensato per il vostro benessere
               </p>
@@ -88,7 +88,7 @@ export default function HomePage() {
       <div className="py-20 bg-ocean-600">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <h2 className="text-4xl font-bold text-white mb-6">Pronto per la Tua Vacanza da Sogno?</h2>
+            <h2 className="text-4xl font-bold gradient-heading-white mb-6">Pronto per la Tua Vacanza da Sogno?</h2>
             <p className="text-xl text-ocean-100 mb-8">
               Prenota ora e scopri l'esperienza unica di Casa Vacanze Giada
             </p>

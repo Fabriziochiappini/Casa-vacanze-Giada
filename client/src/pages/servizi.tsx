@@ -100,7 +100,7 @@ export default function Servizi() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">I Nostri Servizi</h1>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">I Nostri Servizi</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Tutto ciò di cui hai bisogno per una vacanza perfetta, pensato per il tuo comfort e benessere
               </p>
@@ -114,7 +114,7 @@ export default function Servizi() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <ScrollReveal>
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-8">Servizi Principali</h2>
+                <h2 className="text-3xl font-bold gradient-heading mb-8">Servizi Principali</h2>
                 <div className="space-y-6">
                   {mainServices.map((service, index) => (
                     <motion.div 
@@ -152,7 +152,7 @@ export default function Servizi() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Servizi Aggiuntivi</h2>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">Servizi Aggiuntivi</h2>
               <p className="text-xl text-gray-600">Personalizza la tua esperienza con i nostri servizi extra</p>
             </div>
           </ScrollReveal>

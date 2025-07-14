@@ -16,7 +16,7 @@ export default function Contatti() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Contattaci</h1>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">Contattaci</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Siamo qui per aiutarti a pianificare la tua vacanza perfetta a Reggio Calabria
               </p>
@@ -30,7 +30,7 @@ export default function Contatti() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <ScrollReveal>
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-8">Informazioni di Contatto</h2>
+                <h2 className="text-3xl font-bold gradient-heading mb-8">Informazioni di Contatto</h2>
                 
                 <div className="space-y-6 mb-8">
                   <div className="flex items-start">
@@ -118,7 +118,7 @@ export default function Contatti() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Dove Siamo</h2>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">Dove Siamo</h2>
               <p className="text-xl text-gray-600">Nel cuore di Reggio Calabria, vicino alle principali attrazioni</p>
             </div>
           </ScrollReveal>

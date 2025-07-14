@@ -15,7 +15,7 @@ export default function ChiSiamo() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Chi Siamo</h1>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">Chi Siamo</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 La storia di Casa Vacanze Giada nasce dalla passione per l'ospitalità e dall'amore per la nostra terra
               </p>
@@ -36,7 +36,7 @@ export default function ChiSiamo() {
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">La Nostra Storia</h2>
+                <h2 className="text-3xl font-bold gradient-heading mb-6">La Nostra Storia</h2>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
                   Casa Vacanze Giada è nata dal sogno di condividere con i nostri ospiti la bellezza unica di Reggio Calabria. 
                   Situata in Via Nicola Manfroce 39, la nostra struttura rappresenta il perfetto equilibrio tra tradizione 
@@ -66,7 +66,7 @@ export default function ChiSiamo() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">I Nostri Valori</h2>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">I Nostri Valori</h2>
               <p className="text-xl text-gray-600">Ciò che ci guida ogni giorno nel nostro lavoro</p>
             </div>
           </ScrollReveal>
