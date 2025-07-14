@@ -5,6 +5,7 @@ import { SEO } from "@/lib/seo";
 import { HeroSection } from "@/components/hero-section";
 import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
+import { FAQ } from "@/components/faq";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 
@@ -83,6 +84,7 @@ export default function HomePage() {
 
       <Gallery />
       <Reviews />
+      <FAQ />
 
       {/* CTA Section */}
       <div className="py-20 bg-ocean-600">

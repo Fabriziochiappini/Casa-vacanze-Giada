@@ -28,6 +28,9 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Modified scroll to top button to appear only at 70% of page scroll
 ✓ Created Privacy Policy and Cookie Policy pages compliant with GDPR and Italian laws
 ✓ Fixed footer links to properly navigate to policy pages
+✓ Added reviews slider with 10 five-star testimonials targeting families, business travelers, and tourists
+✓ Implemented FAQ section with 5 common questions and detailed answers
+✓ Enhanced reviews with auto-play slider, manual navigation, and customer type badges
 
 ## User Preferences
 
