@@ -13,19 +13,9 @@ const galleryImages = [
     title: "Soggiorno"
   },
   {
-    src: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Vista mare dalla terrazza",
-    title: "Vista Mare"
-  },
-  {
     src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     alt: "Cucina moderna",
     title: "Cucina"
-  },
-  {
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Area esterna con piscina",
-    title: "Area Piscina"
   },
   {
     src: "https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
@@ -45,7 +35,7 @@ export function Gallery() {
           </div>
         </ScrollReveal>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {galleryImages.map((image, index) => (
             <ScrollReveal key={index} delay={index * 0.1}>
               <motion.div 
