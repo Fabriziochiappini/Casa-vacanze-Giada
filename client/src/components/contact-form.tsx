@@ -22,8 +22,6 @@ export function ContactForm() {
       lastName: "",
       email: "",
       phone: "",
-      checkIn: "",
-      checkOut: "",
       message: "",
     },
   });
@@ -117,26 +115,7 @@ export function ContactForm() {
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <Label htmlFor="checkIn">Check-in</Label>
-              <Input
-                id="checkIn"
-                type="date"
-                {...form.register("checkIn")}
-                className="mt-2"
-              />
-            </div>
-            <div>
-              <Label htmlFor="checkOut">Check-out</Label>
-              <Input
-                id="checkOut"
-                type="date"
-                {...form.register("checkOut")}
-                className="mt-2"
-              />
-            </div>
-          </div>
+
 
           <div>
             <Label htmlFor="message">Messaggio *</Label>

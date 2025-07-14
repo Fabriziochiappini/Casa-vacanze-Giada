@@ -48,8 +48,8 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       processed: false,
       phone: insertContact.phone ?? null,
-      checkIn: insertContact.checkIn ?? null,
-      checkOut: insertContact.checkOut ?? null
+      checkIn: null,
+      checkOut: null
     };
     this.contacts.set(id, contact);
     return contact;

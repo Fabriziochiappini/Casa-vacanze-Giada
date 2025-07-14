@@ -22,6 +22,10 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Added automatic scroll to top on page navigation
 ✓ Implemented scroll to top button positioned to avoid WhatsApp button overlap
 ✓ Cookie popup now shows only on first visit with 1-second delay
+✓ Added hide/show header animation on scroll up/down
+✓ Updated phone number to 3279824261 with WhatsApp integration
+✓ Removed check-in and check-out times from footer and contact form
+✓ Modified scroll to top button to appear only at 70% of page scroll
 
 ## User Preferences
 

@@ -43,7 +43,16 @@ export function Footer() {
             <ul className="space-y-2 text-ocean-200">
               <li>Via Nicola Manfroce 39</li>
               <li>89125 Reggio Calabria</li>
-              <li>+39 338 123 4567</li>
+              <li>
+                <a 
+                  href="https://wa.me/393279824261" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  +39 327 982 4261
+                </a>
+              </li>
               <li>info@casavacanzegiada.it</li>
             </ul>
           </div>
@@ -53,8 +62,6 @@ export function Footer() {
             <ul className="space-y-2 text-ocean-200">
               <li>Lunedì - Domenica</li>
               <li>8:00 - 20:00</li>
-              <li className="mt-4">Check-in: 15:00</li>
-              <li>Check-out: 11:00</li>
             </ul>
           </div>
         </div>

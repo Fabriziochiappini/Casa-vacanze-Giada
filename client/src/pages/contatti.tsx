@@ -59,7 +59,14 @@ export default function Contatti() {
                   <Phone className="text-white" size={24} />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">Telefono</h3>
-                <p className="text-gray-600 text-sm">+39 338 123 4567</p>
+                <a 
+                  href="https://wa.me/393279824261" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-ocean-600 hover:text-ocean-700 transition-colors cursor-pointer text-sm font-medium"
+                >
+                  +39 327 982 4261
+                </a>
               </motion.div>
             </ScrollReveal>
             

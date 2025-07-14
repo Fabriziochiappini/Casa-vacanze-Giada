@@ -31,16 +31,12 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
   lastName: true,
   email: true,
   phone: true,
-  checkIn: true,
-  checkOut: true,
   message: true,
 }).extend({
   firstName: z.string().min(2, "Il nome deve contenere almeno 2 caratteri"),
   lastName: z.string().min(2, "Il cognome deve contenere almeno 2 caratteri"),
   email: z.string().email("Inserisci un indirizzo email valido"),
   phone: z.string().optional(),
-  checkIn: z.string().optional(),
-  checkOut: z.string().optional(),
   message: z.string().min(10, "Il messaggio deve contenere almeno 10 caratteri"),
 });
 
