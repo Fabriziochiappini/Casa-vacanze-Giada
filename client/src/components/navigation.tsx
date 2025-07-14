@@ -37,7 +37,7 @@ export function Navigation() {
                 </div>
                 <div>
                   <h1 className="text-xl font-bold gradient-heading">Casa Vacanze Giada</h1>
-                  <p className="text-xs text-gray-500 -mt-1">Reggio Calabria</p>
+                  <p className="text-xs text-gray-500 -mt-1 italic">Le dee sullo Stretto</p>
                 </div>
               </motion.div>
             </Link>

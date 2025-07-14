@@ -25,7 +25,8 @@ export default function ChiSiamo() {
                 <Star className="text-ocean-600" size={20} />
                 <span className="text-ocean-800 font-semibold">La Nostra Missione</span>
               </motion.div>
-              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">Chi Siamo</h1>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-4">Chi Siamo</h1>
+              <p className="text-2xl font-light text-ocean-600 mb-4 italic">"Le dee sullo Stretto"</p>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 La storia di Casa Vacanze Giada nasce dalla passione per l'ospitalità e dall'amore per la nostra terra
               </p>
@@ -56,7 +57,7 @@ export default function ChiSiamo() {
               <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-white/20">
                 <h2 className="text-3xl font-bold gradient-heading mb-6">La Nostra Storia</h2>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  Casa Vacanze Giada è nata dal sogno di condividere con i nostri ospiti la bellezza unica di Reggio Calabria. 
+                  Casa Vacanze Giada - "Le dee sullo Stretto" - è nata dal sogno di condividere con i nostri ospiti la bellezza unica di Reggio Calabria. 
                   Situata in Via Nicola Manfroce 39, la nostra struttura rappresenta il perfetto equilibrio tra tradizione 
                   calabrese e comfort moderno.
                 </p>

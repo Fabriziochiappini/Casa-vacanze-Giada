@@ -29,10 +29,19 @@ export function HeroSection() {
         </motion.h1>
         
         <motion.p 
-          className="text-xl md:text-2xl mb-8 font-light"
+          className="text-xl md:text-2xl mb-2 font-light"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          "Le dee sullo Stretto"
+        </motion.p>
+        
+        <motion.p 
+          className="text-lg md:text-xl mb-8 font-light opacity-90"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
         >
           La vostra oasi di relax a Reggio Calabria, dove il mare incontra il comfort
         </motion.p>
