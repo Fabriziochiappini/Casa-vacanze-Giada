@@ -16,15 +16,6 @@ export default function ChiSiamo() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8 }}
-                className="inline-flex items-center gap-2 bg-ocean-50 rounded-full px-6 py-3 mb-6 border border-ocean-200"
-              >
-                <Star className="text-ocean-600" size={20} />
-                <span className="text-ocean-800 font-semibold">La Nostra Missione</span>
-              </motion.div>
               <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-4">Chi Siamo</h1>
               <p className="text-2xl font-light text-ocean-600 mb-4 italic">"Le dee sullo Stretto"</p>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
