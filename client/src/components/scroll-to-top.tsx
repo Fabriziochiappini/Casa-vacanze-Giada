@@ -7,8 +7,13 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      // Mostra il bottone quando l'utente ha scrollato almeno 500px
-      if (window.pageYOffset > 500) {
+      const scrolled = window.pageYOffset;
+      const documentHeight = document.documentElement.scrollHeight;
+      const windowHeight = window.innerHeight;
+      const scrollPercentage = (scrolled / (documentHeight - windowHeight)) * 100;
+      
+      // Mostra il bottone solo quando si è scrollato almeno il 70% della pagina
+      if (scrollPercentage > 70) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
