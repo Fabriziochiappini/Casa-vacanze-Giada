@@ -91,7 +91,7 @@ export default function ChiSiamo() {
                 className="inline-flex items-center gap-2 bg-ocean-50 rounded-full px-6 py-3 mb-6 border border-ocean-200"
               >
                 <Award className="text-ocean-600" size={20} />
-                <span className="text-ocean-800 font-semibold">I Nostri Principi</span>
+                <span className="text-ocean-800 font-semibold">{t('about.values.badge')}</span>
               </motion.div>
               <h2 className="text-3xl font-bold gradient-heading mb-4">{t('about.values.title')}</h2>
               <p className="text-xl text-gray-600">{t('about.values.subtitle')}</p>
@@ -112,8 +112,8 @@ export default function ChiSiamo() {
                 >
                   <Heart className="text-white" size={32} />
                 </motion.div>
-                <h3 className="text-xl font-semibold gradient-heading mb-4">Passione</h3>
-                <p className="text-gray-600">L'amore per la nostra terra e per l'ospitalità guida ogni nostro gesto</p>
+                <h3 className="text-xl font-semibold gradient-heading mb-4">{t('about.values.passion')}</h3>
+                <p className="text-gray-600">{t('about.values.passion.desc')}</p>
               </motion.div>
             </ScrollReveal>
             
@@ -130,8 +130,8 @@ export default function ChiSiamo() {
                 >
                   <Gem className="text-white" size={32} />
                 </motion.div>
-                <h3 className="text-xl font-semibold gradient-heading mb-4">Qualità</h3>
-                <p className="text-gray-600">Standard elevati in ogni aspetto del servizio e della struttura</p>
+                <h3 className="text-xl font-semibold gradient-heading mb-4">{t('about.values.quality')}</h3>
+                <p className="text-gray-600">{t('about.values.quality.desc')}</p>
               </motion.div>
             </ScrollReveal>
             
@@ -148,8 +148,8 @@ export default function ChiSiamo() {
                 >
                   <Handshake className="text-white" size={32} />
                 </motion.div>
-                <h3 className="text-xl font-semibold gradient-heading mb-4">Fiducia</h3>
-                <p className="text-gray-600">Costruiamo relazioni durature basate sulla trasparenza e l'affidabilità</p>
+                <h3 className="text-xl font-semibold gradient-heading mb-4">{t('about.values.trust')}</h3>
+                <p className="text-gray-600">{t('about.values.trust.desc')}</p>
               </motion.div>
             </ScrollReveal>
           </div>
