@@ -113,6 +113,16 @@ const translations = {
     'about.values.dedication': 'Dedizione',
     'about.values.dedication.desc': 'Dedizione completa al vostro benessere e comfort',
     
+    // Team Section
+    'about.team.badge': 'Il Nostro Team',
+    'about.team.subtitle': 'Il nostro team è composto da professionisti appassionati che lavorano insieme per offrirti un\'esperienza unica',
+    'about.team.management.title': 'Gestione & Accoglienza',
+    'about.team.management.desc': 'Il nostro team di accoglienza è sempre disponibile per assistere gli ospiti e garantire un soggiorno perfetto',
+    'about.team.cleaning.title': 'Pulizie & Manutenzione',
+    'about.team.cleaning.desc': 'Staff specializzato nella cura e manutenzione degli spazi, garantendo sempre la massima igiene e comfort',
+    'about.team.concierge.title': 'Concierge Service',
+    'about.team.concierge.desc': 'Servizio personalizzato per consigli, prenotazioni e tutto ciò che può rendere speciale il vostro soggiorno',
+    
     // Services Page
     'services.title': 'I Nostri Servizi',
     'services.subtitle': 'Tutto quello che serve per una vacanza perfetta',
@@ -260,6 +270,16 @@ const translations = {
     'about.values.experience.desc': 'Years of experience in the hospitality industry',
     'about.values.dedication': 'Dedication',
     'about.values.dedication.desc': 'Complete dedication to your wellbeing and comfort',
+    
+    // Team Section
+    'about.team.badge': 'Our Team',
+    'about.team.subtitle': 'Our team is composed of passionate professionals who work together to offer you a unique experience',
+    'about.team.management.title': 'Management & Reception',
+    'about.team.management.desc': 'Our reception team is always available to assist guests and ensure a perfect stay',
+    'about.team.cleaning.title': 'Cleaning & Maintenance',
+    'about.team.cleaning.desc': 'Specialized staff in space care and maintenance, always ensuring maximum hygiene and comfort',
+    'about.team.concierge.title': 'Concierge Service',
+    'about.team.concierge.desc': 'Personalized service for advice, reservations and everything that can make your stay special',
     
     // Services Page
     'services.title': 'Our Services',

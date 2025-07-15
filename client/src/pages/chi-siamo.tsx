@@ -169,11 +169,11 @@ export default function ChiSiamo() {
                 className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3 mb-6 border border-white/30"
               >
                 <Users className="text-ocean-600" size={20} />
-                <span className="text-ocean-800 font-semibold">Il Nostro Team</span>
+                <span className="text-ocean-800 font-semibold">{t('about.team.badge')}</span>
               </motion.div>
               <h2 className="text-3xl font-bold gradient-heading mb-4">{t('about.values.experience')} e {t('about.values.dedication')}</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Il nostro team è composto da professionisti appassionati che lavorano insieme per offrirti un'esperienza unica
+                {t('about.team.subtitle')}
               </p>
             </div>
           </ScrollReveal>
@@ -188,9 +188,9 @@ export default function ChiSiamo() {
                 <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Users className="text-white" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold gradient-heading mb-3">Gestione & Accoglienza</h3>
+                <h3 className="text-xl font-semibold gradient-heading mb-3">{t('about.team.management.title')}</h3>
                 <p className="text-gray-600">
-                  Il nostro team di accoglienza è sempre disponibile per assistere gli ospiti e garantire un soggiorno perfetto
+                  {t('about.team.management.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
@@ -204,9 +204,9 @@ export default function ChiSiamo() {
                 <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Gem className="text-white" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold gradient-heading mb-3">Pulizie & Manutenzione</h3>
+                <h3 className="text-xl font-semibold gradient-heading mb-3">{t('about.team.cleaning.title')}</h3>
                 <p className="text-gray-600">
-                  Staff specializzato nella cura e manutenzione degli spazi, garantendo sempre la massima igiene e comfort
+                  {t('about.team.cleaning.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
@@ -220,9 +220,9 @@ export default function ChiSiamo() {
                 <div className="w-20 h-20 bg-ocean-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
                   <Heart className="text-white" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold gradient-heading mb-3">Concierge Service</h3>
+                <h3 className="text-xl font-semibold gradient-heading mb-3">{t('about.team.concierge.title')}</h3>
                 <p className="text-gray-600">
-                  Servizio personalizzato per consigli, prenotazioni e tutto ciò che può rendere speciale il vostro soggiorno
+                  {t('about.team.concierge.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
