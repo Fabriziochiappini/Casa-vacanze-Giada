@@ -2,6 +2,7 @@ import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { ScrollReveal } from "./scroll-reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useLanguage, useTranslatedReviews } from "@/contexts/language-context";
 
 const reviews = [
   {
@@ -97,9 +98,11 @@ const reviews = [
 ];
 
 export function Reviews() {
+  const { t } = useLanguage();
+  const translatedReviews = useTranslatedReviews();
   const [currentSlide, setCurrentSlide] = useState(0);
   const reviewsPerSlide = 3;
-  const totalSlides = Math.ceil(reviews.length / reviewsPerSlide);
+  const totalSlides = Math.ceil(translatedReviews.length / reviewsPerSlide);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -119,7 +122,7 @@ export function Reviews() {
 
   const getCurrentReviews = () => {
     const start = currentSlide * reviewsPerSlide;
-    return reviews.slice(start, start + reviewsPerSlide);
+    return translatedReviews.slice(start, start + reviewsPerSlide);
   };
 
   return (
@@ -127,8 +130,8 @@ export function Reviews() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold gradient-heading mb-4">Cosa Dicono i Nostri Ospiti</h2>
-            <p className="text-xl text-gray-600">Le recensioni di chi ha già vissuto l'esperienza Casa Vacanze Giada</p>
+            <h2 className="text-4xl font-bold gradient-heading mb-4">{t('reviews.title')}</h2>
+            <p className="text-xl text-gray-600">{t('reviews.subtitle')}</p>
           </div>
         </ScrollReveal>
         

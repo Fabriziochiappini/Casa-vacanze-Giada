@@ -3,12 +3,15 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoPath from "@assets/Progetto_senza_titolo_-_2025-07-14T151733.857-removebg-preview_1752505961554.png";
+import { LanguageSelector } from "./language-selector";
+import { useLanguage } from "@/contexts/language-context";
 
 export function Navigation() {
   const [location] = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const controlNavbar = () => {
@@ -34,10 +37,10 @@ export function Navigation() {
   }, [lastScrollY]);
 
   const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/chi-siamo", label: "Chi Siamo" },
-    { href: "/servizi", label: "Servizi" },
-    { href: "/contatti", label: "Contatti" },
+    { href: "/", label: t('nav.home') },
+    { href: "/chi-siamo", label: t('nav.about') },
+    { href: "/servizi", label: t('nav.services') },
+    { href: "/contatti", label: t('nav.contact') },
   ];
 
   const isActive = (href: string) => {
@@ -66,15 +69,15 @@ export function Navigation() {
                   <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold gradient-heading">Casa Vacanze Giada</h1>
-                  <p className="text-xs text-gray-500 -mt-1 italic">Le dee sullo Stretto</p>
+                  <h1 className="text-xl font-bold gradient-heading">{t('hero.title')}</h1>
+                  <p className="text-xs text-gray-500 -mt-1 italic">{t('hero.subtitle')}</p>
                 </div>
               </motion.div>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-2">
+          <div className="hidden md:flex items-center space-x-2">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <motion.span
@@ -99,10 +102,12 @@ export function Navigation() {
                 </motion.span>
               </Link>
             ))}
+            <LanguageSelector />
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          {/* Mobile Menu Button & Language Selector */}
+          <div className="md:hidden flex items-center space-x-2">
+            <LanguageSelector />
             <motion.button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-gray-700 hover:text-ocean-600 p-3 rounded-xl bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"

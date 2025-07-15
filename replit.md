@@ -31,6 +31,10 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Added reviews slider with 10 five-star testimonials targeting families, business travelers, and tourists
 ✓ Implemented FAQ section with 5 common questions and detailed answers
 ✓ Enhanced reviews with auto-play slider, manual navigation, and customer type badges
+✓ Implemented complete Italian/English internationalization system with React Context
+✓ Added language selector with flags in navigation (both desktop and mobile)
+✓ Translated all components: navigation, home page, reviews, FAQ, WhatsApp button
+✓ Created context-based translation system with localStorage persistence
 
 ## User Preferences
 
@@ -47,6 +51,7 @@ Preferred communication style: Simple, everyday language.
 - **State Management**: React Query (@tanstack/react-query) for server state
 - **Forms**: React Hook Form with Zod validation
 - **Animations**: Framer Motion for smooth interactions and scroll reveals
+- **Internationalization**: React Context-based i18n system with Italian/English support
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { ScrollReveal } from "./scroll-reveal";
+import { useLanguage, useTranslatedFAQ } from "@/contexts/language-context";
 
 const faqs = [
   {
@@ -32,6 +33,8 @@ const faqs = [
 ];
 
 export function FAQ() {
+  const { t } = useLanguage();
+  const translatedFAQs = useTranslatedFAQ();
   const [openItems, setOpenItems] = useState<number[]>([]);
 
   const toggleItem = (id: number) => {
@@ -54,15 +57,15 @@ export function FAQ() {
               className="inline-flex items-center gap-2 bg-ocean-50 rounded-full px-6 py-3 mb-6 border border-ocean-200"
             >
               <HelpCircle className="text-ocean-600" size={20} />
-              <span className="text-ocean-800 font-semibold">Domande Frequenti</span>
+              <span className="text-ocean-800 font-semibold">{t('faq.badge')}</span>
             </motion.div>
-            <h2 className="text-4xl font-bold gradient-heading mb-4">FAQ</h2>
-            <p className="text-xl text-gray-600">Le risposte alle domande più comuni sui nostri servizi</p>
+            <h2 className="text-4xl font-bold gradient-heading mb-4">{t('faq.title')}</h2>
+            <p className="text-xl text-gray-600">{t('faq.subtitle')}</p>
           </div>
         </ScrollReveal>
 
         <div className="space-y-4">
-          {faqs.map((faq, index) => (
+          {translatedFAQs.map((faq, index) => (
             <ScrollReveal key={faq.id} delay={index * 0.1}>
               <motion.div
                 className="bg-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
@@ -109,10 +112,10 @@ export function FAQ() {
           <div className="mt-12 text-center">
             <div className="bg-ocean-50 rounded-2xl p-8 border border-ocean-200">
               <h3 className="text-xl font-bold text-ocean-800 mb-4">
-                Non hai trovato la risposta che cercavi?
+                {t('faq.contact.title')}
               </h3>
               <p className="text-gray-700 mb-6">
-                Contattaci direttamente e saremo felici di aiutarti con qualsiasi domanda o dubbio.
+                {t('faq.contact.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
@@ -121,13 +124,13 @@ export function FAQ() {
                   rel="noopener noreferrer"
                   className="bg-ocean-600 hover:bg-ocean-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors duration-300"
                 >
-                  Contattaci su WhatsApp
+                  {t('faq.contact.whatsapp')}
                 </a>
                 <a
                   href="mailto:info@casavacanzegiada.it"
                   className="bg-white hover:bg-gray-50 text-ocean-600 px-6 py-3 rounded-xl font-semibold border border-ocean-600 transition-colors duration-300"
                 >
-                  Invia Email
+                  {t('faq.contact.email')}
                 </a>
               </div>
             </div>

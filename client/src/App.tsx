@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { CookiePopup } from "@/components/cookie-popup";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
+import { LanguageProvider } from "@/contexts/language-context";
 import Home from "@/pages/home";
 import ChiSiamo from "@/pages/chi-siamo";
 import Servizi from "@/pages/servizi";
@@ -47,8 +48,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <LanguageProvider>
+          <Toaster />
+          <Router />
+        </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

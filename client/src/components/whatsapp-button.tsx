@@ -1,10 +1,13 @@
 import { motion } from "framer-motion";
 import { SiWhatsapp } from "react-icons/si";
+import { useLanguage } from "@/contexts/language-context";
 
 export function WhatsAppButton() {
+  const { t } = useLanguage();
+  
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Ciao! Sono interessato a Casa Vacanze Giada. Vorrei maggiori informazioni.");
-    const phoneNumber = "393381234567"; // Replace with actual WhatsApp number
+    const message = encodeURIComponent(t('whatsapp.message'));
+    const phoneNumber = "393279824261";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
     window.open(whatsappUrl, '_blank');
   };

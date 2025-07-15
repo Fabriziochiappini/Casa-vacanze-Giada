@@ -8,8 +8,11 @@ import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function HomePage() {
+  const { t } = useLanguage();
+  
   return (
     <>
       <SEO 
@@ -26,9 +29,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold gradient-heading mb-4">Perché Scegliere Casa Vacanze Giada</h2>
+              <h2 className="text-4xl font-bold gradient-heading mb-4">{t('features.title')}</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Un'esperienza unica nel cuore della Calabria, dove ogni dettaglio è pensato per il vostro benessere
+                {t('features.subtitle')}
               </p>
             </div>
           </ScrollReveal>
@@ -42,9 +45,9 @@ export default function HomePage() {
                 <div className="bg-ocean-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
                   <MapPin className="text-ocean-600" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">Posizione Strategica</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">{t('features.location.title')}</h3>
                 <p className="text-gray-600 text-center">
-                  Nel cuore di Reggio Calabria, a pochi passi dal mare e dalle principali attrazioni della città
+                  {t('features.location.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
@@ -57,9 +60,9 @@ export default function HomePage() {
                 <div className="bg-ocean-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
                   <Home className="text-ocean-600" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">Comfort Moderno</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">{t('features.comfort.title')}</h3>
                 <p className="text-gray-600 text-center">
-                  Arredamento contemporaneo e servizi di alta qualità per una vacanza indimenticabile
+                  {t('features.comfort.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
@@ -72,9 +75,9 @@ export default function HomePage() {
                 <div className="bg-ocean-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
                   <Bell className="text-ocean-600" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">Servizio Personalizzato</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4 text-center">{t('features.service.title')}</h3>
                 <p className="text-gray-600 text-center">
-                  Assistenza dedicata per rendere il vostro soggiorno perfetto sotto ogni aspetto
+                  {t('features.service.desc')}
                 </p>
               </motion.div>
             </ScrollReveal>
@@ -90,9 +93,9 @@ export default function HomePage() {
       <div className="py-20 bg-ocean-600">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
-            <h2 className="text-4xl font-bold text-white mb-6">Pronto per la Tua Vacanza da Sogno?</h2>
+            <h2 className="text-4xl font-bold text-white mb-6">{t('cta.title')}</h2>
             <p className="text-xl text-ocean-100 mb-8">
-              Prenota ora e scopri l'esperienza unica di Casa Vacanze Giada
+              {t('cta.subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contatti">
@@ -101,7 +104,7 @@ export default function HomePage() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Prenota Ora
+                  {t('cta.book')}
                 </motion.button>
               </Link>
               <Link href="/contatti">
@@ -110,7 +113,7 @@ export default function HomePage() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Contattaci
+                  {t('cta.contact')}
                 </motion.button>
               </Link>
             </div>
