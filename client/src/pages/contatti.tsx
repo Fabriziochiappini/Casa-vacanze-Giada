@@ -3,23 +3,26 @@ import { MapPin, Phone, Mail, Clock, Building, Waves, Plane } from "lucide-react
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
+import { useLanguage } from "@/contexts/language-context";
 
 
 export default function Contatti() {
+  const { t } = useLanguage();
+  
   return (
     <>
       <SEO 
-        title="Contatti - Casa Vacanze Giada | Prenota la Tua Vacanza"
-        description="Contatta Casa Vacanze Giada a Reggio Calabria. Via Nicola Manfroce 39 - Telefono, email e modulo di contatto per prenotazioni e informazioni."
+        title={`${t('contact.title')} - Casa Vacanze Giada | Prenota la Tua Vacanza`}
+        description={t('contact.subtitle')}
       />
       
       <div className="pt-32 pb-16 bg-gradient-to-br from-ocean-50 to-sky-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">Contattaci</h1>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">{t('contact.title')}</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Siamo qui per aiutarti a pianificare la tua vacanza perfetta a Reggio Calabria
+                {t('contact.subtitle')}
               </p>
             </div>
           </ScrollReveal>
@@ -31,8 +34,8 @@ export default function Contatti() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold gradient-heading mb-4">Informazioni di Contatto</h2>
-              <p className="text-xl text-gray-600">Siamo qui per aiutarti, contattaci quando vuoi</p>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">{t('contact.info.title')}</h2>
+              <p className="text-xl text-gray-600">{t('contact.info.subtitle')}</p>
             </div>
           </ScrollReveal>
           
@@ -45,7 +48,7 @@ export default function Contatti() {
                 <div className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <MapPin className="text-white" size={24} />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Indirizzo</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('contact.info.address')}</h3>
                 <p className="text-gray-600 text-sm">Via Nicola Manfroce 39<br />89125 Reggio Calabria</p>
               </motion.div>
             </ScrollReveal>
@@ -58,7 +61,7 @@ export default function Contatti() {
                 <div className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Phone className="text-white" size={24} />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Telefono</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('contact.info.phone')}</h3>
                 <a 
                   href="https://wa.me/393279824261" 
                   target="_blank" 
@@ -78,7 +81,7 @@ export default function Contatti() {
                 <div className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Mail className="text-white" size={24} />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Email</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('contact.info.email')}</h3>
                 <p className="text-gray-600 text-sm">info@casavacanzegiada.it</p>
               </motion.div>
             </ScrollReveal>
@@ -91,8 +94,8 @@ export default function Contatti() {
                 <div className="bg-ocean-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Clock className="text-white" size={24} />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Orari</h3>
-                <p className="text-gray-600 text-sm">Lun-Dom<br />8:00 - 20:00</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('contact.info.hours')}</h3>
+                <p className="text-gray-600 text-sm">{t('contact.info.hours.value')}</p>
               </motion.div>
             </ScrollReveal>
           </div>
@@ -106,8 +109,8 @@ export default function Contatti() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold gradient-heading mb-4">Dove Siamo</h2>
-              <p className="text-xl text-gray-600">Nel cuore di Reggio Calabria, vicino alle principali attrazioni</p>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">{t('contact.location.title')}</h2>
+              <p className="text-xl text-gray-600">{t('contact.location.subtitle')}</p>
             </div>
           </ScrollReveal>
           

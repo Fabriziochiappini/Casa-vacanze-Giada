@@ -1,8 +1,10 @@
 import { Link } from "wouter";
-
+import { useLanguage } from "@/contexts/language-context";
 import logoPath from "@assets/Progetto_senza_titolo_-_2025-07-14T151733.857-removebg-preview_1752505961554.png";
 
 export function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="bg-ocean-900 text-white py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -14,21 +16,21 @@ export function Footer() {
               </div>
               <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
             </div>
-            <p className="text-ocean-200 mb-4">"Le dee sullo Stretto" - La tua casa vacanze ideale nel cuore di Reggio Calabria</p>
+            <p className="text-ocean-200 mb-4">"{t('footer.tagline')}" - {t('footer.description')}</p>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Link Utili</h4>
+            <h4 className="text-lg font-semibold mb-4">{t('footer.links')}</h4>
             <ul className="space-y-2">
-              <li><Link href="/"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Home</span></Link></li>
-              <li><Link href="/chi-siamo"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Chi Siamo</span></Link></li>
-              <li><Link href="/servizi"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Servizi</span></Link></li>
-              <li><Link href="/contatti"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">Contatti</span></Link></li>
+              <li><Link href="/"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">{t('nav.home')}</span></Link></li>
+              <li><Link href="/chi-siamo"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">{t('nav.about')}</span></Link></li>
+              <li><Link href="/servizi"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">{t('nav.services')}</span></Link></li>
+              <li><Link href="/contatti"><span className="text-ocean-200 hover:text-white transition-colors cursor-pointer">{t('nav.contact')}</span></Link></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Contatti</h4>
+            <h4 className="text-lg font-semibold mb-4">{t('nav.contact')}</h4>
             <ul className="space-y-2 text-ocean-200">
               <li>Via Nicola Manfroce 39</li>
               <li>89125 Reggio Calabria</li>
@@ -47,10 +49,9 @@ export function Footer() {
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Orari</h4>
+            <h4 className="text-lg font-semibold mb-4">{t('contact.info.hours')}</h4>
             <ul className="space-y-2 text-ocean-200">
-              <li>Lunedì - Domenica</li>
-              <li>8:00 - 20:00</li>
+              <li>{t('contact.info.hours.value')}</li>
             </ul>
           </div>
         </div>
@@ -62,7 +63,7 @@ export function Footer() {
             <Link href="/cookie-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
-            <p>&copy; 2024 Casa Vacanze Giada. Tutti i diritti riservati.</p>
+            <p>&copy; 2024 Casa Vacanze Giada. {t('footer.rights')}</p>
             <p>
               Powered by{" "}
               <a 

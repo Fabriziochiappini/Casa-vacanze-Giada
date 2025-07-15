@@ -12,69 +12,72 @@ import {
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
+import { useLanguage } from "@/contexts/language-context";
 
-const mainServices = [
+const getMainServices = (t: any) => [
   {
     icon: <Wifi className="text-white" size={24} />,
-    title: "WiFi Gratuito",
-    description: "Connessione internet ad alta velocità in tutti gli ambienti"
+    title: t('services.wifi.title'),
+    description: t('services.wifi.desc')
   },
   {
     icon: <Utensils className="text-white" size={24} />,
-    title: "Cucina Completa",
-    description: "Cucina attrezzata con tutti gli elettrodomestici moderni"
+    title: t('services.kitchen.title'),
+    description: t('services.kitchen.desc')
   },
   {
     icon: <Wind className="text-white" size={24} />,
-    title: "Aria Condizionata",
-    description: "Climatizzazione in tutti gli ambienti"
+    title: t('services.aircon.title'),
+    description: t('services.aircon.desc')
   },
   {
     icon: <Tv className="text-white" size={24} />,
-    title: "TV Satellitare",
-    description: "Televisore con canali satellitari"
+    title: t('services.tv.title'),
+    description: t('services.tv.desc')
   }
 ];
 
-const additionalServices = [
+const getAdditionalServices = (t: any) => [
   {
     icon: <Bell className="text-white" size={32} />,
-    title: "Servizio Concierge",
-    description: "Assistenza per prenotazioni ristoranti, escursioni e attività"
+    title: t('services.concierge.title'),
+    description: t('services.concierge.desc')
   },
   {
     icon: <Sparkles className="text-white" size={32} />,
-    title: "Pulizia Extra",
-    description: "Servizio di pulizia aggiuntivo durante il soggiorno"
+    title: t('services.cleaning.title'),
+    description: t('services.cleaning.desc')
   },
   {
     icon: <Bike className="text-white" size={32} />,
-    title: "Noleggio Biciclette",
-    description: "Biciclette per esplorare la città e il lungomare"
+    title: t('services.bikes.title'),
+    description: t('services.bikes.desc')
   },
   {
     icon: <Baby className="text-white" size={32} />,
-    title: "Attrezzature Bambini",
-    description: "Lettino, seggiolone e altri accessori per bambini"
+    title: t('services.baby.title'),
+    description: t('services.baby.desc')
   }
 ];
 
 export default function Servizi() {
+  const { t } = useLanguage();
+  const mainServices = getMainServices(t);
+  const additionalServices = getAdditionalServices(t);
+  
   return (
     <>
       <SEO 
-        title="Servizi - Casa Vacanze Giada | Comfort e Convenienza"
-        description="Scopri tutti i servizi di Casa Vacanze Giada a Reggio Calabria: WiFi gratuito, piscina, parcheggio privato, cucina completa e molto altro."
+        title={`${t('services.title')} - Casa Vacanze Giada | Comfort e Convenienza`}
+        description={t('services.subtitle')}
       />
       
       <div className="pt-32 pb-16 bg-gradient-to-br from-ocean-50 to-sky-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">I Nostri Servizi</h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Tutto ciò di cui hai bisogno per una vacanza perfetta, pensato per il tuo comfort e benessere
-              </p>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-6">{t('services.title')}</h1>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t('services.subtitle')}</p>
             </div>
           </ScrollReveal>
         </div>

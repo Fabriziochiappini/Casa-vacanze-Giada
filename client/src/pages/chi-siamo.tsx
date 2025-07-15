@@ -3,23 +3,26 @@ import { Heart, Gem, Handshake, Star, Users, Award } from "lucide-react";
 import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function ChiSiamo() {
+  const { t } = useLanguage();
+  
   return (
     <>
       <SEO 
-        title="Chi Siamo - Casa Vacanze Giada | La Nostra Storia"
-        description="Scopri la storia di Casa Vacanze Giada a Reggio Calabria. La nostra passione per l'ospitalità e l'amore per la Calabria al servizio dei nostri ospiti."
+        title={`${t('about.title')} - Casa Vacanze Giada | La Nostra Storia`}
+        description={t('about.subtitle')}
       />
       
       <div className="pt-32 pb-16 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal>
             <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-4">Chi Siamo</h1>
-              <p className="text-2xl font-light text-ocean-600 mb-4 italic">"Le dee sullo Stretto"</p>
+              <h1 className="text-4xl md:text-5xl font-bold gradient-heading mb-4">{t('about.title')}</h1>
+              <p className="text-2xl font-light text-ocean-600 mb-4 italic">"{t('hero.subtitle')}"</p>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                La storia di Casa Vacanze Giada nasce dalla passione per l'ospitalità e dall'amore per la nostra terra
+                {t('about.subtitle')}
               </p>
             </div>
           </ScrollReveal>
@@ -46,15 +49,12 @@ export default function ChiSiamo() {
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-white/20">
-                <h2 className="text-3xl font-bold gradient-heading mb-6">La Nostra Storia</h2>
+                <h2 className="text-3xl font-bold gradient-heading mb-6">{t('about.story.title')}</h2>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  Casa Vacanze Giada - "Le dee sullo Stretto" - è nata dal sogno di condividere con i nostri ospiti la bellezza unica di Reggio Calabria. 
-                  Situata in Via Nicola Manfroce 39, la nostra struttura rappresenta il perfetto equilibrio tra tradizione 
-                  calabrese e comfort moderno.
+                  {t('about.story.content1')}
                 </p>
                 <p className="text-gray-600 mb-6 text-lg leading-relaxed">
-                  Con anni di esperienza nel settore dell'ospitalità, ci dedichiamo a offrire un servizio personalizzato 
-                  e attento ai dettagli, garantendo a ogni ospite un'esperienza indimenticabile nella nostra splendida Calabria.
+                  {t('about.story.content2')}
                 </p>
                 <div className="grid grid-cols-2 gap-6 mt-8">
                   <motion.div 
@@ -63,7 +63,7 @@ export default function ChiSiamo() {
                     transition={{ duration: 0.2 }}
                   >
                     <div className="text-3xl font-bold gradient-heading mb-2">500+</div>
-                    <div className="text-gray-600">Ospiti Soddisfatti</div>
+                    <div className="text-gray-600">{t('about.stats.guests')}</div>
                   </motion.div>
                   <motion.div 
                     className="text-center bg-ocean-50/80 rounded-2xl p-6 border border-ocean-200"
@@ -71,7 +71,7 @@ export default function ChiSiamo() {
                     transition={{ duration: 0.2 }}
                   >
                     <div className="text-3xl font-bold gradient-heading mb-2">5</div>
-                    <div className="text-gray-600">Anni di Esperienza</div>
+                    <div className="text-gray-600">{t('about.stats.experience')}</div>
                   </motion.div>
                 </div>
               </div>

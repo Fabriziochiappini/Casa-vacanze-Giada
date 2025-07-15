@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+  
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -25,7 +28,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Benvenuti a Casa Vacanze Giada
+          {t('hero.title')}
         </motion.h1>
         
         <motion.p 
@@ -34,7 +37,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          "Le dee sullo Stretto"
+          "{t('hero.subtitle')}"
         </motion.p>
         
         <motion.p 
@@ -43,7 +46,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          La vostra oasi di relax a Reggio Calabria, dove il mare incontra il comfort
+          {t('hero.description')}
         </motion.p>
         
         <motion.div 
@@ -58,7 +61,7 @@ export function HeroSection() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Prenota Ora
+              {t('hero.cta.book')}
             </motion.button>
           </Link>
           <Link href="/chi-siamo">
@@ -67,7 +70,7 @@ export function HeroSection() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Scopri di Più
+              {t('hero.cta.discover')}
             </motion.button>
           </Link>
         </motion.div>
