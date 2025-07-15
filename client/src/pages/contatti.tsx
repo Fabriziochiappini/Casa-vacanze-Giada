@@ -134,24 +134,24 @@ export default function Contatti() {
                   <div className="bg-ocean-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                     <Building className="text-white" size={24} />
                   </div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Centro Storico</h4>
-                  <p className="text-gray-600 text-sm">5 minuti a piedi</p>
+                  <h4 className="font-semibold text-gray-900 mb-1">{t('contact.location.historic')}</h4>
+                  <p className="text-gray-600 text-sm">{t('contact.location.historic.desc')}</p>
                 </div>
                 
                 <div className="text-center">
                   <div className="bg-ocean-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                     <Waves className="text-white" size={24} />
                   </div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Lungomare</h4>
-                  <p className="text-gray-600 text-sm">3 minuti a piedi</p>
+                  <h4 className="font-semibold text-gray-900 mb-1">{t('contact.location.seafront')}</h4>
+                  <p className="text-gray-600 text-sm">{t('contact.location.seafront.desc')}</p>
                 </div>
                 
                 <div className="text-center">
                   <div className="bg-ocean-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
                     <Plane className="text-white" size={24} />
                   </div>
-                  <h4 className="font-semibold text-gray-900 mb-1">Aeroporto</h4>
-                  <p className="text-gray-600 text-sm">15 minuti in auto</p>
+                  <h4 className="font-semibold text-gray-900 mb-1">{t('contact.location.airport')}</h4>
+                  <p className="text-gray-600 text-sm">{t('contact.location.airport.desc')}</p>
                 </div>
               </div>
             </div>

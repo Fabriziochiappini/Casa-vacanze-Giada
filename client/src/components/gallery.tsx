@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ScrollReveal } from "./scroll-reveal";
+import { useLanguage } from "@/contexts/language-context";
 
 const galleryImages = [
   {
@@ -25,13 +26,15 @@ const galleryImages = [
 ];
 
 export function Gallery() {
+  const { t } = useLanguage();
+  
   return (
     <div className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold gradient-heading mb-4">La Nostra Casa Vacanze</h2>
-            <p className="text-xl text-gray-600">Scopri gli spazi eleganti e confortevoli che ti aspettano</p>
+            <h2 className="text-4xl font-bold gradient-heading mb-4">{t('gallery.title')}</h2>
+            <p className="text-xl text-gray-600">{t('gallery.subtitle')}</p>
           </div>
         </ScrollReveal>
         

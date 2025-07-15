@@ -93,8 +93,8 @@ export default function ChiSiamo() {
                 <Award className="text-ocean-600" size={20} />
                 <span className="text-ocean-800 font-semibold">I Nostri Principi</span>
               </motion.div>
-              <h2 className="text-3xl font-bold gradient-heading mb-4">I Nostri Valori</h2>
-              <p className="text-xl text-gray-600">Ciò che ci guida ogni giorno nel nostro lavoro</p>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">{t('about.values.title')}</h2>
+              <p className="text-xl text-gray-600">{t('about.values.subtitle')}</p>
             </div>
           </ScrollReveal>
           
@@ -171,7 +171,7 @@ export default function ChiSiamo() {
                 <Users className="text-ocean-600" size={20} />
                 <span className="text-ocean-800 font-semibold">Il Nostro Team</span>
               </motion.div>
-              <h2 className="text-3xl font-bold gradient-heading mb-4">Esperienza e Dedizione</h2>
+              <h2 className="text-3xl font-bold gradient-heading mb-4">{t('about.values.experience')} e {t('about.values.dedication')}</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Il nostro team è composto da professionisti appassionati che lavorano insieme per offrirti un'esperienza unica
               </p>

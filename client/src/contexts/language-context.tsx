@@ -37,6 +37,10 @@ const translations = {
     'features.service.title': 'Servizio Personalizzato',
     'features.service.desc': 'Assistenza dedicata per rendere il vostro soggiorno perfetto sotto ogni aspetto',
     
+    // Gallery Section
+    'gallery.title': 'La Nostra Casa Vacanze',
+    'gallery.subtitle': 'Scopri gli spazi eleganti e confortevoli che ti aspettano',
+    
     // Reviews Section
     'reviews.title': 'Cosa Dicono i Nostri Ospiti',
     'reviews.subtitle': 'Le recensioni di chi ha già vissuto l\'esperienza Casa Vacanze Giada',
@@ -81,6 +85,18 @@ const translations = {
     'contact.info.hours.value': 'Lun-Dom: 9:00 - 20:00',
     'contact.location.title': 'Dove Siamo',
     'contact.location.subtitle': 'Nel cuore di Reggio Calabria, vicino alle principali attrazioni',
+    'contact.location.directions': 'Facile da raggiungere',
+    'contact.location.directions.desc': 'Situati in una posizione strategica, facilmente accessibile con tutti i mezzi di trasporto',
+    'contact.location.attractions': 'Attrazioni Vicine',
+    'contact.location.attractions.desc': 'A pochi passi dalle principali attrazioni turistiche e dal lungomare',
+    'contact.location.transport': 'Trasporti',
+    'contact.location.transport.desc': 'Vicino a stazioni ferroviarie e collegamenti per l\'aeroporto',
+    'contact.location.historic': 'Centro Storico',
+    'contact.location.historic.desc': '5 minuti a piedi',
+    'contact.location.seafront': 'Lungomare',
+    'contact.location.seafront.desc': '3 minuti a piedi',
+    'contact.location.airport': 'Aeroporto',
+    'contact.location.airport.desc': '15 minuti in auto',
     
     // About Page
     'about.title': 'Chi Siamo',
@@ -90,6 +106,12 @@ const translations = {
     'about.story.content2': 'Con anni di esperienza nel settore dell\'ospitalità, ci dedichiamo a offrire un servizio personalizzato e attento ai dettagli, garantendo a ogni ospite un\'esperienza indimenticabile nella nostra splendida Calabria.',
     'about.stats.guests': 'Ospiti Soddisfatti',
     'about.stats.experience': 'Anni di Esperienza',
+    'about.values.title': 'I Nostri Valori',
+    'about.values.subtitle': 'I principi che guidano la nostra ospitalità',
+    'about.values.experience': 'Esperienza',
+    'about.values.experience.desc': 'Anni di esperienza nel settore dell\'ospitalità',
+    'about.values.dedication': 'Dedizione',
+    'about.values.dedication.desc': 'Dedizione completa al vostro benessere e comfort',
     
     // Services Page
     'services.title': 'I Nostri Servizi',
@@ -110,6 +132,8 @@ const translations = {
     'services.bikes.desc': 'Biciclette per esplorare la città e il lungomare',
     'services.baby.title': 'Attrezzature Bambini',
     'services.baby.desc': 'Lettino, seggiolone e altri accessori per bambini',
+    'services.main.title': 'Servizi Principali',
+    'services.additional.title': 'Servizi Aggiuntivi',
     
     // Common
     'common.loading': 'Caricamento...',
@@ -161,6 +185,10 @@ const translations = {
     'features.service.title': 'Personalized Service',
     'features.service.desc': 'Dedicated assistance to make your stay perfect in every aspect',
     
+    // Gallery Section
+    'gallery.title': 'Our Holiday Home',
+    'gallery.subtitle': 'Discover the elegant and comfortable spaces that await you',
+    
     // Reviews Section
     'reviews.title': 'What Our Guests Say',
     'reviews.subtitle': 'Reviews from those who have already experienced Casa Vacanze Giada',
@@ -205,6 +233,18 @@ const translations = {
     'contact.info.hours.value': 'Mon-Sun: 9:00 AM - 8:00 PM',
     'contact.location.title': 'Where We Are',
     'contact.location.subtitle': 'In the heart of Reggio Calabria, near the main attractions',
+    'contact.location.directions': 'Easy to Reach',
+    'contact.location.directions.desc': 'Located in a strategic position, easily accessible by all means of transport',
+    'contact.location.attractions': 'Nearby Attractions',
+    'contact.location.attractions.desc': 'Just steps away from the main tourist attractions and waterfront',
+    'contact.location.transport': 'Transportation',
+    'contact.location.transport.desc': 'Close to train stations and airport connections',
+    'contact.location.historic': 'Historic Center',
+    'contact.location.historic.desc': '5 minutes walk',
+    'contact.location.seafront': 'Seafront',
+    'contact.location.seafront.desc': '3 minutes walk',
+    'contact.location.airport': 'Airport',
+    'contact.location.airport.desc': '15 minutes by car',
     
     // About Page
     'about.title': 'About Us',
@@ -214,6 +254,12 @@ const translations = {
     'about.story.content2': 'With years of experience in the hospitality sector, we dedicate ourselves to offering personalized service and attention to detail, ensuring every guest has an unforgettable experience in our beautiful Calabria.',
     'about.stats.guests': 'Satisfied Guests',
     'about.stats.experience': 'Years of Experience',
+    'about.values.title': 'Our Values',
+    'about.values.subtitle': 'The principles that guide our hospitality',
+    'about.values.experience': 'Experience',
+    'about.values.experience.desc': 'Years of experience in the hospitality industry',
+    'about.values.dedication': 'Dedication',
+    'about.values.dedication.desc': 'Complete dedication to your wellbeing and comfort',
     
     // Services Page
     'services.title': 'Our Services',
@@ -234,6 +280,8 @@ const translations = {
     'services.bikes.desc': 'Bicycles to explore the city and seafront',
     'services.baby.title': 'Baby Equipment',
     'services.baby.desc': 'Crib, high chair and other baby accessories',
+    'services.main.title': 'Main Services',
+    'services.additional.title': 'Additional Services',
     
     // Common
     'common.loading': 'Loading...',
