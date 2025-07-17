@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSchema } from "@shared/schema";
+import { insertContactSchema, insertBookingSchema, insertAvailabilitySchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -58,6 +58,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: false, 
         message: "Errore nel recupero del contatto" 
       });
+    }
+  });
+
+  // Booking routes
+  app.post("/api/bookings", async (req, res) => {
+    try {
+      const validatedData = insertBookingSchema.parse(req.body);
+      const booking = await storage.createBooking(validatedData);
+      res.json({ success: true, booking });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ 
+          success: false, 
+          message: "Dati non validi", 
+          errors: error.errors 
+        });
+      } else {
+        res.status(500).json({ 
+          success: false, 
+          message: "Errore interno del server" 
+        });
+      }
+    }
+  });
+
+  app.get("/api/bookings", async (req, res) => {
+    try {
+      const bookings = await storage.getBookings();
+      res.json(bookings);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero delle prenotazioni" 
+      });
+    }
+  });
+
+  app.get("/api/bookings/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const booking = await storage.getBooking(id);
+      if (booking) {
+        res.json(booking);
+      } else {
+        res.status(404).json({ 
+          success: false, 
+          message: "Prenotazione non trovata" 
+        });
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero della prenotazione" 
+      });
+    }
+  });
+
+  // Availability routes
+  app.get("/api/availability", async (req, res) => {
+    try {
+      const { startDate, endDate } = req.query;
+      if (!startDate || !endDate) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "startDate e endDate sono richiesti" 
+        });
+      }
+      
+      const availability = await storage.getAvailabilityByDateRange(
+        startDate as string, 
+        endDate as string
+      );
+      res.json(availability);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero della disponibilità" 
+      });
+    }
+  });
+
+  app.get("/api/availability/:date", async (req, res) => {
+    try {
+      const date = req.params.date;
+      const availability = await storage.getAvailabilityByDate(date);
+      if (availability) {
+        res.json(availability);
+      } else {
+        res.status(404).json({ 
+          success: false, 
+          message: "Disponibilità non trovata per questa data" 
+        });
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero della disponibilità" 
+      });
+    }
+  });
+
+  app.post("/api/availability", async (req, res) => {
+    try {
+      const validatedData = insertAvailabilitySchema.parse(req.body);
+      const availability = await storage.createAvailability(validatedData);
+      res.json({ success: true, availability });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ 
+          success: false, 
+          message: "Dati non validi", 
+          errors: error.errors 
+        });
+      } else {
+        res.status(500).json({ 
+          success: false, 
+          message: "Errore interno del server" 
+        });
+      }
     }
   });
 

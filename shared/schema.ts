@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, boolean, date, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -21,6 +21,29 @@ export const contacts = pgTable("contacts", {
   processed: boolean("processed").default(false).notNull(),
 });
 
+export const bookings = pgTable("bookings", {
+  id: serial("id").primaryKey(),
+  guestName: text("guest_name").notNull(),
+  guestEmail: text("guest_email").notNull(),
+  guestPhone: text("guest_phone"),
+  checkIn: date("check_in").notNull(),
+  checkOut: date("check_out").notNull(),
+  guests: integer("guests").notNull(),
+  totalPrice: integer("total_price").notNull(), // price in cents
+  status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
+  specialRequests: text("special_requests"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const availability = pgTable("availability", {
+  id: serial("id").primaryKey(),
+  date: date("date").notNull(),
+  available: boolean("available").notNull().default(true),
+  price: integer("price").notNull(), // price per night in cents
+  minStay: integer("min_stay").default(1),
+  maxStay: integer("max_stay").default(30),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -40,7 +63,45 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
   message: z.string().min(10, "Il messaggio deve contenere almeno 10 caratteri"),
 });
 
+export const insertBookingSchema = createInsertSchema(bookings).pick({
+  guestName: true,
+  guestEmail: true,
+  guestPhone: true,
+  checkIn: true,
+  checkOut: true,
+  guests: true,
+  totalPrice: true,
+  specialRequests: true,
+}).extend({
+  guestName: z.string().min(2, "Il nome deve contenere almeno 2 caratteri"),
+  guestEmail: z.string().email("Inserisci un indirizzo email valido"),
+  guestPhone: z.string().optional(),
+  checkIn: z.string().refine((val) => !isNaN(Date.parse(val)), "Data di arrivo non valida"),
+  checkOut: z.string().refine((val) => !isNaN(Date.parse(val)), "Data di partenza non valida"),
+  guests: z.number().min(1, "Almeno 1 ospite richiesto").max(8, "Massimo 8 ospiti"),
+  totalPrice: z.number().min(0),
+  specialRequests: z.string().optional(),
+});
+
+export const insertAvailabilitySchema = createInsertSchema(availability).pick({
+  date: true,
+  available: true,
+  price: true,
+  minStay: true,
+  maxStay: true,
+}).extend({
+  date: z.string().refine((val) => !isNaN(Date.parse(val)), "Data non valida"),
+  available: z.boolean(),
+  price: z.number().min(0),
+  minStay: z.number().min(1).optional(),
+  maxStay: z.number().min(1).optional(),
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertContact = z.infer<typeof insertContactSchema>;
 export type Contact = typeof contacts.$inferSelect;
+export type InsertBooking = z.infer<typeof insertBookingSchema>;
+export type Booking = typeof bookings.$inferSelect;
+export type InsertAvailability = z.infer<typeof insertAvailabilitySchema>;
+export type Availability = typeof availability.$inferSelect;

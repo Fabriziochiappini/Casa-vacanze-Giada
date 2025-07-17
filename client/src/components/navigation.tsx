@@ -41,6 +41,7 @@ export function Navigation() {
     { href: "/chi-siamo", label: t('nav.about') },
     { href: "/servizi", label: t('nav.services') },
     { href: "/contatti", label: t('nav.contact') },
+    { href: "/#booking", label: t('booking.title') },
   ];
 
   const isActive = (href: string) => {
@@ -79,28 +80,47 @@ export function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-2">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <motion.span
-                  className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${
-                    isActive(item.href)
-                      ? "nav-active-gradient text-white shadow-lg"
-                      : "text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
-                  }`}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  {item.label}
-                  {!isActive(item.href) && (
+              item.href.startsWith("/#") ? (
+                <a key={item.href} href={item.href}>
+                  <motion.span
+                    className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md`}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {item.label}
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-ocean-50 to-jade-50 -z-10"
                       initial={{ opacity: 0 }}
                       whileHover={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
                     />
-                  )}
-                </motion.span>
-              </Link>
+                  </motion.span>
+                </a>
+              ) : (
+                <Link key={item.href} href={item.href}>
+                  <motion.span
+                    className={`px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 cursor-pointer relative overflow-hidden ${
+                      isActive(item.href)
+                        ? "nav-active-gradient text-white shadow-lg"
+                        : "text-gray-700 hover:text-ocean-600 bg-white/80 backdrop-blur-sm border border-gray-200/50 hover:border-ocean-300 hover:shadow-md"
+                    }`}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {item.label}
+                    {!isActive(item.href) && (
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-ocean-50 to-jade-50 -z-10"
+                        initial={{ opacity: 0 }}
+                        whileHover={{ opacity: 1 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    )}
+                  </motion.span>
+                </Link>
+              )
             ))}
             <LanguageSelector />
           </div>
@@ -131,21 +151,35 @@ export function Navigation() {
             >
               <div className="px-4 pt-4 pb-6 space-y-2">
                 {navItems.map((item) => (
-                  <Link key={item.href} href={item.href}>
-                    <motion.span
-                      className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 ${
-                        isActive(item.href)
-                          ? "nav-active-gradient text-white shadow-lg"
-                          : "text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50"
-                      }`}
-                      onClick={() => setIsMenuOpen(false)}
-                      whileHover={{ scale: 1.02, x: 5 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
-                      {item.label}
-                    </motion.span>
-                  </Link>
+                  item.href.startsWith("/#") ? (
+                    <a key={item.href} href={item.href}>
+                      <motion.span
+                        className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50`}
+                        onClick={() => setIsMenuOpen(false)}
+                        whileHover={{ scale: 1.02, x: 5 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
+                        {item.label}
+                      </motion.span>
+                    </a>
+                  ) : (
+                    <Link key={item.href} href={item.href}>
+                      <motion.span
+                        className={`block px-6 py-4 text-base font-semibold rounded-xl cursor-pointer transition-all duration-300 ${
+                          isActive(item.href)
+                            ? "nav-active-gradient text-white shadow-lg"
+                            : "text-gray-700 hover:bg-gradient-to-r hover:from-ocean-50 hover:to-jade-50 hover:text-ocean-600 bg-gray-50/80 border border-gray-200/50"
+                        }`}
+                        onClick={() => setIsMenuOpen(false)}
+                        whileHover={{ scale: 1.02, x: 5 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
+                        {item.label}
+                      </motion.span>
+                    </Link>
+                  )
                 ))}
               </div>
             </motion.div>

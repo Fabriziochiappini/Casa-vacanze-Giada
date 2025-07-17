@@ -1,4 +1,4 @@
-import { users, contacts, type User, type InsertUser, type Contact, type InsertContact } from "@shared/schema";
+import { users, contacts, bookings, availability, type User, type InsertUser, type Contact, type InsertContact, type Booking, type InsertBooking, type Availability, type InsertAvailability } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -8,19 +8,66 @@ export interface IStorage {
   getContacts(): Promise<Contact[]>;
   getContact(id: number): Promise<Contact | undefined>;
   updateContactProcessed(id: number, processed: boolean): Promise<Contact | undefined>;
+  
+  // Booking methods
+  createBooking(booking: InsertBooking): Promise<Booking>;
+  getBookings(): Promise<Booking[]>;
+  getBooking(id: number): Promise<Booking | undefined>;
+  updateBookingStatus(id: number, status: string): Promise<Booking | undefined>;
+  getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]>;
+  
+  // Availability methods
+  createAvailability(availability: InsertAvailability): Promise<Availability>;
+  getAvailabilityByDate(date: string): Promise<Availability | undefined>;
+  getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]>;
+  updateAvailability(date: string, available: boolean): Promise<Availability | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
   private contacts: Map<number, Contact>;
+  private bookings: Map<number, Booking>;
+  private availability: Map<string, Availability>;
   private currentUserId: number;
   private currentContactId: number;
+  private currentBookingId: number;
+  private currentAvailabilityId: number;
 
   constructor() {
     this.users = new Map();
     this.contacts = new Map();
+    this.bookings = new Map();
+    this.availability = new Map();
     this.currentUserId = 1;
     this.currentContactId = 1;
+    this.currentBookingId = 1;
+    this.currentAvailabilityId = 1;
+    
+    // Initialize some default availability
+    this.initializeDefaultAvailability();
+  }
+
+  private initializeDefaultAvailability() {
+    // Add 90 days of availability starting from today
+    const today = new Date();
+    const defaultPrice = 8000; // 80 EUR per night in cents
+    
+    for (let i = 0; i < 90; i++) {
+      const date = new Date(today);
+      date.setDate(today.getDate() + i);
+      const dateStr = date.toISOString().split('T')[0];
+      
+      const availability: Availability = {
+        id: this.currentAvailabilityId++,
+        date: dateStr,
+        available: true,
+        price: defaultPrice,
+        minStay: 1,
+        maxStay: 30,
+      };
+      
+      this.availability.set(dateStr, availability);
+    }
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -69,6 +116,109 @@ export class MemStorage implements IStorage {
       const updatedContact = { ...contact, processed };
       this.contacts.set(id, updatedContact);
       return updatedContact;
+    }
+    return undefined;
+  }
+
+  // Booking methods
+  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+    const id = this.currentBookingId++;
+    const booking: Booking = {
+      ...insertBooking,
+      id,
+      status: "pending",
+      createdAt: new Date(),
+      guestPhone: insertBooking.guestPhone ?? null,
+      specialRequests: insertBooking.specialRequests ?? null,
+    };
+    this.bookings.set(id, booking);
+    
+    // Mark dates as unavailable
+    const checkIn = new Date(insertBooking.checkIn);
+    const checkOut = new Date(insertBooking.checkOut);
+    const current = new Date(checkIn);
+    
+    while (current < checkOut) {
+      const dateStr = current.toISOString().split('T')[0];
+      await this.updateAvailability(dateStr, false);
+      current.setDate(current.getDate() + 1);
+    }
+    
+    return booking;
+  }
+
+  async getBookings(): Promise<Booking[]> {
+    return Array.from(this.bookings.values()).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getBooking(id: number): Promise<Booking | undefined> {
+    return this.bookings.get(id);
+  }
+
+  async updateBookingStatus(id: number, status: string): Promise<Booking | undefined> {
+    const booking = this.bookings.get(id);
+    if (booking) {
+      const updatedBooking = { ...booking, status };
+      this.bookings.set(id, updatedBooking);
+      return updatedBooking;
+    }
+    return undefined;
+  }
+
+  async getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]> {
+    return Array.from(this.bookings.values()).filter(booking => {
+      const bookingCheckIn = new Date(booking.checkIn);
+      const bookingCheckOut = new Date(booking.checkOut);
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      
+      return (bookingCheckIn >= start && bookingCheckIn <= end) ||
+             (bookingCheckOut >= start && bookingCheckOut <= end) ||
+             (bookingCheckIn <= start && bookingCheckOut >= end);
+    });
+  }
+
+  // Availability methods
+  async createAvailability(insertAvailability: InsertAvailability): Promise<Availability> {
+    const id = this.currentAvailabilityId++;
+    const availability: Availability = {
+      ...insertAvailability,
+      id,
+      minStay: insertAvailability.minStay ?? 1,
+      maxStay: insertAvailability.maxStay ?? 30,
+    };
+    this.availability.set(insertAvailability.date, availability);
+    return availability;
+  }
+
+  async getAvailabilityByDate(date: string): Promise<Availability | undefined> {
+    return this.availability.get(date);
+  }
+
+  async getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]> {
+    const result: Availability[] = [];
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const current = new Date(start);
+    
+    while (current <= end) {
+      const dateStr = current.toISOString().split('T')[0];
+      const availability = this.availability.get(dateStr);
+      if (availability) {
+        result.push(availability);
+      }
+      current.setDate(current.getDate() + 1);
+    }
+    
+    return result;
+  }
+
+  async updateAvailability(date: string, available: boolean): Promise<Availability | undefined> {
+    const availability = this.availability.get(date);
+    if (availability) {
+      const updatedAvailability = { ...availability, available };
+      this.availability.set(date, updatedAvailability);
+      return updatedAvailability;
     }
     return undefined;
   }

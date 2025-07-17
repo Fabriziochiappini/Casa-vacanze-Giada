@@ -38,6 +38,9 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ Completed full translation of all main components and pages (Hero, Footer, Chi Siamo, Servizi, Contatti)
 ✓ Added comprehensive translation keys covering entire website (150+ translations)
 ✓ Implemented seamless language switching with instant content updates
+✓ Added integrated booking calendar section with availability management
+✓ Implemented booking form with customer details and date selection
+✓ Created calendar component with availability status and booking functionality
 
 ## User Preferences
 

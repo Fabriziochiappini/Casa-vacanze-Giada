@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero-section";
 import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
+import { BookingSection } from "@/components/booking-section";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 import { useLanguage } from "@/contexts/language-context";
@@ -86,6 +87,7 @@ export default function HomePage() {
       </div>
 
       <Gallery />
+      <BookingSection />
       <Reviews />
       <FAQ />
 
