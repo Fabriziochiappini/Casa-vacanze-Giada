@@ -16,7 +16,7 @@ export function Footer() {
               </div>
               <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
             </div>
-            <p className="text-ocean-200 mb-4">"{t('footer.tagline')}" - {t('footer.description')}</p>
+            <p className="text-ocean-200 mb-4">"{t('footer.tagline')}"</p>
           </div>
           
           <div>
