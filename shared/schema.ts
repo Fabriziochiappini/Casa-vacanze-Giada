@@ -32,6 +32,8 @@ export const bookings = pgTable("bookings", {
   totalPrice: integer("total_price").notNull(), // price in cents
   status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
   specialRequests: text("special_requests"),
+  platform: text("platform"), // booking.com, airbnb, expedia, vrbo, custom
+  externalId: text("external_id"), // ID from external platform
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

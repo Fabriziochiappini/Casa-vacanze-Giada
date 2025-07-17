@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Calendar, MapPin } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Calendar, MapPin, Settings } from 'lucide-react';
 import { useLanguage } from '../contexts/language-context';
 import { useQuery } from '@tanstack/react-query';
 import { BookingCalendar } from './booking-calendar';
 import { BookingForm } from './booking-form';
+import { SyncPanel } from './sync-panel';
 import { ScrollReveal } from './scroll-reveal';
 import { DynamicBackground } from './dynamic-background';
 import type { Availability } from '@shared/schema';
@@ -15,6 +16,7 @@ export function BookingSection() {
   const [checkOut, setCheckOut] = useState<Date | null>(null);
   const [totalPrice, setTotalPrice] = useState(0);
   const [pricePerNight, setPricePerNight] = useState(8000); // Default price in cents
+  const [showSyncPanel, setShowSyncPanel] = useState(false);
 
   // Calculate booking details
   const nights = checkIn && checkOut ? Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24)) : 0;
@@ -104,14 +106,26 @@ export function BookingSection() {
             transition={{ duration: 0.6 }}
             className="mt-16 bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-white/20"
           >
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 bg-ocean-600 rounded-full flex items-center justify-center">
-                <MapPin className="text-white" size={24} />
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-ocean-600 rounded-full flex items-center justify-center">
+                  <MapPin className="text-white" size={24} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold gradient-heading">Casa Vacanze Giada</h3>
+                  <p className="text-gray-600">Via Nicola Manfroce 39, Reggio Calabria</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-xl font-semibold gradient-heading">Casa Vacanze Giada</h3>
-                <p className="text-gray-600">Via Nicola Manfroce 39, Reggio Calabria</p>
-              </div>
+              
+              <motion.button
+                onClick={() => setShowSyncPanel(true)}
+                className="flex items-center gap-2 px-4 py-2 bg-ocean-600 text-white rounded-lg hover:bg-ocean-700 transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Settings size={18} />
+                <span>Sync</span>
+              </motion.button>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
@@ -131,6 +145,13 @@ export function BookingSection() {
           </motion.div>
         </ScrollReveal>
       </div>
+      
+      {/* Sync Panel */}
+      <AnimatePresence>
+        {showSyncPanel && (
+          <SyncPanel onClose={() => setShowSyncPanel(false)} />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

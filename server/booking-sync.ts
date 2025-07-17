@@ -1,0 +1,373 @@
+import { storage } from './storage';
+import { insertBookingSchema, insertAvailabilitySchema } from '../shared/schema';
+import { z } from 'zod';
+
+// Schema per la sincronizzazione con piattaforme esterne
+const externalBookingSchema = z.object({
+  platform: z.enum(['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom']),
+  externalId: z.string(),
+  checkIn: z.string(),
+  checkOut: z.string(),
+  guestName: z.string(),
+  guestEmail: z.string(),
+  guestPhone: z.string().optional(),
+  totalPrice: z.number(),
+  status: z.enum(['confirmed', 'pending', 'cancelled']),
+  adults: z.number(),
+  children: z.number().optional(),
+  notes: z.string().optional(),
+});
+
+export type ExternalBooking = z.infer<typeof externalBookingSchema>;
+
+// Configurazione delle API esterne
+const PLATFORM_CONFIGS = {
+  'booking.com': {
+    apiUrl: process.env.BOOKING_API_URL || '',
+    apiKey: process.env.BOOKING_API_KEY || '',
+    hotelId: process.env.BOOKING_HOTEL_ID || '',
+  },
+  'airbnb': {
+    apiUrl: process.env.AIRBNB_API_URL || '',
+    apiKey: process.env.AIRBNB_API_KEY || '',
+    listingId: process.env.AIRBNB_LISTING_ID || '',
+  },
+  'expedia': {
+    apiUrl: process.env.EXPEDIA_API_URL || '',
+    apiKey: process.env.EXPEDIA_API_KEY || '',
+    propertyId: process.env.EXPEDIA_PROPERTY_ID || '',
+  },
+  'vrbo': {
+    apiUrl: process.env.VRBO_API_URL || '',
+    apiKey: process.env.VRBO_API_KEY || '',
+    propertyId: process.env.VRBO_PROPERTY_ID || '',
+  },
+  'custom': {
+    apiUrl: process.env.CUSTOM_API_URL || '',
+    apiKey: process.env.CUSTOM_API_KEY || '',
+    propertyId: process.env.CUSTOM_PROPERTY_ID || '',
+  },
+};
+
+// Funzione per sincronizzare le prenotazioni da piattaforme esterne
+export async function syncExternalBookings(platform: keyof typeof PLATFORM_CONFIGS): Promise<void> {
+  try {
+    const config = PLATFORM_CONFIGS[platform];
+    
+    if (!config.apiUrl || !config.apiKey) {
+      throw new Error(`Configurazione mancante per ${platform}`);
+    }
+
+    const bookings = await fetchBookingsFromPlatform(platform, config);
+    
+    for (const booking of bookings) {
+      await processExternalBooking(booking);
+    }
+    
+    console.log(`✅ Sincronizzazione completata per ${platform}: ${bookings.length} prenotazioni`);
+  } catch (error) {
+    console.error(`❌ Errore sincronizzazione ${platform}:`, error);
+    throw error;
+  }
+}
+
+// Funzione per recuperare prenotazioni da una piattaforma specifica
+async function fetchBookingsFromPlatform(
+  platform: keyof typeof PLATFORM_CONFIGS,
+  config: typeof PLATFORM_CONFIGS[keyof typeof PLATFORM_CONFIGS]
+): Promise<ExternalBooking[]> {
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${config.apiKey}`,
+  };
+
+  let url = '';
+  
+  switch (platform) {
+    case 'booking.com':
+      url = `${config.apiUrl}/reservations?hotel_id=${config.hotelId}`;
+      break;
+    case 'airbnb':
+      url = `${config.apiUrl}/reservations?listing_id=${config.listingId}`;
+      break;
+    case 'expedia':
+      url = `${config.apiUrl}/bookings?property_id=${config.propertyId}`;
+      break;
+    case 'vrbo':
+      url = `${config.apiUrl}/bookings?property_id=${config.propertyId}`;
+      break;
+    case 'custom':
+      url = `${config.apiUrl}/bookings?property_id=${config.propertyId}`;
+      break;
+  }
+
+  const response = await fetch(url, { headers });
+  
+  if (!response.ok) {
+    throw new Error(`API Error ${response.status}: ${response.statusText}`);
+  }
+
+  const data = await response.json();
+  return transformPlatformData(platform, data);
+}
+
+// Trasforma i dati della piattaforma nel formato standardizzato
+function transformPlatformData(platform: keyof typeof PLATFORM_CONFIGS, data: any): ExternalBooking[] {
+  switch (platform) {
+    case 'booking.com':
+      return data.reservations?.map((res: any) => ({
+        platform: 'booking.com' as const,
+        externalId: res.reservation_id,
+        checkIn: res.checkin_date,
+        checkOut: res.checkout_date,
+        guestName: `${res.guest_name.first_name} ${res.guest_name.last_name}`,
+        guestEmail: res.guest_email,
+        guestPhone: res.guest_phone,
+        totalPrice: res.total_price,
+        status: res.status,
+        adults: res.adults,
+        children: res.children,
+        notes: res.special_requests,
+      })) || [];
+      
+    case 'airbnb':
+      return data.bookings?.map((booking: any) => ({
+        platform: 'airbnb' as const,
+        externalId: booking.id,
+        checkIn: booking.start_date,
+        checkOut: booking.end_date,
+        guestName: booking.guest.name,
+        guestEmail: booking.guest.email,
+        guestPhone: booking.guest.phone,
+        totalPrice: booking.total_price,
+        status: booking.status,
+        adults: booking.adults,
+        children: booking.children,
+        notes: booking.host_notes,
+      })) || [];
+      
+    case 'expedia':
+      return data.bookings?.map((booking: any) => ({
+        platform: 'expedia' as const,
+        externalId: booking.booking_id,
+        checkIn: booking.checkin_date,
+        checkOut: booking.checkout_date,
+        guestName: booking.primary_guest.name,
+        guestEmail: booking.primary_guest.email,
+        guestPhone: booking.primary_guest.phone,
+        totalPrice: booking.total_amount,
+        status: booking.status,
+        adults: booking.adults,
+        children: booking.children,
+        notes: booking.special_requests,
+      })) || [];
+      
+    case 'vrbo':
+      return data.bookings?.map((booking: any) => ({
+        platform: 'vrbo' as const,
+        externalId: booking.booking_id,
+        checkIn: booking.arrival_date,
+        checkOut: booking.departure_date,
+        guestName: booking.traveler.name,
+        guestEmail: booking.traveler.email,
+        guestPhone: booking.traveler.phone,
+        totalPrice: booking.total_amount,
+        status: booking.status,
+        adults: booking.adults,
+        children: booking.children,
+        notes: booking.special_requests,
+      })) || [];
+      
+    case 'custom':
+      return data.bookings?.map((booking: any) => ({
+        platform: 'custom' as const,
+        externalId: booking.id,
+        checkIn: booking.check_in,
+        checkOut: booking.check_out,
+        guestName: booking.guest_name,
+        guestEmail: booking.guest_email,
+        guestPhone: booking.guest_phone,
+        totalPrice: booking.total_price,
+        status: booking.status,
+        adults: booking.adults,
+        children: booking.children,
+        notes: booking.notes,
+      })) || [];
+      
+    default:
+      return [];
+  }
+}
+
+// Processa una prenotazione esterna e la salva nel database locale
+async function processExternalBooking(externalBooking: ExternalBooking): Promise<void> {
+  try {
+    // Verifica se la prenotazione esiste già
+    const existingBookings = await storage.getBookings();
+    const existingBooking = existingBookings.find(
+      booking => booking.externalId === externalBooking.externalId && 
+                booking.platform === externalBooking.platform
+    );
+
+    if (existingBooking) {
+      console.log(`⚠️  Prenotazione esistente: ${externalBooking.externalId}`);
+      return;
+    }
+
+    // Crea la prenotazione nel database locale
+    const newBooking = {
+      checkIn: externalBooking.checkIn,
+      checkOut: externalBooking.checkOut,
+      guestName: externalBooking.guestName,
+      guestEmail: externalBooking.guestEmail,
+      guestPhone: externalBooking.guestPhone || '',
+      adults: externalBooking.adults,
+      children: externalBooking.children || 0,
+      totalPrice: externalBooking.totalPrice,
+      status: externalBooking.status,
+      platform: externalBooking.platform,
+      externalId: externalBooking.externalId,
+      notes: externalBooking.notes || '',
+    };
+
+    await storage.createBooking(newBooking);
+    
+    // Aggiorna la disponibilità per le date della prenotazione
+    await updateAvailabilityForBooking(externalBooking.checkIn, externalBooking.checkOut);
+    
+    console.log(`✅ Prenotazione sincronizzata: ${externalBooking.externalId}`);
+  } catch (error) {
+    console.error(`❌ Errore processamento prenotazione ${externalBooking.externalId}:`, error);
+  }
+}
+
+// Aggiorna la disponibilità per le date di una prenotazione
+async function updateAvailabilityForBooking(checkIn: string, checkOut: string): Promise<void> {
+  const startDate = new Date(checkIn);
+  const endDate = new Date(checkOut);
+  
+  // Imposta come non disponibili tutte le date tra check-in e check-out
+  for (let date = new Date(startDate); date < endDate; date.setDate(date.getDate() + 1)) {
+    const dateStr = date.toISOString().split('T')[0];
+    
+    try {
+      await storage.updateAvailability(dateStr, false);
+    } catch (error) {
+      // Se la data non esiste, la crea come non disponibile
+      await storage.createAvailability({ date: dateStr, available: false });
+    }
+  }
+}
+
+// Funzione per sincronizzare tutte le piattaforme configurate
+export async function syncAllPlatforms(): Promise<void> {
+  const platforms = Object.keys(PLATFORM_CONFIGS) as (keyof typeof PLATFORM_CONFIGS)[];
+  
+  for (const platform of platforms) {
+    try {
+      await syncExternalBookings(platform);
+    } catch (error) {
+      console.error(`❌ Errore sincronizzazione ${platform}:`, error);
+    }
+  }
+}
+
+// Funzione per inviare una prenotazione locale a una piattaforma esterna
+export async function sendBookingToPlatform(
+  bookingId: number,
+  platform: keyof typeof PLATFORM_CONFIGS
+): Promise<void> {
+  try {
+    const bookings = await storage.getBookings();
+    const booking = bookings.find(b => b.id === bookingId);
+    
+    if (!booking) {
+      throw new Error(`Prenotazione ${bookingId} non trovata`);
+    }
+
+    const config = PLATFORM_CONFIGS[platform];
+    
+    if (!config.apiUrl || !config.apiKey) {
+      throw new Error(`Configurazione mancante per ${platform}`);
+    }
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${config.apiKey}`,
+    };
+
+    const payload = transformBookingForPlatform(booking, platform);
+    
+    const response = await fetch(`${config.apiUrl}/bookings`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`API Error ${response.status}: ${response.statusText}`);
+    }
+
+    console.log(`✅ Prenotazione inviata a ${platform}: ${bookingId}`);
+  } catch (error) {
+    console.error(`❌ Errore invio prenotazione a ${platform}:`, error);
+    throw error;
+  }
+}
+
+// Trasforma una prenotazione locale nel formato richiesto dalla piattaforma
+function transformBookingForPlatform(booking: any, platform: keyof typeof PLATFORM_CONFIGS): any {
+  const config = PLATFORM_CONFIGS[platform];
+  
+  switch (platform) {
+    case 'booking.com':
+      return {
+        hotel_id: config.hotelId,
+        checkin_date: booking.checkIn,
+        checkout_date: booking.checkOut,
+        guest_name: {
+          first_name: booking.guestName.split(' ')[0],
+          last_name: booking.guestName.split(' ').slice(1).join(' '),
+        },
+        guest_email: booking.guestEmail,
+        guest_phone: booking.guestPhone,
+        total_price: booking.totalPrice,
+        adults: booking.adults,
+        children: booking.children,
+        special_requests: booking.notes,
+      };
+      
+    case 'airbnb':
+      return {
+        listing_id: config.listingId,
+        start_date: booking.checkIn,
+        end_date: booking.checkOut,
+        guest: {
+          name: booking.guestName,
+          email: booking.guestEmail,
+          phone: booking.guestPhone,
+        },
+        total_price: booking.totalPrice,
+        adults: booking.adults,
+        children: booking.children,
+        host_notes: booking.notes,
+      };
+      
+    case 'custom':
+      return {
+        property_id: config.propertyId,
+        check_in: booking.checkIn,
+        check_out: booking.checkOut,
+        guest_name: booking.guestName,
+        guest_email: booking.guestEmail,
+        guest_phone: booking.guestPhone,
+        total_price: booking.totalPrice,
+        adults: booking.adults,
+        children: booking.children,
+        notes: booking.notes,
+      };
+      
+    default:
+      return booking;
+  }
+}

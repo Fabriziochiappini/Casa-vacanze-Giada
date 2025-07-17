@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema, insertBookingSchema, insertAvailabilitySchema } from "@shared/schema";
 import { z } from "zod";
+import { syncExternalBookings, syncAllPlatforms, sendBookingToPlatform } from "./booking-sync";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission
@@ -177,6 +178,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
           message: "Errore interno del server" 
         });
       }
+    }
+  });
+
+  // Sync routes for external booking platforms
+  app.post("/api/sync/:platform", async (req, res) => {
+    try {
+      const platform = req.params.platform as 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+      
+      if (!['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Piattaforma non supportata" 
+        });
+      }
+      
+      await syncExternalBookings(platform);
+      res.json({ success: true, message: `Sincronizzazione completata per ${platform}` });
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Errore di sincronizzazione" 
+      });
+    }
+  });
+
+  // Sync all platforms
+  app.post("/api/sync/all", async (req, res) => {
+    try {
+      await syncAllPlatforms();
+      res.json({ success: true, message: "Sincronizzazione completata per tutte le piattaforme" });
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Errore di sincronizzazione" 
+      });
+    }
+  });
+
+  // Send booking to external platform
+  app.post("/api/bookings/:id/send/:platform", async (req, res) => {
+    try {
+      const bookingId = parseInt(req.params.id);
+      const platform = req.params.platform as 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+      
+      if (!['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Piattaforma non supportata" 
+        });
+      }
+      
+      await sendBookingToPlatform(bookingId, platform);
+      res.json({ success: true, message: `Prenotazione inviata a ${platform}` });
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Errore nell'invio della prenotazione" 
+      });
     }
   });
 
