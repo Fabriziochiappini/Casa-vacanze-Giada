@@ -292,12 +292,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const payload = {
         authentication: {
-          apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9YGBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=',
+          apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9/GBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=', // Stessa chiave di setBooking
           propKey: process.env.BEDS24_PROP_KEY
         },
-        propId: '286075',
-        dateFrom: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        dateTo: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+        arrivalFrom: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0].replace(/-/g, ''),
+        arrivalTo: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0].replace(/-/g, ''),
+        includeInvoice: false,
+        includeInfoItems: false
       };
       
       const response = await fetch('https://api.beds24.com/json/getBookings', {

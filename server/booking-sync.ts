@@ -469,10 +469,26 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
 
     const result = await response.json();
     
+    console.log(`📋 Risposta Beds24 per prenotazione ${bookingId}:`, JSON.stringify(result, null, 2));
+    
+    // Controlla se c'è un errore nella risposta
+    if (result.error) {
+      await storage.updateBookingSyncStatus(bookingId, 'error', `Beds24 Error: ${result.error} (${result.errorCode || 'Unknown'})`);
+      throw new Error(`Beds24 Error: ${result.error} (${result.errorCode || 'Unknown'})`);
+    }
+    
     // Aggiorna lo stato della prenotazione con l'ID esterno
+    if (result.bookId) {
+      // Se Beds24 restituisce un bookId, salviamolo
+      await storage.updateBookingExternalId(bookingId, result.bookId.toString());
+      console.log(`✅ Prenotazione ${bookingId} creata su Beds24 - ID: ${result.bookId}`);
+    } else {
+      console.log(`⚠️ Prenotazione ${bookingId} inviata ma nessun bookId ricevuto`);
+    }
+    
     await storage.updateBookingSyncStatus(bookingId, 'synced');
     
-    console.log(`✅ Prenotazione ${bookingId} inviata a Beds24 con successo`);
+    console.log(`✅ Prenotazione ${bookingId} sincronizzata con successo`);
   } catch (error) {
     console.error(`❌ Errore invio prenotazione a Beds24:`, error);
     await storage.updateBookingSyncStatus(bookingId, 'error', error instanceof Error ? error.message : 'Errore sconosciuto');
