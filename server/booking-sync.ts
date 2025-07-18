@@ -399,14 +399,82 @@ export async function syncAllPlatforms(): Promise<void> {
   }
 }
 
+// Funzione per inviare una prenotazione locale a Beds24
+export async function sendBookingToBeds24(bookingId: number): Promise<void> {
+  try {
+    const booking = await storage.getBooking(bookingId);
+    
+    if (!booking) {
+      throw new Error(`Prenotazione ${bookingId} non trovata`);
+    }
+
+    const config = PLATFORM_CONFIGS['beds24'];
+    
+    if (!config.apiUrl || !config.apiKey) {
+      throw new Error(`Configurazione mancante per Beds24`);
+    }
+
+    // Aggiorna stato a "syncing"
+    await storage.updateBookingSyncStatus(bookingId, 'syncing');
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'token': config.apiKey,
+    };
+
+    // Trasforma la prenotazione nel formato Beds24
+    const payload = {
+      propId: config.propertyId,
+      arrival: booking.checkIn,
+      departure: booking.checkOut,
+      numAdult: booking.adults,
+      numChild: booking.children,
+      firstName: booking.guestName.split(' ')[0],
+      lastName: booking.guestName.split(' ').slice(1).join(' ') || '',
+      email: booking.guestEmail,
+      phone: booking.guestPhone || '',
+      price: (booking.totalPrice / 100).toFixed(2), // Converti da centesimi a euro
+      notes: booking.specialRequests || '',
+      status: booking.status === 'confirmed' ? 1 : 0,
+    };
+    
+    const response = await fetch(`${config.apiUrl}/bookings`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+      await storage.updateBookingSyncStatus(bookingId, 'error', errorData.error || 'Errore sync');
+      throw new Error(`API Error ${response.status}: ${errorData.error || response.statusText}`);
+    }
+
+    const result = await response.json();
+    
+    // Aggiorna lo stato della prenotazione con l'ID esterno
+    await storage.updateBookingSyncStatus(bookingId, 'synced');
+    
+    console.log(`✅ Prenotazione ${bookingId} inviata a Beds24 con successo`);
+  } catch (error) {
+    console.error(`❌ Errore invio prenotazione a Beds24:`, error);
+    await storage.updateBookingSyncStatus(bookingId, 'error', error instanceof Error ? error.message : 'Errore sconosciuto');
+    throw error;
+  }
+}
+
 // Funzione per inviare una prenotazione locale a una piattaforma esterna
 export async function sendBookingToPlatform(
   bookingId: number,
   platform: keyof typeof PLATFORM_CONFIGS
 ): Promise<void> {
+  if (platform === 'beds24') {
+    return await sendBookingToBeds24(bookingId);
+  }
+  
+  // Per altre piattaforme, implementazione generica
   try {
-    const bookings = await storage.getBookings();
-    const booking = bookings.find(b => b.id === bookingId);
+    const booking = await storage.getBooking(bookingId);
     
     if (!booking) {
       throw new Error(`Prenotazione ${bookingId} non trovata`);

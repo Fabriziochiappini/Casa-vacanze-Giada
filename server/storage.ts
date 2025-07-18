@@ -1,4 +1,6 @@
 import { users, contacts, bookings, availability, type User, type InsertUser, type Contact, type InsertContact, type Booking, type InsertBooking, type Availability, type InsertAvailability } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, gte, lte, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -14,6 +16,7 @@ export interface IStorage {
   getBookings(): Promise<Booking[]>;
   getBooking(id: number): Promise<Booking | undefined>;
   updateBookingStatus(id: number, status: string): Promise<Booking | undefined>;
+  updateBookingSyncStatus(id: number, syncStatus: string, syncError?: string): Promise<void>;
   getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]>;
   
   // Availability methods
@@ -21,6 +24,7 @@ export interface IStorage {
   getAvailabilityByDate(date: string): Promise<Availability | undefined>;
   getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]>;
   updateAvailability(date: string, available: boolean): Promise<Availability | undefined>;
+  getAvailability(): Promise<Availability[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -224,4 +228,126 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Database Storage Implementation
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(insertUser).returning();
+    return user;
+  }
+
+  async createContact(insertContact: InsertContact): Promise<Contact> {
+    const [contact] = await db.insert(contacts).values(insertContact).returning();
+    return contact;
+  }
+
+  async getContacts(): Promise<Contact[]> {
+    return await db.select().from(contacts).orderBy(desc(contacts.createdAt));
+  }
+
+  async getContact(id: number): Promise<Contact | undefined> {
+    const [contact] = await db.select().from(contacts).where(eq(contacts.id, id));
+    return contact || undefined;
+  }
+
+  async updateContactProcessed(id: number, processed: boolean): Promise<Contact | undefined> {
+    const [contact] = await db
+      .update(contacts)
+      .set({ processed })
+      .where(eq(contacts.id, id))
+      .returning();
+    return contact || undefined;
+  }
+
+  // Booking methods
+  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+    const [booking] = await db.insert(bookings).values(insertBooking).returning();
+    return booking;
+  }
+
+  async getBookings(): Promise<Booking[]> {
+    return await db.select().from(bookings).orderBy(desc(bookings.createdAt));
+  }
+
+  async getBooking(id: number): Promise<Booking | undefined> {
+    const [booking] = await db.select().from(bookings).where(eq(bookings.id, id));
+    return booking || undefined;
+  }
+
+  async updateBookingStatus(id: number, status: string): Promise<Booking | undefined> {
+    const [booking] = await db
+      .update(bookings)
+      .set({ status, updatedAt: sql`now()` })
+      .where(eq(bookings.id, id))
+      .returning();
+    return booking || undefined;
+  }
+
+  async updateBookingSyncStatus(id: number, syncStatus: string, syncError?: string): Promise<void> {
+    await db
+      .update(bookings)
+      .set({ syncStatus, syncError, updatedAt: sql`now()` })
+      .where(eq(bookings.id, id));
+  }
+
+  async getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]> {
+    return await db
+      .select()
+      .from(bookings)
+      .where(
+        and(
+          gte(bookings.checkIn, startDate),
+          lte(bookings.checkOut, endDate)
+        )
+      )
+      .orderBy(bookings.checkIn);
+  }
+
+  // Availability methods
+  async createAvailability(insertAvailability: InsertAvailability): Promise<Availability> {
+    const [av] = await db.insert(availability).values(insertAvailability).returning();
+    return av;
+  }
+
+  async getAvailabilityByDate(date: string): Promise<Availability | undefined> {
+    const [av] = await db.select().from(availability).where(eq(availability.date, date));
+    return av || undefined;
+  }
+
+  async getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]> {
+    return await db
+      .select()
+      .from(availability)
+      .where(
+        and(
+          gte(availability.date, startDate),
+          lte(availability.date, endDate)
+        )
+      )
+      .orderBy(availability.date);
+  }
+
+  async updateAvailability(date: string, available: boolean): Promise<Availability | undefined> {
+    const [av] = await db
+      .update(availability)
+      .set({ available })
+      .where(eq(availability.date, date))
+      .returning();
+    return av || undefined;
+  }
+
+  async getAvailability(): Promise<Availability[]> {
+    return await db.select().from(availability).orderBy(availability.date);
+  }
+}
+
+export const storage = new DatabaseStorage();

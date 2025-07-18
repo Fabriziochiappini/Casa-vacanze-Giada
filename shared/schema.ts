@@ -28,13 +28,17 @@ export const bookings = pgTable("bookings", {
   guestPhone: text("guest_phone"),
   checkIn: date("check_in").notNull(),
   checkOut: date("check_out").notNull(),
-  guests: integer("guests").notNull(),
+  adults: integer("adults").notNull().default(1),
+  children: integer("children").notNull().default(0),
   totalPrice: integer("total_price").notNull(), // price in cents
   status: text("status").notNull().default("pending"), // pending, confirmed, cancelled
   specialRequests: text("special_requests"),
-  platform: text("platform"), // booking.com, airbnb, expedia, vrbo, custom
+  platform: text("platform").default("direct"), // direct, beds24, booking.com, airbnb, expedia, vrbo, custom
   externalId: text("external_id"), // ID from external platform
+  syncStatus: text("sync_status").default("pending"), // pending, synced, error
+  syncError: text("sync_error"), // error message if sync failed
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const availability = pgTable("availability", {
@@ -71,7 +75,8 @@ export const insertBookingSchema = createInsertSchema(bookings).pick({
   guestPhone: true,
   checkIn: true,
   checkOut: true,
-  guests: true,
+  adults: true,
+  children: true,
   totalPrice: true,
   specialRequests: true,
 }).extend({
@@ -80,7 +85,8 @@ export const insertBookingSchema = createInsertSchema(bookings).pick({
   guestPhone: z.string().optional(),
   checkIn: z.string().refine((val) => !isNaN(Date.parse(val)), "Data di arrivo non valida"),
   checkOut: z.string().refine((val) => !isNaN(Date.parse(val)), "Data di partenza non valida"),
-  guests: z.number().min(1, "Almeno 1 ospite richiesto").max(8, "Massimo 8 ospiti"),
+  adults: z.number().min(1, "Almeno 1 adulto richiesto").max(8, "Massimo 8 adulti"),
+  children: z.number().min(0, "Numero bambini non valido").max(8, "Massimo 8 bambini"),
   totalPrice: z.number().min(0),
   specialRequests: z.string().optional(),
 });

@@ -65,20 +65,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Booking routes
   app.post("/api/bookings", async (req, res) => {
     try {
-      const validatedData = insertBookingSchema.parse(req.body);
+      const bookingData = {
+        ...req.body,
+        platform: 'direct',
+        status: 'pending',
+        syncStatus: 'pending'
+      };
+      
+      const validatedData = insertBookingSchema.parse(bookingData);
       const booking = await storage.createBooking(validatedData);
+      
+      // Automatically sync with Beds24 in background
+      setImmediate(async () => {
+        try {
+          await sendBookingToPlatform(booking.id, 'beds24');
+        } catch (error) {
+          console.error('Errore sync automatico con Beds24:', error);
+        }
+      });
+      
       res.json({ success: true, booking });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ 
           success: false, 
-          message: "Dati non validi", 
+          message: "Dati prenotazione non validi", 
           errors: error.errors 
         });
       } else {
         res.status(500).json({ 
           success: false, 
-          message: "Errore interno del server" 
+          message: "Errore nella creazione della prenotazione" 
         });
       }
     }
@@ -127,10 +144,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const availability = await storage.getAvailabilityByDateRange(
+      let availability = await storage.getAvailabilityByDateRange(
         startDate as string, 
         endDate as string
       );
+      
+      // If no availability data exists, create default availability
+      if (availability.length === 0) {
+        const start = new Date(startDate as string);
+        const end = new Date(endDate as string);
+        const defaultAvailability = [];
+        
+        for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+          const dateStr = date.toISOString().split('T')[0];
+          const av = await storage.createAvailability({
+            date: dateStr,
+            available: true,
+            price: 8000, // €80 per night in cents
+            minStay: 1,
+            maxStay: 30
+          });
+          defaultAvailability.push(av);
+        }
+        availability = defaultAvailability;
+      }
+      
       res.json(availability);
     } catch (error) {
       res.status(500).json({ 
@@ -217,6 +255,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: error instanceof Error ? error.message : "Errore di sincronizzazione" 
+      });
+    }
+  });
+
+  // Sync booking to Beds24 manually
+  app.post("/api/sync/booking/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await sendBookingToPlatform(id, 'beds24');
+      res.json({ 
+        success: true, 
+        message: "Prenotazione sincronizzata con Beds24" 
+      });
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nella sincronizzazione", 
+        error: error instanceof Error ? error.message : "Errore sconosciuto"
       });
     }
   });

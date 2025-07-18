@@ -7,6 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
 import { BookingSection } from "@/components/booking-section";
+import DirectBooking from "@/components/direct-booking";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 import { useLanguage } from "@/contexts/language-context";
@@ -88,6 +89,24 @@ export default function HomePage() {
 
       <Gallery />
       <BookingSection />
+      
+      {/* Direct Booking Section */}
+      <div className="py-20 bg-gradient-to-br from-ocean-50 to-jade-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold gradient-heading mb-4">
+                {t('booking.direct.title', 'Prenotazione Diretta')}
+              </h2>
+              <p className="text-xl text-ocean-600 max-w-3xl mx-auto">
+                {t('booking.direct.subtitle', 'Prenota direttamente dal nostro sito con sincronizzazione automatica su tutte le piattaforme')}
+              </p>
+            </div>
+          </ScrollReveal>
+          <DirectBooking />
+        </div>
+      </div>
+      
       <Reviews />
       <FAQ />
 
