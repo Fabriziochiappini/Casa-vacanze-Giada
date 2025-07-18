@@ -422,8 +422,8 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
       'token': config.apiKey,
     };
 
-    // Trasforma la prenotazione nel formato Beds24
-    const payload = {
+    // Trasforma la prenotazione nel formato Beds24 (deve essere un array)
+    const payload = [{
       propId: config.propertyId,
       arrival: booking.checkIn,
       departure: booking.checkOut,
@@ -436,9 +436,9 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
       price: (booking.totalPrice / 100).toFixed(2), // Converti da centesimi a euro
       notes: booking.specialRequests || '',
       status: booking.status === 'confirmed' ? 1 : 0,
-    };
+    }];
     
-    const response = await fetch(`${config.apiUrl}/bookings`, {
+    const response = await fetch(`${config.apiUrl}/setBooking`, {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),

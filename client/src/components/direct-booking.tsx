@@ -55,7 +55,10 @@ export default function DirectBooking() {
   // Check availability
   const { data: availability, isLoading: availabilityLoading } = useQuery({
     queryKey: ['availability', formData.checkIn, formData.checkOut],
-    queryFn: () => apiRequest('GET', `/api/availability?startDate=${formData.checkIn}&endDate=${formData.checkOut}`),
+    queryFn: async () => {
+      const response = await apiRequest('GET', `/api/availability?startDate=${formData.checkIn}&endDate=${formData.checkOut}`);
+      return response.json();
+    },
     enabled: !!(formData.checkIn && formData.checkOut)
   });
 
@@ -67,6 +70,10 @@ export default function DirectBooking() {
         nights,
         pricePerNight: basePrice * 100
       });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Errore nella prenotazione');
+      }
       return response.json();
     },
     onSuccess: (data) => {
@@ -110,7 +117,7 @@ export default function DirectBooking() {
     createBookingMutation.mutate(formData);
   };
 
-  const isAvailable = availability?.every((day: any) => day.available) ?? false;
+  const isAvailable = Array.isArray(availability) ? availability.every((day: any) => day.available) : false;
 
   return (
     <div className="w-full max-w-4xl mx-auto p-6">

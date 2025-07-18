@@ -75,14 +75,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertBookingSchema.parse(bookingData);
       const booking = await storage.createBooking(validatedData);
       
-      // Automatically sync with Beds24 in background
-      setImmediate(async () => {
-        try {
-          await sendBookingToPlatform(booking.id, 'beds24');
-        } catch (error) {
-          console.error('Errore sync automatico con Beds24:', error);
-        }
-      });
+      // Note: Beds24 sync can be done manually via sync panel
+      // Auto-sync temporarily disabled pending API configuration
+      console.log(`✅ Prenotazione diretta creata: ${booking.id} - ${booking.guestName}`);
       
       res.json({ success: true, booking });
     } catch (error) {
