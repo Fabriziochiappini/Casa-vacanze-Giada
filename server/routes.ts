@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertContactSchema, insertBookingSchema, insertAvailabilitySchema } from "@shared/schema";
 import { z } from "zod";
 import { syncExternalBookings, syncAllPlatforms, sendBookingToPlatform, syncBeds24Calendar } from "./booking-sync";
+import { sendBookingNotification, sendSyncErrorNotification, sendSyncSuccessNotification } from "./email-notification";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission
@@ -75,9 +76,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertBookingSchema.parse(bookingData);
       const booking = await storage.createBooking(validatedData);
       
-      // Note: Beds24 sync can be done manually via sync panel
-      // Auto-sync temporarily disabled pending API configuration
-      console.log(`✅ Prenotazione diretta creata: ${booking.id} - ${booking.guestName}`);
+      // Send immediate notification to property owner
+      await sendBookingNotification(booking);
+      
+      // Automatically sync with Beds24 in background
+      setImmediate(async () => {
+        try {
+          await sendBookingToPlatform(booking.id, 'beds24');
+          await sendSyncSuccessNotification(booking);
+        } catch (error) {
+          console.error('Errore sync automatico con Beds24:', error);
+          await sendSyncErrorNotification(booking, error instanceof Error ? error.message : 'Errore sconosciuto');
+        }
+      });
       
       res.json({ success: true, booking });
     } catch (error) {
