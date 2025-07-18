@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 // Schema per la sincronizzazione con piattaforme esterne
 const externalBookingSchema = z.object({
-  platform: z.enum(['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom']),
+  platform: z.enum(['beds24', 'booking.com', 'airbnb', 'expedia', 'vrbo', 'custom']),
   externalId: z.string(),
   checkIn: z.string(),
   checkOut: z.string(),
@@ -22,6 +22,12 @@ export type ExternalBooking = z.infer<typeof externalBookingSchema>;
 
 // Configurazione delle API esterne
 const PLATFORM_CONFIGS = {
+  'beds24': {
+    apiUrl: 'https://beds24.com/api/v2',
+    apiKey: process.env.BEDS24_API_KEY || '',
+    inviteToken: process.env.BEDS24_INVITE_TOKEN || '',
+    propertyId: process.env.BEDS24_PROPERTY_ID || '',
+  },
   'booking.com': {
     apiUrl: process.env.BOOKING_API_URL || '',
     apiKey: process.env.BOOKING_API_KEY || '',
@@ -84,6 +90,13 @@ async function fetchBookingsFromPlatform(
   let url = '';
   
   switch (platform) {
+    case 'beds24':
+      url = `${config.apiUrl}/bookings`;
+      headers['X-Beds24-Token'] = config.inviteToken;
+      if (config.propertyId) {
+        url += `?propId=${config.propertyId}`;
+      }
+      break;
     case 'booking.com':
       url = `${config.apiUrl}/reservations?hotel_id=${config.hotelId}`;
       break;
@@ -114,6 +127,22 @@ async function fetchBookingsFromPlatform(
 // Trasforma i dati della piattaforma nel formato standardizzato
 function transformPlatformData(platform: keyof typeof PLATFORM_CONFIGS, data: any): ExternalBooking[] {
   switch (platform) {
+    case 'beds24':
+      return data.bookings?.map((booking: any) => ({
+        platform: 'beds24' as const,
+        externalId: booking.bookId.toString(),
+        checkIn: booking.arrival,
+        checkOut: booking.departure,
+        guestName: `${booking.firstName} ${booking.lastName}`,
+        guestEmail: booking.email,
+        guestPhone: booking.phone,
+        totalPrice: parseFloat(booking.price),
+        status: booking.status === 1 ? 'confirmed' : booking.status === 2 ? 'cancelled' : 'pending',
+        adults: booking.numAdult || 1,
+        children: booking.numChild || 0,
+        notes: booking.notes || '',
+      })) || [];
+      
     case 'booking.com':
       return data.reservations?.map((res: any) => ({
         platform: 'booking.com' as const,
@@ -320,6 +349,21 @@ function transformBookingForPlatform(booking: any, platform: keyof typeof PLATFO
   const config = PLATFORM_CONFIGS[platform];
   
   switch (platform) {
+    case 'beds24':
+      return {
+        propId: config.propertyId,
+        arrival: booking.checkIn,
+        departure: booking.checkOut,
+        firstName: booking.guestName.split(' ')[0],
+        lastName: booking.guestName.split(' ').slice(1).join(' '),
+        email: booking.guestEmail,
+        phone: booking.guestPhone,
+        price: booking.totalPrice,
+        numAdult: booking.adults,
+        numChild: booking.children,
+        notes: booking.notes,
+      };
+      
     case 'booking.com':
       return {
         hotel_id: config.hotelId,

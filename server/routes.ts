@@ -126,7 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           message: "startDate e endDate sono richiesti" 
         });
       }
-      
+
       const availability = await storage.getAvailabilityByDateRange(
         startDate as string, 
         endDate as string
@@ -184,15 +184,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Sync routes for external booking platforms
   app.post("/api/sync/:platform", async (req, res) => {
     try {
-      const platform = req.params.platform as 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
-      
-      if (!['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
+      const platform = req.params.platform as 'beds24' | 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+
+      if (!['beds24', 'booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
         return res.status(400).json({ 
           success: false, 
           message: "Piattaforma non supportata" 
         });
       }
-      
+
       await syncExternalBookings(platform);
       res.json({ success: true, message: `Sincronizzazione completata per ${platform}` });
     } catch (error) {
@@ -220,15 +220,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/bookings/:id/send/:platform", async (req, res) => {
     try {
       const bookingId = parseInt(req.params.id);
-      const platform = req.params.platform as 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
-      
-      if (!['booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
+      const platform = req.params.platform as 'beds24' | 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+
+      if (!['beds24', 'booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
         return res.status(400).json({ 
           success: false, 
           message: "Piattaforma non supportata" 
         });
       }
-      
+
       await sendBookingToPlatform(bookingId, platform);
       res.json({ success: true, message: `Prenotazione inviata a ${platform}` });
     } catch (error) {

@@ -8,7 +8,7 @@ interface SyncPanelProps {
   onClose: () => void;
 }
 
-type Platform = 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+type Platform = 'beds24' | 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
 
 interface SyncStatus {
   platform: Platform;
@@ -22,6 +22,7 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [syncStatuses, setSyncStatuses] = useState<SyncStatus[]>([
+    { platform: 'beds24', isActive: false, status: 'idle' },
     { platform: 'booking.com', isActive: false, status: 'idle' },
     { platform: 'airbnb', isActive: false, status: 'idle' },
     { platform: 'expedia', isActive: false, status: 'idle' },
@@ -32,6 +33,7 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
   const [autoSyncInterval, setAutoSyncInterval] = useState(30); // minutes
 
   const platformLabels: Record<Platform, string> = {
+    'beds24': 'Beds24',
     'booking.com': 'Booking.com',
     'airbnb': 'Airbnb',
     'expedia': 'Expedia',
@@ -40,6 +42,7 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
   };
 
   const platformColors: Record<Platform, string> = {
+    'beds24': 'bg-green-600',
     'booking.com': 'bg-blue-600',
     'airbnb': 'bg-pink-600',
     'expedia': 'bg-yellow-600',
