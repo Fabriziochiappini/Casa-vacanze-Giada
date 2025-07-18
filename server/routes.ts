@@ -283,6 +283,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Verify Beds24 connection and bookings
+  app.get("/api/beds24/verify", async (req, res) => {
+    try {
+      const headers = {
+        'Content-Type': 'application/json',
+      };
+      
+      const payload = {
+        authentication: {
+          apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9YGBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=',
+          propKey: process.env.BEDS24_PROP_KEY
+        },
+        propId: '286075',
+        dateFrom: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        dateTo: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+      };
+      
+      const response = await fetch('https://api.beds24.com/json/getBookings', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+      
+      const localBookings = await storage.getBookings();
+      const syncedBookings = localBookings.filter(b => b.syncStatus === 'synced');
+      
+      res.json({
+        success: response.ok,
+        status: response.status,
+        beds24Response: result,
+        localSyncedCount: syncedBookings.length,
+        syncedBookings: syncedBookings.map(b => ({
+          id: b.id,
+          name: b.guestName,
+          checkIn: b.checkIn,
+          checkOut: b.checkOut,
+          syncStatus: b.syncStatus
+        }))
+      });
+    } catch (error) {
+      console.error("Errore verifica Beds24:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Errore sconosciuto" 
+      });
+    }
+  });
+
   // Test connection to external platform
   app.post("/api/test/:platform", async (req, res) => {
     try {

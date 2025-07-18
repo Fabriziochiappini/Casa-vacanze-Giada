@@ -427,26 +427,32 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
     const lastNight = new Date(checkOutDate);
     lastNight.setDate(lastNight.getDate() - 1); // lastNight è il giorno prima del checkout
     
+    // Separa nome e cognome se possibile
+    const guestNameParts = booking.guestName.split(' ');
+    const guestFirstName = guestNameParts.length > 1 ? guestNameParts[0] : '';
+    const guestLastName = guestNameParts.length > 1 ? guestNameParts.slice(1).join(' ') : booking.guestName;
+    
     const payload = {
       authentication: {
         apiKey: config.apiKey,
-        propKey: process.env.BEDS24_PROP_KEY
+        propKey: config.propKey
       },
-      roomId: config.propertyId, // Uso propertyId come roomId
+      roomId: config.propertyId,
       firstNight: checkInDate.toISOString().split('T')[0],
       lastNight: lastNight.toISOString().split('T')[0],
       numAdult: booking.adults,
       numChild: booking.children,
-      guestName: booking.guestName,
+      guestFirstName: guestFirstName,
+      guestName: guestLastName,
       guestEmail: booking.guestEmail,
       guestPhone: booking.guestPhone || '',
       price: (booking.totalPrice / 100).toFixed(2),
       notes: booking.specialRequests || '',
-      status: booking.status === 'confirmed' ? 1 : 0,
+      status: 1, // Sempre confermata per le nuove prenotazioni
       notifyGuest: false,
       notifyHost: true,
       assignBooking: true,
-      checkAvailability: true
+      checkAvailability: false // Disabilitato per evitare conflitti
     };
     
     const response = await fetch('https://api.beds24.com/json/setBooking', {
