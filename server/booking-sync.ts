@@ -24,10 +24,10 @@ export type ExternalBooking = z.infer<typeof externalBookingSchema>;
 const PLATFORM_CONFIGS = {
   'beds24': {
     apiUrl: 'https://beds24.com/api/v2',
-    apiKey: process.env.BEDS24_API_KEY || '',
+    apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9YGBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=',
     invoiceKey: process.env.BEDS24_INVOICE_KEY || '',
     propKey: process.env.BEDS24_PROP_KEY || '',
-    propertyId: process.env.BEDS24_PROPERTY_ID || '',
+    propertyId: process.env.BEDS24_PROPERTY_ID || '286075',
   },
   'booking.com': {
     apiUrl: process.env.BOOKING_API_URL || '',
@@ -94,9 +94,9 @@ async function fetchBookingsFromPlatform(
     case 'beds24':
       url = `${config.apiUrl}/bookings`;
       headers['token'] = config.apiKey;
-      delete headers['Authorization']; // Beds24 usa un sistema di autenticazione diverso
+      delete headers['Authorization']; // Beds24 usa il token nell'header
       if (config.propertyId) {
-        url += `?propId=${config.propertyId}&invoiceKey=${config.invoiceKey}&propKey=${config.propKey}`;
+        url += `?propId=${config.propertyId}`;
       }
       break;
     case 'booking.com':
@@ -290,13 +290,109 @@ async function updateAvailabilityForBooking(checkIn: string, checkOut: string): 
   }
 }
 
+// Funzione per sincronizzare specificamente Beds24 via iCal
+export async function syncBeds24Calendar(): Promise<void> {
+  const propertyId = process.env.BEDS24_PROPERTY_ID;
+  if (!propertyId) {
+    throw new Error('BEDS24_PROPERTY_ID non configurato');
+  }
+
+  // URL iCal pubblico di Beds24
+  const icalUrl = `https://beds24.com/ical.php?propid=${propertyId}`;
+  
+  try {
+    console.log(`🔄 Sincronizzando calendario Beds24...`);
+    const response = await fetch(icalUrl);
+    
+    if (!response.ok) {
+      throw new Error(`Errore nel recupero calendario iCal: ${response.status}`);
+    }
+    
+    const icalData = await response.text();
+    
+    // Parsa il calendario iCal
+    const bookings = parseICalData(icalData);
+    
+    // Salva le prenotazioni nel database
+    for (const booking of bookings) {
+      await processExternalBooking(booking);
+    }
+    
+    console.log(`✅ Sincronizzate ${bookings.length} prenotazioni da Beds24`);
+  } catch (error) {
+    console.error('❌ Errore nella sincronizzazione Beds24:', error);
+    throw error;
+  }
+}
+
+// Parsa i dati iCal di Beds24 e converte in prenotazioni
+function parseICalData(icalData: string): ExternalBooking[] {
+  const bookings: ExternalBooking[] = [];
+  const lines = icalData.split('\n');
+  let currentEvent: any = null;
+  
+  for (const line of lines) {
+    const trimmedLine = line.trim();
+    
+    if (trimmedLine === 'BEGIN:VEVENT') {
+      currentEvent = {};
+    } else if (trimmedLine === 'END:VEVENT' && currentEvent) {
+      if (currentEvent.dtstart && currentEvent.dtend) {
+        bookings.push({
+          platform: 'beds24',
+          externalId: currentEvent.uid || `beds24-${Date.now()}`,
+          checkIn: formatICalDate(currentEvent.dtstart),
+          checkOut: formatICalDate(currentEvent.dtend),
+          guestName: currentEvent.summary || 'Ospite Beds24',
+          guestEmail: '',
+          guestPhone: '',
+          totalPrice: 0,
+          status: 'confirmed',
+          adults: 1,
+          children: 0,
+          notes: currentEvent.description || ''
+        });
+      }
+      currentEvent = null;
+    } else if (currentEvent) {
+      if (trimmedLine.startsWith('DTSTART:')) {
+        currentEvent.dtstart = trimmedLine.substring(8);
+      } else if (trimmedLine.startsWith('DTEND:')) {
+        currentEvent.dtend = trimmedLine.substring(6);
+      } else if (trimmedLine.startsWith('SUMMARY:')) {
+        currentEvent.summary = trimmedLine.substring(8);
+      } else if (trimmedLine.startsWith('DESCRIPTION:')) {
+        currentEvent.description = trimmedLine.substring(12);
+      } else if (trimmedLine.startsWith('UID:')) {
+        currentEvent.uid = trimmedLine.substring(4);
+      }
+    }
+  }
+  
+  return bookings;
+}
+
+// Converte una data iCal nel formato YYYY-MM-DD
+function formatICalDate(icalDate: string): string {
+  // Formato iCal: YYYYMMDD o YYYYMMDDTHHMMSS
+  const dateOnly = icalDate.split('T')[0];
+  const year = dateOnly.substring(0, 4);
+  const month = dateOnly.substring(4, 6);
+  const day = dateOnly.substring(6, 8);
+  return `${year}-${month}-${day}`;
+}
+
 // Funzione per sincronizzare tutte le piattaforme configurate
 export async function syncAllPlatforms(): Promise<void> {
   const platforms = Object.keys(PLATFORM_CONFIGS) as (keyof typeof PLATFORM_CONFIGS)[];
   
   for (const platform of platforms) {
     try {
-      await syncExternalBookings(platform);
+      if (platform === 'beds24') {
+        await syncBeds24Calendar();
+      } else {
+        await syncExternalBookings(platform);
+      }
     } catch (error) {
       console.error(`❌ Errore sincronizzazione ${platform}:`, error);
     }

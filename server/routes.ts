@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSchema, insertBookingSchema, insertAvailabilitySchema } from "@shared/schema";
 import { z } from "zod";
-import { syncExternalBookings, syncAllPlatforms, sendBookingToPlatform } from "./booking-sync";
+import { syncExternalBookings, syncAllPlatforms, sendBookingToPlatform, syncBeds24Calendar } from "./booking-sync";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission
@@ -193,7 +193,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      await syncExternalBookings(platform);
+      if (platform === 'beds24') {
+        await syncBeds24Calendar();
+      } else {
+        await syncExternalBookings(platform);
+      }
       res.json({ success: true, message: `Sincronizzazione completata per ${platform}` });
     } catch (error) {
       res.status(500).json({ 
@@ -230,78 +234,79 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       if (platform === 'beds24') {
-        // Test specifico per Beds24
-        const apiKey = process.env.BEDS24_API_KEY;
-        const invoiceKey = process.env.BEDS24_INVOICE_KEY;
-        const propKey = process.env.BEDS24_PROP_KEY;
+        // Test con il nuovo token API
         const propertyId = process.env.BEDS24_PROPERTY_ID;
+        const newToken = 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9YGBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=';
         
-        if (!apiKey || !invoiceKey || !propKey || !propertyId) {
+        if (!propertyId) {
           return res.status(400).json({ 
             success: false, 
-            message: "Credenziali Beds24 mancanti" 
+            message: "BEDS24_PROPERTY_ID mancante" 
           });
         }
         
-        // Test con diverse varianti di autenticazione
-        const testVariants = [
-          // Variante 1: Token nell'header
-          {
-            headers: { 'Content-Type': 'application/json', 'token': apiKey },
-            url: `https://beds24.com/api/v2/bookings?propId=${propertyId}&invoiceKey=${invoiceKey}&propKey=${propKey}`
-          },
-          // Variante 2: Solo nell'URL
-          {
-            headers: { 'Content-Type': 'application/json' },
-            url: `https://beds24.com/api/v2/bookings?token=${apiKey}&propId=${propertyId}&invoiceKey=${invoiceKey}&propKey=${propKey}`
-          },
-          // Variante 3: API v1
-          {
-            headers: { 'Content-Type': 'application/json' },
-            url: `https://beds24.com/api/bookings/${propertyId}?token=${apiKey}`
-          },
-          // Variante 4: Usando Invite Code come token
-          {
-            headers: { 'Content-Type': 'application/json' },
-            url: `https://beds24.com/api/v2/bookings?token=C6YMRy6HWG/rsdBo93+w0pvs3urCOgdxGSFQAgGhzENlcesGywNSoSqWaC0fSDbymXqEzIEvcxUFKOMHY8rk2CgMei3Pe2XJcuUuKd1ze1YbEI028zembFocnFBEN5WeXYn1IOjU2b+xpAN8TvNqEY2iOAybbsserbhIJfBhTzM=&propId=${propertyId}`
-          }
-        ];
-        
-        let successResult = null;
-        const errors = [];
-        
-        for (const [index, variant] of testVariants.entries()) {
-          try {
-            console.log(`🔍 Testing Beds24 variant ${index + 1}:`, variant.url);
-            const response = await fetch(variant.url, { headers: variant.headers });
-            const data = await response.json();
-            
-            if (response.ok) {
-              successResult = {
-                variant: index + 1,
-                status: response.status,
-                data: data
-              };
-              break;
-            } else {
-              errors.push(`Variant ${index + 1}: ${response.status} - ${data.error || data.message || 'Unknown error'}`);
+        try {
+          // Test con il nuovo token
+          const testVariants = [
+            // Variante 1: Token nell'header
+            {
+              headers: { 'Content-Type': 'application/json', 'token': newToken },
+              url: `https://beds24.com/api/v2/bookings?propId=${propertyId}`
+            },
+            // Variante 2: Token nell'URL
+            {
+              headers: { 'Content-Type': 'application/json' },
+              url: `https://beds24.com/api/v2/bookings?token=${encodeURIComponent(newToken)}&propId=${propertyId}`
+            },
+            // Variante 3: API v1 con token
+            {
+              headers: { 'Content-Type': 'application/json' },
+              url: `https://beds24.com/api/bookings/${propertyId}?token=${encodeURIComponent(newToken)}`
             }
-          } catch (error) {
-            errors.push(`Variant ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+          ];
+          
+          let successResult = null;
+          const errors = [];
+          
+          for (const [index, variant] of testVariants.entries()) {
+            try {
+              console.log(`🔍 Testing Beds24 variant ${index + 1} with new token`);
+              const response = await fetch(variant.url, { headers: variant.headers });
+              
+              if (response.ok) {
+                const data = await response.json();
+                successResult = {
+                  variant: index + 1,
+                  status: response.status,
+                  data: data
+                };
+                break;
+              } else {
+                const errorData = await response.json().catch(() => ({ error: 'Invalid JSON' }));
+                errors.push(`Variant ${index + 1}: ${response.status} - ${errorData.error || errorData.message || 'Unknown error'}`);
+              }
+            } catch (error) {
+              errors.push(`Variant ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            }
           }
-        }
-        
-        if (successResult) {
-          res.json({ 
-            success: true, 
-            message: `Beds24 connesso con successo (variant ${successResult.variant})`,
-            data: successResult
-          });
-        } else {
-          res.status(400).json({ 
+          
+          if (successResult) {
+            res.json({ 
+              success: true, 
+              message: `Beds24 connesso con successo (variant ${successResult.variant})`,
+              data: successResult
+            });
+          } else {
+            res.status(400).json({ 
+              success: false, 
+              message: "Tutte le varianti di connessione Beds24 fallite",
+              errors: errors
+            });
+          }
+        } catch (error) {
+          res.status(500).json({ 
             success: false, 
-            message: "Tutte le varianti di connessione Beds24 fallite",
-            errors: errors
+            message: `Errore test Beds24: ${error instanceof Error ? error.message : 'Errore sconosciuto'}`
           });
         }
       } else {
