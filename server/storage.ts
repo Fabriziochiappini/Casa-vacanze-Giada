@@ -288,6 +288,18 @@ export class DatabaseStorage implements IStorage {
   // Booking methods
   async createBooking(insertBooking: InsertBooking): Promise<Booking> {
     const [booking] = await db.insert(bookings).values(insertBooking).returning();
+    
+    // Mark dates as unavailable in the availability calendar
+    const checkIn = new Date(insertBooking.checkIn);
+    const checkOut = new Date(insertBooking.checkOut);
+    const current = new Date(checkIn);
+    
+    while (current < checkOut) {
+      const dateStr = current.toISOString().split('T')[0];
+      await this.updateAvailability(dateStr, false);
+      current.setDate(current.getDate() + 1);
+    }
+    
     return booking;
   }
 
