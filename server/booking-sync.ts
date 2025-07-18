@@ -445,7 +445,7 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
       mobile: booking.guestPhone || '',
       price: (booking.totalPrice / 100).toFixed(2),
       notes: booking.specialRequests || '',
-      // Rimuovo status - lascio che Beds24 lo assegni automaticamente
+      status: 1, // 1 = Confermato, necessario per apparire nel calendario
       roomQty: 1,
       unitId: 1,
       source: 'Direct Website',

@@ -6,7 +6,7 @@ import { HeroSection } from "@/components/hero-section";
 import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
-import { BookingSection } from "@/components/booking-section";
+
 import IntegratedBookingCalendar from "@/components/integrated-booking-calendar";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
@@ -88,7 +88,6 @@ export default function HomePage() {
       </div>
 
       <Gallery />
-      <BookingSection />
       
       {/* Direct Booking Section */}
       <div className="py-20 bg-gradient-to-br from-ocean-50 to-jade-50">
