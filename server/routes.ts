@@ -209,6 +209,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await syncAllPlatforms();
       res.json({ success: true, message: "Sincronizzazione completata per tutte le piattaforme" });
     } catch (error) {
+      console.error("Errore sync all:", error);
       res.status(500).json({ 
         success: false, 
         message: error instanceof Error ? error.message : "Errore di sincronizzazione" 
