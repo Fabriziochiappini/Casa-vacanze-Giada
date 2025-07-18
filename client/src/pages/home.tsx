@@ -7,7 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
 import { BookingSection } from "@/components/booking-section";
-import DirectBooking from "@/components/direct-booking";
+import IntegratedBookingCalendar from "@/components/integrated-booking-calendar";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 import { useLanguage } from "@/contexts/language-context";
@@ -103,7 +103,7 @@ export default function HomePage() {
               </p>
             </div>
           </ScrollReveal>
-          <DirectBooking />
+          <IntegratedBookingCalendar />
         </div>
       </div>
       
