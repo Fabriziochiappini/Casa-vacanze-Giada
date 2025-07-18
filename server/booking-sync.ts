@@ -430,7 +430,7 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
     const guestFirstName = guestNameParts.length > 1 ? guestNameParts[0] : '';
     const guestLastName = guestNameParts.length > 1 ? guestNameParts.slice(1).join(' ') : booking.guestName;
     
-    // L'API V2 si aspetta un array di prenotazioni
+    // L'API V2 si aspetta un array di prenotazioni con struttura completa
     const payload = [{
       propId: config.propertyId,
       roomId: 596605, // Room ID corretto fornito dall'utente
@@ -438,14 +438,19 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
       departure: checkOutDate.toISOString().split('T')[0],
       numAdult: booking.adults,
       numChild: booking.children,
-      guestFirstName: guestFirstName,
-      guestName: guestLastName,
-      guestEmail: booking.guestEmail,
-      guestPhone: booking.guestPhone || '',
+      firstName: guestFirstName,
+      lastName: guestLastName,
+      email: booking.guestEmail,
+      phone: booking.guestPhone || '',
+      mobile: booking.guestPhone || '',
       price: (booking.totalPrice / 100).toFixed(2),
       notes: booking.specialRequests || '',
-      status: 2, // 2 = Confirmed (invece di 1)
-      source: 'Direct Website'
+      // Rimuovo status - lascio che Beds24 lo assegni automaticamente
+      roomQty: 1,
+      unitId: 1,
+      source: 'Direct Website',
+      referer: 'API',
+      lang: 'it'
     }];
     
     const response = await fetch(`${config.apiUrl}/bookings`, {
