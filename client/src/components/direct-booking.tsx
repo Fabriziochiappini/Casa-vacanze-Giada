@@ -117,7 +117,9 @@ export default function DirectBooking() {
     createBookingMutation.mutate(formData);
   };
 
-  const isAvailable = Array.isArray(availability) ? availability.every((day: any) => day.available) : false;
+  // Check availability excluding checkout date (guests leave that day, so it doesn't need to be available)
+  const isAvailable = Array.isArray(availability) ? 
+    availability.slice(0, -1).every((day: any) => day.available) : false;
 
   return (
     <div className="w-full max-w-4xl mx-auto p-6">

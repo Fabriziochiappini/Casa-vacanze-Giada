@@ -74,6 +74,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
       
       const validatedData = insertBookingSchema.parse(bookingData);
+      
+      // Check availability for booking dates (excluding checkout date)
+      const checkIn = new Date(validatedData.checkIn);
+      const checkOut = new Date(validatedData.checkOut);
+      const availabilityCheck = await storage.getAvailabilityByDateRange(
+        validatedData.checkIn, 
+        new Date(checkOut.getTime() - 86400000).toISOString().split('T')[0] // Exclude checkout date
+      );
+      
+      const hasUnavailableDates = availabilityCheck.some(day => !day.available);
+      if (hasUnavailableDates) {
+        return res.status(400).json({
+          success: false,
+          message: "Date non disponibili per la prenotazione"
+        });
+      }
       const booking = await storage.createBooking(validatedData);
       
       // Send immediate notification to property owner
