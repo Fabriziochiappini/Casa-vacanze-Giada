@@ -259,6 +259,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           {
             headers: { 'Content-Type': 'application/json' },
             url: `https://beds24.com/api/bookings/${propertyId}?token=${apiKey}`
+          },
+          // Variante 4: Usando Invite Code come token
+          {
+            headers: { 'Content-Type': 'application/json' },
+            url: `https://beds24.com/api/v2/bookings?token=C6YMRy6HWG/rsdBo93+w0pvs3urCOgdxGSFQAgGhzENlcesGywNSoSqWaC0fSDbymXqEzIEvcxUFKOMHY8rk2CgMei3Pe2XJcuUuKd1ze1YbEI028zembFocnFBEN5WeXYn1IOjU2b+xpAN8TvNqEY2iOAybbsserbhIJfBhTzM=&propId=${propertyId}`
           }
         ];
         
