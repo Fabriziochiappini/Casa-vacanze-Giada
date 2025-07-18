@@ -288,23 +288,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const headers = {
         'Content-Type': 'application/json',
+        'token': process.env.BEDS24_ACCESS_TOKEN
       };
       
-      const payload = {
-        authentication: {
-          apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9/GBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=', // Stessa chiave di setBooking
-          propKey: process.env.BEDS24_PROP_KEY
-        },
-        arrivalFrom: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0].replace(/-/g, ''),
-        arrivalTo: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0].replace(/-/g, ''),
-        includeInvoice: false,
-        includeInfoItems: false
-      };
+      // API V2 endpoint corretto per ottenere le prenotazioni  
+      const url = `https://beds24.com/api/v2/bookings?propId=286075&arrivalFrom=${new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]}&arrivalTo=${new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]}`;
       
-      const response = await fetch('https://api.beds24.com/json/getBookings', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload),
+      const response = await fetch(url, {
+        method: 'GET',
+        headers
       });
 
       const result = await response.json();

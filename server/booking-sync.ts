@@ -24,9 +24,8 @@ export type ExternalBooking = z.infer<typeof externalBookingSchema>;
 const PLATFORM_CONFIGS = {
   'beds24': {
     apiUrl: 'https://beds24.com/api/v2',
-    apiKey: 'x8Xdcl8ZmGB48zvXtromBnuvmC4VheJzCYCPGGgZhDqSvkpce9SCQuU3MlI3k7XgbUJl9o7nwYyHV9VyoFj03xENhYQfMYj2maKZVObHS0jNb5IEtf+yNA/9YGBTi4rrC89T+vpTuUpp/JEuSoDpuanIDZ1ewrHaUYQfnABz3IY=',
-    invoiceKey: process.env.BEDS24_INVOICE_KEY || '',
-    propKey: process.env.BEDS24_PROP_KEY || '',
+    accessToken: process.env.BEDS24_ACCESS_TOKEN || '',
+    refreshToken: process.env.BEDS24_REFRESH_TOKEN || '',
     propertyId: process.env.BEDS24_PROPERTY_ID || '286075',
   },
   'booking.com': {
@@ -93,8 +92,8 @@ async function fetchBookingsFromPlatform(
   switch (platform) {
     case 'beds24':
       url = `${config.apiUrl}/bookings`;
-      headers['token'] = config.apiKey;
-      delete headers['Authorization']; // Beds24 usa il token nell'header
+      headers['token'] = config.accessToken;
+      delete headers['Authorization']; // Beds24 V2 usa il token nell'header
       if (config.propertyId) {
         url += `?propId=${config.propertyId}`;
       }
@@ -410,7 +409,7 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
 
     const config = PLATFORM_CONFIGS['beds24'];
     
-    if (!config.apiUrl || !config.apiKey) {
+    if (!config.apiUrl || !config.accessToken) {
       throw new Error(`Configurazione mancante per Beds24`);
     }
 
@@ -419,27 +418,24 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
 
     const headers = {
       'Content-Type': 'application/json',
+      'token': config.accessToken
     };
 
-    // Formato API corretto per Beds24 setBooking
+    // Formato API V2 per Beds24 bookings
     const checkInDate = new Date(booking.checkIn);
     const checkOutDate = new Date(booking.checkOut);
-    const lastNight = new Date(checkOutDate);
-    lastNight.setDate(lastNight.getDate() - 1); // lastNight è il giorno prima del checkout
     
     // Separa nome e cognome se possibile
     const guestNameParts = booking.guestName.split(' ');
     const guestFirstName = guestNameParts.length > 1 ? guestNameParts[0] : '';
     const guestLastName = guestNameParts.length > 1 ? guestNameParts.slice(1).join(' ') : booking.guestName;
     
-    const payload = {
-      authentication: {
-        apiKey: config.apiKey,
-        propKey: config.propKey
-      },
-      roomId: config.propertyId,
-      firstNight: checkInDate.toISOString().split('T')[0],
-      lastNight: lastNight.toISOString().split('T')[0],
+    // L'API V2 si aspetta un array di prenotazioni
+    const payload = [{
+      propId: config.propertyId,
+      roomId: 596605, // Room ID corretto fornito dall'utente
+      arrival: checkInDate.toISOString().split('T')[0],
+      departure: checkOutDate.toISOString().split('T')[0],
       numAdult: booking.adults,
       numChild: booking.children,
       guestFirstName: guestFirstName,
@@ -448,14 +444,11 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
       guestPhone: booking.guestPhone || '',
       price: (booking.totalPrice / 100).toFixed(2),
       notes: booking.specialRequests || '',
-      status: 1, // Sempre confermata per le nuove prenotazioni
-      notifyGuest: false,
-      notifyHost: true,
-      assignBooking: true,
-      checkAvailability: false // Disabilitato per evitare conflitti
-    };
+      status: 2, // 2 = Confirmed (invece di 1)
+      source: 'Direct Website'
+    }];
     
-    const response = await fetch('https://api.beds24.com/json/setBooking', {
+    const response = await fetch(`${config.apiUrl}/bookings`, {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),
@@ -471,19 +464,39 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
     
     console.log(`📋 Risposta Beds24 per prenotazione ${bookingId}:`, JSON.stringify(result, null, 2));
     
-    // Controlla se c'è un errore nella risposta
+    // Controlla se c'è un errore nella risposta (formato API V1)
     if (result.error) {
       await storage.updateBookingSyncStatus(bookingId, 'error', `Beds24 Error: ${result.error} (${result.errorCode || 'Unknown'})`);
       throw new Error(`Beds24 Error: ${result.error} (${result.errorCode || 'Unknown'})`);
     }
     
-    // Aggiorna lo stato della prenotazione con l'ID esterno
-    if (result.bookId) {
-      // Se Beds24 restituisce un bookId, salviamolo
+    // Gestisce il formato API V2 (array di risultati)
+    if (Array.isArray(result) && result[0]) {
+      const firstResult = result[0];
+      
+      // Se c'è un ID nella nuova prenotazione, anche se success=false per warnings
+      if (firstResult.new?.id) {
+        const beds24Id = firstResult.new.id.toString();
+        await storage.updateBookingExternalId(bookingId, beds24Id);
+        console.log(`✅ Prenotazione ${bookingId} creata su Beds24 - ID: ${beds24Id}`);
+        
+        // Log warnings if present
+        if (firstResult.warnings?.length > 0) {
+          console.log(`⚠️ Warnings per prenotazione ${bookingId}:`, firstResult.warnings);
+        }
+      } else if (firstResult.bookId) {
+        // Formato alternativo
+        await storage.updateBookingExternalId(bookingId, firstResult.bookId.toString());
+        console.log(`✅ Prenotazione ${bookingId} creata su Beds24 - ID: ${firstResult.bookId}`);
+      } else {
+        console.log(`⚠️ Prenotazione ${bookingId} inviata ma nessun ID ricevuto`);
+      }
+    } else if (result.bookId) {
+      // Formato API V1 per retrocompatibilità
       await storage.updateBookingExternalId(bookingId, result.bookId.toString());
       console.log(`✅ Prenotazione ${bookingId} creata su Beds24 - ID: ${result.bookId}`);
     } else {
-      console.log(`⚠️ Prenotazione ${bookingId} inviata ma nessun bookId ricevuto`);
+      console.log(`⚠️ Prenotazione ${bookingId} inviata ma nessun ID ricevuto`);
     }
     
     await storage.updateBookingSyncStatus(bookingId, 'synced');

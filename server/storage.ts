@@ -17,6 +17,7 @@ export interface IStorage {
   getBooking(id: number): Promise<Booking | undefined>;
   updateBookingStatus(id: number, status: string): Promise<Booking | undefined>;
   updateBookingSyncStatus(id: number, syncStatus: string, syncError?: string): Promise<void>;
+  updateBookingExternalId(id: number, externalId: string): Promise<void>;
   getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]>;
   
   // Availability methods
@@ -169,6 +170,22 @@ export class MemStorage implements IStorage {
     return undefined;
   }
 
+  async updateBookingSyncStatus(id: number, syncStatus: string, syncError?: string): Promise<void> {
+    const booking = this.bookings.get(id);
+    if (booking) {
+      const updatedBooking = { ...booking, syncStatus, syncError, updatedAt: new Date() };
+      this.bookings.set(id, updatedBooking);
+    }
+  }
+
+  async updateBookingExternalId(id: number, externalId: string): Promise<void> {
+    const booking = this.bookings.get(id);
+    if (booking) {
+      const updatedBooking = { ...booking, externalId, updatedAt: new Date() };
+      this.bookings.set(id, updatedBooking);
+    }
+  }
+
   async getBookingsByDateRange(startDate: string, endDate: string): Promise<Booking[]> {
     return Array.from(this.bookings.values()).filter(booking => {
       const bookingCheckIn = new Date(booking.checkIn);
@@ -296,6 +313,13 @@ export class DatabaseStorage implements IStorage {
     await db
       .update(bookings)
       .set({ syncStatus, syncError, updatedAt: sql`now()` })
+      .where(eq(bookings.id, id));
+  }
+
+  async updateBookingExternalId(id: number, externalId: string): Promise<void> {
+    await db
+      .update(bookings)
+      .set({ externalId, updatedAt: sql`now()` })
       .where(eq(bookings.id, id));
   }
 
