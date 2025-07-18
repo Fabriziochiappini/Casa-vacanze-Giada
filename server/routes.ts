@@ -217,6 +217,99 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test connection to external platform
+  app.post("/api/test/:platform", async (req, res) => {
+    try {
+      const platform = req.params.platform as 'beds24' | 'booking.com' | 'airbnb' | 'expedia' | 'vrbo' | 'custom';
+      
+      if (!['beds24', 'booking.com', 'airbnb', 'expedia', 'vrbo', 'custom'].includes(platform)) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Piattaforma non supportata" 
+        });
+      }
+      
+      if (platform === 'beds24') {
+        // Test specifico per Beds24
+        const apiKey = process.env.BEDS24_API_KEY;
+        const invoiceKey = process.env.BEDS24_INVOICE_KEY;
+        const propKey = process.env.BEDS24_PROP_KEY;
+        const propertyId = process.env.BEDS24_PROPERTY_ID;
+        
+        if (!apiKey || !invoiceKey || !propKey || !propertyId) {
+          return res.status(400).json({ 
+            success: false, 
+            message: "Credenziali Beds24 mancanti" 
+          });
+        }
+        
+        // Test con diverse varianti di autenticazione
+        const testVariants = [
+          // Variante 1: Token nell'header
+          {
+            headers: { 'Content-Type': 'application/json', 'token': apiKey },
+            url: `https://beds24.com/api/v2/bookings?propId=${propertyId}&invoiceKey=${invoiceKey}&propKey=${propKey}`
+          },
+          // Variante 2: Solo nell'URL
+          {
+            headers: { 'Content-Type': 'application/json' },
+            url: `https://beds24.com/api/v2/bookings?token=${apiKey}&propId=${propertyId}&invoiceKey=${invoiceKey}&propKey=${propKey}`
+          },
+          // Variante 3: API v1
+          {
+            headers: { 'Content-Type': 'application/json' },
+            url: `https://beds24.com/api/bookings/${propertyId}?token=${apiKey}`
+          }
+        ];
+        
+        let successResult = null;
+        const errors = [];
+        
+        for (const [index, variant] of testVariants.entries()) {
+          try {
+            console.log(`🔍 Testing Beds24 variant ${index + 1}:`, variant.url);
+            const response = await fetch(variant.url, { headers: variant.headers });
+            const data = await response.json();
+            
+            if (response.ok) {
+              successResult = {
+                variant: index + 1,
+                status: response.status,
+                data: data
+              };
+              break;
+            } else {
+              errors.push(`Variant ${index + 1}: ${response.status} - ${data.error || data.message || 'Unknown error'}`);
+            }
+          } catch (error) {
+            errors.push(`Variant ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`);
+          }
+        }
+        
+        if (successResult) {
+          res.json({ 
+            success: true, 
+            message: `Beds24 connesso con successo (variant ${successResult.variant})`,
+            data: successResult
+          });
+        } else {
+          res.status(400).json({ 
+            success: false, 
+            message: "Tutte le varianti di connessione Beds24 fallite",
+            errors: errors
+          });
+        }
+      } else {
+        res.json({ success: true, message: `Test per ${platform} non ancora implementato` });
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Errore nel test" 
+      });
+    }
+  });
+
   // Send booking to external platform
   app.post("/api/bookings/:id/send/:platform", async (req, res) => {
     try {

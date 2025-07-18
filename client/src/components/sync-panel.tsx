@@ -22,7 +22,7 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [syncStatuses, setSyncStatuses] = useState<SyncStatus[]>([
-    { platform: 'beds24', isActive: false, status: 'idle' },
+    { platform: 'beds24', isActive: true, status: 'idle' }, // Attivo per default
     { platform: 'booking.com', isActive: false, status: 'idle' },
     { platform: 'airbnb', isActive: false, status: 'idle' },
     { platform: 'expedia', isActive: false, status: 'idle' },
@@ -48,6 +48,58 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
     'expedia': 'bg-yellow-600',
     'vrbo': 'bg-orange-600',
     'custom': 'bg-gray-600',
+  };
+
+  const testPlatformConnection = async (platform: Platform) => {
+    setSyncStatuses(prev => 
+      prev.map(status => 
+        status.platform === platform 
+          ? { ...status, status: 'syncing' }
+          : status
+      )
+    );
+
+    try {
+      const response = await fetch(`/api/test/${platform}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSyncStatuses(prev => 
+          prev.map(status => 
+            status.platform === platform 
+              ? { ...status, status: 'success', error: undefined }
+              : status
+          )
+        );
+        
+        toast({
+          title: "Test connessione riuscito",
+          description: data.message,
+        });
+      } else {
+        throw new Error(data.message || 'Errore di connessione');
+      }
+    } catch (error) {
+      setSyncStatuses(prev => 
+        prev.map(status => 
+          status.platform === platform 
+            ? { ...status, status: 'error', error: error instanceof Error ? error.message : 'Errore sconosciuto' }
+            : status
+        )
+      );
+      
+      toast({
+        title: "Errore di connessione",
+        description: `Impossibile connettersi a ${platformLabels[platform]}`,
+        variant: "destructive",
+      });
+    }
   };
 
   const syncSinglePlatform = async (platform: Platform) => {
@@ -318,9 +370,19 @@ export function SyncPanel({ onClose }: SyncPanelProps) {
                     {getStatusIcon(status.status)}
                     
                     <button
+                      onClick={() => testPlatformConnection(status.platform)}
+                      disabled={status.status === 'syncing'}
+                      className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors disabled:opacity-50"
+                      title="Test connessione"
+                    >
+                      <RefreshCw className="w-4 h-4" />
+                    </button>
+                    
+                    <button
                       onClick={() => syncSinglePlatform(status.platform)}
                       disabled={status.status === 'syncing'}
                       className="p-2 text-gray-600 hover:text-ocean-600 hover:bg-ocean-50 rounded-lg transition-colors disabled:opacity-50"
+                      title="Sincronizza"
                     >
                       <ExternalLink className="w-4 h-4" />
                     </button>

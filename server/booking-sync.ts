@@ -25,7 +25,8 @@ const PLATFORM_CONFIGS = {
   'beds24': {
     apiUrl: 'https://beds24.com/api/v2',
     apiKey: process.env.BEDS24_API_KEY || '',
-    inviteToken: process.env.BEDS24_INVITE_TOKEN || '',
+    invoiceKey: process.env.BEDS24_INVOICE_KEY || '',
+    propKey: process.env.BEDS24_PROP_KEY || '',
     propertyId: process.env.BEDS24_PROPERTY_ID || '',
   },
   'booking.com': {
@@ -92,9 +93,10 @@ async function fetchBookingsFromPlatform(
   switch (platform) {
     case 'beds24':
       url = `${config.apiUrl}/bookings`;
-      headers['X-Beds24-Token'] = config.inviteToken;
+      headers['token'] = config.apiKey;
+      delete headers['Authorization']; // Beds24 usa un sistema di autenticazione diverso
       if (config.propertyId) {
-        url += `?propId=${config.propertyId}`;
+        url += `?propId=${config.propertyId}&invoiceKey=${config.invoiceKey}&propKey=${config.propKey}`;
       }
       break;
     case 'booking.com':
