@@ -21,8 +21,29 @@ export const contacts = pgTable("contacts", {
   processed: boolean("processed").default(false).notNull(),
 });
 
+export const properties = pgTable("properties", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  beds24PropertyId: text("beds24_property_id").notNull(),
+  beds24PropKey: text("beds24_prop_key").notNull(),
+  address: text("address"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const rooms = pgTable("rooms", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").references(() => properties.id),
+  name: text("name").notNull(), // Double Room, Triple Room, etc.
+  beds24RoomId: text("beds24_room_id").notNull(),
+  maxGuests: integer("max_guests").notNull().default(2),
+  basePrice: integer("base_price").notNull(), // price per night in cents
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const bookings = pgTable("bookings", {
   id: serial("id").primaryKey(),
+  propertyId: integer("property_id").references(() => properties.id),
+  roomId: integer("room_id").references(() => rooms.id),
   guestName: text("guest_name").notNull(),
   guestEmail: text("guest_email").notNull(),
   guestPhone: text("guest_phone"),
@@ -43,6 +64,7 @@ export const bookings = pgTable("bookings", {
 
 export const availability = pgTable("availability", {
   id: serial("id").primaryKey(),
+  roomId: integer("room_id").references(() => rooms.id),
   date: date("date").notNull(),
   available: boolean("available").notNull().default(true),
   price: integer("price").notNull(), // price per night in cents
@@ -69,7 +91,24 @@ export const insertContactSchema = createInsertSchema(contacts).pick({
   message: z.string().min(10, "Il messaggio deve contenere almeno 10 caratteri"),
 });
 
+export const insertPropertySchema = createInsertSchema(properties).pick({
+  name: true,
+  beds24PropertyId: true,
+  beds24PropKey: true,
+  address: true,
+});
+
+export const insertRoomSchema = createInsertSchema(rooms).pick({
+  propertyId: true,
+  name: true,
+  beds24RoomId: true,
+  maxGuests: true,
+  basePrice: true,
+});
+
 export const insertBookingSchema = createInsertSchema(bookings).pick({
+  propertyId: true,
+  roomId: true,
   guestName: true,
   guestEmail: true,
   guestPhone: true,
@@ -109,6 +148,10 @@ export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertContact = z.infer<typeof insertContactSchema>;
 export type Contact = typeof contacts.$inferSelect;
+export type InsertProperty = z.infer<typeof insertPropertySchema>;
+export type Property = typeof properties.$inferSelect;
+export type InsertRoom = z.infer<typeof insertRoomSchema>;
+export type Room = typeof rooms.$inferSelect;
 export type InsertBooking = z.infer<typeof insertBookingSchema>;
 export type Booking = typeof bookings.$inferSelect;
 export type InsertAvailability = z.infer<typeof insertAvailabilitySchema>;

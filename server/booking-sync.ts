@@ -26,7 +26,19 @@ const PLATFORM_CONFIGS = {
     apiUrl: 'https://beds24.com/api/v2',
     accessToken: process.env.BEDS24_ACCESS_TOKEN || '',
     refreshToken: process.env.BEDS24_REFRESH_TOKEN || '',
-    propertyId: process.env.BEDS24_PROPERTY_ID || '286075',
+    // Supporto per multiple proprietà - la proprietà sarà determinata dinamicamente
+    properties: [
+      {
+        propertyId: '286075',
+        propKey: process.env.BEDS24_PROP_KEY || '',
+        name: 'Casa Vacanze Giada'
+      },
+      {
+        propertyId: '286186', 
+        propKey: '286186_50112f2768eff42618f4868f6d24734699763d3e2aa80d6e',
+        name: 'Casa Vacanze Seconda Proprietà'
+      }
+    ]
   },
   'booking.com': {
     apiUrl: process.env.BOOKING_API_URL || '',

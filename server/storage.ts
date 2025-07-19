@@ -1,4 +1,4 @@
-import { users, contacts, bookings, availability, type User, type InsertUser, type Contact, type InsertContact, type Booking, type InsertBooking, type Availability, type InsertAvailability } from "@shared/schema";
+import { users, contacts, bookings, availability, properties, rooms, type User, type InsertUser, type Contact, type InsertContact, type Booking, type InsertBooking, type Availability, type InsertAvailability, type Property, type InsertProperty, type Room, type InsertRoom } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, gte, lte, desc, sql } from "drizzle-orm";
 
@@ -26,6 +26,16 @@ export interface IStorage {
   getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]>;
   updateAvailability(date: string, available: boolean): Promise<Availability | undefined>;
   getAvailability(): Promise<Availability[]>;
+  
+  // Properties methods
+  getProperties(): Promise<Property[]>;
+  getProperty(id: number): Promise<Property | undefined>;
+  createProperty(property: InsertProperty): Promise<Property>;
+  
+  // Rooms methods
+  getRooms(propertyId?: number): Promise<Room[]>;
+  getRoom(id: number): Promise<Room | undefined>;
+  createRoom(room: InsertRoom): Promise<Room>;
 }
 
 export class MemStorage implements IStorage {
@@ -383,6 +393,39 @@ export class DatabaseStorage implements IStorage {
 
   async getAvailability(): Promise<Availability[]> {
     return await db.select().from(availability).orderBy(availability.date);
+  }
+
+  // Properties methods
+  async getProperties(): Promise<Property[]> {
+    return await db.select().from(properties).orderBy(properties.name);
+  }
+
+  async getProperty(id: number): Promise<Property | undefined> {
+    const [property] = await db.select().from(properties).where(eq(properties.id, id));
+    return property || undefined;
+  }
+
+  async createProperty(insertProperty: InsertProperty): Promise<Property> {
+    const [property] = await db.insert(properties).values(insertProperty).returning();
+    return property;
+  }
+
+  // Rooms methods
+  async getRooms(propertyId?: number): Promise<Room[]> {
+    if (propertyId) {
+      return await db.select().from(rooms).where(eq(rooms.propertyId, propertyId)).orderBy(rooms.name);
+    }
+    return await db.select().from(rooms).orderBy(rooms.name);
+  }
+
+  async getRoom(id: number): Promise<Room | undefined> {
+    const [room] = await db.select().from(rooms).where(eq(rooms.id, id));
+    return room || undefined;
+  }
+
+  async createRoom(insertRoom: InsertRoom): Promise<Room> {
+    const [room] = await db.insert(rooms).values(insertRoom).returning();
+    return room;
   }
 }
 

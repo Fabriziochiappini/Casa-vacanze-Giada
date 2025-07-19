@@ -63,6 +63,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Properties routes
+  app.get("/api/properties", async (req, res) => {
+    try {
+      const properties = await storage.getProperties();
+      res.json(properties);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero delle proprietà" 
+      });
+    }
+  });
+
+  // Rooms routes  
+  app.get("/api/rooms", async (req, res) => {
+    try {
+      const propertyId = req.query.propertyId ? parseInt(req.query.propertyId as string) : undefined;
+      const rooms = await storage.getRooms(propertyId);
+      res.json(rooms);
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero delle stanze" 
+      });
+    }
+  });
+
   // Booking routes
   app.post("/api/bookings", async (req, res) => {
     try {
