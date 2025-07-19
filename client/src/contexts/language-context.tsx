@@ -189,6 +189,14 @@ const translations = {
     'common.read.more': 'Leggi di più',
     'common.read.less': 'Leggi meno',
     
+    // Booking System
+    'booking.title': 'Prenota il tuo soggiorno',
+    'booking.subtitle': 'Scegli le tue date e scopri la magia di Casa Vacanze Giada',
+    'booking.selectRoom': 'Seleziona la tua camera',
+    'booking.summary': 'Riepilogo prenotazione',
+    'booking.book': 'Prenota ora',
+    'booking.guestDetails': 'Dati ospite',
+    
     // Cookie Popup
     'cookie.title': 'Utilizziamo i Cookie',
     'cookie.message': 'Utilizziamo i cookie per migliorare la tua esperienza sul nostro sito. Continuando a navigare accetti la nostra Cookie Policy.',
@@ -381,6 +389,14 @@ const translations = {
     'common.open': 'Open',
     'common.read.more': 'Read more',
     'common.read.less': 'Read less',
+    
+    // Booking System
+    'booking.title': 'Book your stay',
+    'booking.subtitle': 'Choose your dates and discover the magic of Casa Vacanze Giada',
+    'booking.selectRoom': 'Select your room',
+    'booking.summary': 'Booking summary',
+    'booking.book': 'Book now',
+    'booking.guestDetails': 'Guest details',
     
     // Cookie Popup
     'cookie.title': 'We Use Cookies',
