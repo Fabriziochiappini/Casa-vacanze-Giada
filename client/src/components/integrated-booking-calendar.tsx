@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, ChevronLeft, ChevronRight, X, Users, Euro, Check, AlertCircle, Clock } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, X, Users, Euro, Check, AlertCircle, Clock, Building } from 'lucide-react';
+import PropertyRoomSelector from './property-room-selector';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -35,6 +36,15 @@ interface AvailabilityDay {
   maxStay: number;
 }
 
+interface Room {
+  id: number;
+  propertyId: number;
+  name: string;
+  beds24RoomId: string;
+  maxGuests: number;
+  basePrice: number;
+}
+
 export default function IntegratedBookingCalendar() {
   const { language, t } = useLanguage();
   const { toast } = useToast();
@@ -45,6 +55,11 @@ export default function IntegratedBookingCalendar() {
   const [selectedCheckOut, setSelectedCheckOut] = useState<Date | null>(null);
   const [showBookingPanel, setShowBookingPanel] = useState(false);
   const [selectingCheckOut, setSelectingCheckOut] = useState(false);
+  
+  // Property and room selection state
+  const [selectedPropertyId, setSelectedPropertyId] = useState<number | null>(null);
+  const [selectedRoomId, setSelectedRoomId] = useState<number | null>(null);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   
   const [formData, setFormData] = useState<BookingFormData>({
     checkIn: '',
@@ -57,7 +72,8 @@ export default function IntegratedBookingCalendar() {
     specialRequests: ''
   });
 
-  const basePrice = 80;
+  // Dynamic pricing based on selected room
+  const basePrice = selectedRoom ? selectedRoom.basePrice / 100 : 80;
 
   // Get calendar month range
   const monthStart = startOfMonth(currentMonth);
@@ -77,6 +93,20 @@ export default function IntegratedBookingCalendar() {
   const availabilityMap = new Map(
     availability?.map(day => [day.date, day]) || []
   );
+
+  // Handler for property/room selection
+  const handleSelectionChange = (propertyId: number | null, roomId: number | null, roomData: Room | null) => {
+    setSelectedPropertyId(propertyId);
+    setSelectedRoomId(roomId);
+    setSelectedRoom(roomData);
+    
+    // Reset dates when room changes to recalculate availability
+    if (roomData && selectedCheckIn) {
+      setSelectedCheckIn(null);
+      setSelectedCheckOut(null);
+      setSelectingCheckOut(false);
+    }
+  };
 
   // Calculate price and nights
   const nights = selectedCheckIn && selectedCheckOut ? 
@@ -169,11 +199,18 @@ export default function IntegratedBookingCalendar() {
   // Booking mutation
   const createBookingMutation = useMutation({
     mutationFn: async (bookingData: BookingFormData) => {
+      if (!selectedRoom) {
+        throw new Error(language === 'it' ? 'Seleziona una proprietà e stanza prima di prenotare' : 'Please select a property and room before booking');
+      }
+      
       const response = await apiRequest('POST', '/api/bookings', {
         ...bookingData,
         totalPrice: totalPrice * 100,
         nights,
-        pricePerNight: basePrice * 100
+        pricePerNight: basePrice * 100,
+        roomId: selectedRoom.id,
+        propertyId: selectedRoom.propertyId,
+        beds24RoomId: selectedRoom.beds24RoomId
       });
       if (!response.ok) {
         const error = await response.json();
@@ -214,6 +251,16 @@ export default function IntegratedBookingCalendar() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!selectedRoom) {
+      toast({
+        title: language === 'it' ? 'Proprietà non selezionata' : 'Property not selected',
+        description: language === 'it' ? 'Seleziona una proprietà e stanza prima di prenotare' : 'Please select a property and room before booking',
+        variant: 'destructive'
+      });
+      return;
+    }
+    
     if (!selectedCheckIn || !selectedCheckOut || !isBookingAvailable()) {
       toast({
         title: language === 'it' ? 'Date non valide' : 'Invalid dates',
@@ -222,11 +269,31 @@ export default function IntegratedBookingCalendar() {
       });
       return;
     }
+    
+    const totalGuests = formData.adults + formData.children;
+    if (totalGuests > selectedRoom.maxGuests) {
+      toast({
+        title: language === 'it' ? 'Troppi ospiti' : 'Too many guests',
+        description: language === 'it' 
+          ? `La stanza selezionata accoglie massimo ${selectedRoom.maxGuests} ospiti` 
+          : `The selected room accommodates maximum ${selectedRoom.maxGuests} guests`,
+        variant: 'destructive'
+      });
+      return;
+    }
+    
     createBookingMutation.mutate(formData);
   };
 
   return (
     <div className="w-full max-w-7xl mx-auto p-6">
+      {/* Property and Room Selector */}
+      <PropertyRoomSelector 
+        onSelectionChange={handleSelectionChange}
+        selectedPropertyId={selectedPropertyId}
+        selectedRoomId={selectedRoomId}
+      />
+      
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Calendar Section */}
         <div className="lg:col-span-2">
@@ -411,7 +478,13 @@ export default function IntegratedBookingCalendar() {
                       <div className="text-sm font-medium text-ocean-700 mb-2">
                         {language === 'it' ? 'Riepilogo Prenotazione' : 'Booking Summary'}
                       </div>
-                      <div className="space-y-1 text-sm text-ocean-600">
+                      <div className="space-y-2 text-sm text-ocean-600">
+                        {selectedRoom && (
+                          <div className="flex items-center gap-2 text-ocean-700 font-medium">
+                            <Building className="w-4 h-4" />
+                            {selectedRoom.name} ({language === 'it' ? `Max ${selectedRoom.maxGuests} ospiti` : `Max ${selectedRoom.maxGuests} guests`})
+                          </div>
+                        )}
                         <div>{format(selectedCheckIn, 'd MMM yyyy', { locale: language === 'it' ? it : enUS })} → {format(selectedCheckOut, 'd MMM yyyy', { locale: language === 'it' ? it : enUS })}</div>
                         <div>{nights} {language === 'it' ? 'notti' : 'nights'} × €{basePrice}/{language === 'it' ? 'notte' : 'night'}</div>
                         <div className="font-bold text-ocean-800 text-base">
