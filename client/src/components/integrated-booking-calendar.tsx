@@ -80,11 +80,12 @@ export default function IntegratedBookingCalendar() {
   const monthEnd = endOfMonth(currentMonth);
   const calendarDays = eachDayOfInterval({ start: monthStart, end: monthEnd });
 
-  // Fetch availability for current month
+  // Fetch availability for current month and selected room
   const { data: availability, isLoading } = useQuery({
-    queryKey: ['calendar-availability', format(monthStart, 'yyyy-MM-dd'), format(monthEnd, 'yyyy-MM-dd')],
+    queryKey: ['calendar-availability', format(monthStart, 'yyyy-MM-dd'), format(monthEnd, 'yyyy-MM-dd'), selectedRoomId],
     queryFn: async () => {
-      const response = await apiRequest('GET', `/api/availability?startDate=${format(monthStart, 'yyyy-MM-dd')}&endDate=${format(monthEnd, 'yyyy-MM-dd')}`);
+      const roomParam = selectedRoomId ? `&roomId=${selectedRoomId}` : '';
+      const response = await apiRequest('GET', `/api/availability?startDate=${format(monthStart, 'yyyy-MM-dd')}&endDate=${format(monthEnd, 'yyyy-MM-dd')}${roomParam}`);
       return response.json() as Promise<AvailabilityDay[]>;
     }
   });
@@ -106,6 +107,9 @@ export default function IntegratedBookingCalendar() {
       setSelectedCheckOut(null);
       setSelectingCheckOut(false);
     }
+    
+    // Force refetch availability when room changes
+    queryClient.invalidateQueries({ queryKey: ['calendar-availability'] });
   };
 
   // Calculate price and nights

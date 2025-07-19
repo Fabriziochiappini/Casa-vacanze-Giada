@@ -369,8 +369,8 @@ export class DatabaseStorage implements IStorage {
     return av || undefined;
   }
 
-  async getAvailabilityByDateRange(startDate: string, endDate: string): Promise<Availability[]> {
-    return await db
+  async getAvailabilityByDateRange(startDate: string, endDate: string, roomId?: number | null): Promise<Availability[]> {
+    const baseAvailability = await db
       .select()
       .from(availability)
       .where(
@@ -380,6 +380,30 @@ export class DatabaseStorage implements IStorage {
         )
       )
       .orderBy(availability.date);
+    
+    if (roomId) {
+      // Get bookings for specific room in date range
+      const roomBookings = await db.select()
+        .from(bookings)
+        .where(eq(bookings.roomId, roomId));
+      
+      // Mark dates as unavailable if there are bookings for this specific room
+      return baseAvailability.map(day => {
+        const dayDate = new Date(day.date);
+        const isBooked = roomBookings.some(booking => {
+          const checkIn = new Date(booking.checkIn);
+          const checkOut = new Date(booking.checkOut);
+          return dayDate >= checkIn && dayDate < checkOut;
+        });
+        
+        return {
+          ...day,
+          available: day.available && !isBooked
+        };
+      });
+    }
+    
+    return baseAvailability;
   }
 
   async updateAvailability(date: string, available: boolean): Promise<Availability | undefined> {
@@ -391,7 +415,30 @@ export class DatabaseStorage implements IStorage {
     return av || undefined;
   }
 
-  async getAvailability(): Promise<Availability[]> {
+  async getAvailability(roomId?: number | null): Promise<Availability[]> {
+    if (roomId) {
+      // Get availability for specific room by checking bookings for that room
+      const baseAvailability = await db.select().from(availability).orderBy(availability.date);
+      const roomBookings = await db.select()
+        .from(bookings)
+        .where(eq(bookings.roomId, roomId));
+      
+      // Mark dates as unavailable if there are bookings for this specific room
+      return baseAvailability.map(day => {
+        const dayDate = new Date(day.date);
+        const isBooked = roomBookings.some(booking => {
+          const checkIn = new Date(booking.checkIn);
+          const checkOut = new Date(booking.checkOut);
+          return dayDate >= checkIn && dayDate < checkOut;
+        });
+        
+        return {
+          ...day,
+          available: day.available && !isBooked
+        };
+      });
+    }
+    
     return await db.select().from(availability).orderBy(availability.date);
   }
 

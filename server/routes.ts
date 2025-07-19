@@ -227,6 +227,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Availability routes
+  app.get("/api/availability", async (req, res) => {
+    try {
+      const roomId = req.query.roomId ? parseInt(req.query.roomId as string) : null;
+      const startDate = req.query.startDate as string;
+      const endDate = req.query.endDate as string;
+      
+      if (startDate && endDate) {
+        const availability = await storage.getAvailabilityByDateRange(startDate, endDate, roomId);
+        res.json(availability);
+      } else {
+        const availability = await storage.getAvailability(roomId);
+        res.json(availability);
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: "Errore nel recupero della disponibilità" 
+      });
+    }
+  });
+
   app.get("/api/availability/:date", async (req, res) => {
     try {
       const date = req.params.date;
