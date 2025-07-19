@@ -77,6 +77,11 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ FIXED: Beds24 booking visibility - added status parameter for confirmed reservations
 ✓ IMPLEMENTED: Interactive date selection with real-time availability checking
 ✓ ACHIEVED: Complete booking system like industry-standard vacation rental sites
+✓ COMPLETED: Multi-property system with property/room selector integration
+✓ CONFIGURED: Casa Vacanze Giada with 3 rooms (Suite Principale, Camera Matrimoniale, Camera Tripla)
+✓ CONFIGURED: Casa Vacanze Villa Marina with 3 rooms (Double, Triple, Twin)
+✓ IMPLEMENTED: Dynamic pricing based on selected room and property
+✓ ADDED: Guest capacity validation per room type
 
 ## User Preferences
 

@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Building, Bed, Users, Euro } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 
 interface Property {
@@ -35,6 +35,7 @@ export default function PropertyRoomSelector({
   selectedRoomId 
 }: PropertyRoomSelectorProps) {
   const { language, t } = useLanguage();
+  const queryClient = useQueryClient();
   const [selectedProperty, setSelectedProperty] = useState<number | null>(selectedPropertyId);
   
   // Fetch properties
@@ -66,6 +67,9 @@ export default function PropertyRoomSelector({
     setSelectedProperty(propId);
     // Reset room selection when property changes
     onSelectionChange(propId, null, null);
+    
+    // Force refresh of rooms data
+    queryClient.invalidateQueries({ queryKey: ['/api/rooms', propId] });
   };
 
   const handleRoomChange = (roomId: string) => {
