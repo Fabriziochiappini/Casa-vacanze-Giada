@@ -442,10 +442,16 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
     const guestFirstName = guestNameParts.length > 1 ? guestNameParts[0] : '';
     const guestLastName = guestNameParts.length > 1 ? guestNameParts.slice(1).join(' ') : booking.guestName;
     
+    // Ottieni i dati della stanza per il roomId corretto
+    const room = await storage.getRoom(booking.roomId);
+    const beds24RoomId = room ? room.beds24RoomId : '596605'; // Fallback alla Main Room se non trovata
+    
+    console.log(`🏨 Inviando prenotazione ${bookingId} a stanza ${room?.name} (${beds24RoomId})`);
+    
     // L'API V2 si aspetta un array di prenotazioni con struttura completa
     const payload = [{
       propId: config.propertyId,
-      roomId: 596605, // Room ID corretto fornito dall'utente
+      roomId: parseInt(beds24RoomId), // Room ID dalla stanza selezionata dall'utente
       arrival: checkInDate.toISOString().split('T')[0],
       departure: checkOutDate.toISOString().split('T')[0],
       numAdult: booking.adults,

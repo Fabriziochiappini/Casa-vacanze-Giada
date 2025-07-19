@@ -89,6 +89,9 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ FIXED: Calendar availability now correctly filters by individual room selection
 ✓ RESOLVED: Booking synchronization errors - all bookings now reach Beds24 successfully
 ✓ IMPLEMENTED: Room-specific availability display - dates show occupied/free per selected room only
+✓ FIXED: Beds24 synchronization room assignment - bookings now go to correct selected room
+✓ RESOLVED: Hardcoded roomId bug - system now uses dynamic room selection from user choice
+✓ COMPLETED: Full room-specific booking system with correct Beds24 API integration
 
 ## User Preferences
 
