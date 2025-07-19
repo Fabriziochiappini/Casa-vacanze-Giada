@@ -38,11 +38,14 @@ export default function PropertyRoomSelector({
   const [selectedProperty, setSelectedProperty] = useState<number | null>(selectedPropertyId);
   
   // Fetch properties
-  const { data: properties, isLoading: propertiesLoading } = useQuery({
+  const { data: properties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
     queryKey: ['/api/properties'],
     queryFn: async () => {
+      console.log('Fetching properties...');
       const response = await apiRequest('GET', '/api/properties');
-      return response.json() as Promise<Property[]>;
+      const data = await response.json() as Property[];
+      console.log('Properties data:', data);
+      return data;
     }
   });
 
@@ -97,6 +100,9 @@ export default function PropertyRoomSelector({
               } />
             </SelectTrigger>
             <SelectContent>
+              {propertiesError && (
+                <div className="p-2 text-red-600 text-sm">Errore caricamento proprietà</div>
+              )}
               {properties?.map(property => (
                 <SelectItem key={property.id} value={property.id.toString()}>
                   <div className="flex items-center gap-2">
@@ -108,6 +114,9 @@ export default function PropertyRoomSelector({
                   </div>
                 </SelectItem>
               ))}
+              {!propertiesLoading && !properties?.length && (
+                <div className="p-2 text-gray-500 text-sm">Nessuna proprietà trovata</div>
+              )}
             </SelectContent>
           </Select>
         </div>
