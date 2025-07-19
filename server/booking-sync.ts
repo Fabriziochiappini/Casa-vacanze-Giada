@@ -528,19 +528,19 @@ export async function sendBookingToBeds24(bookingId: number): Promise<void> {
 
 // Funzione per inviare una prenotazione locale a una piattaforma esterna
 export async function sendBookingToPlatform(
-  bookingId: number,
-  platform: keyof typeof PLATFORM_CONFIGS
+  platform: keyof typeof PLATFORM_CONFIGS,
+  booking: any
 ): Promise<void> {
   if (platform === 'beds24') {
-    return await sendBookingToBeds24(bookingId);
+    return await sendBookingToBeds24(booking.id);
   }
   
   // Per altre piattaforme, implementazione generica
   try {
-    const booking = await storage.getBooking(bookingId);
+    const bookingData = booking;
     
-    if (!booking) {
-      throw new Error(`Prenotazione ${bookingId} non trovata`);
+    if (!bookingData) {
+      throw new Error(`Prenotazione ${booking.id} non trovata`);
     }
 
     const config = PLATFORM_CONFIGS[platform];
@@ -554,7 +554,7 @@ export async function sendBookingToPlatform(
       'Authorization': `Bearer ${config.apiKey}`,
     };
 
-    const payload = transformBookingForPlatform(booking, platform);
+    const payload = transformBookingForPlatform(bookingData, platform);
     
     const response = await fetch(`${config.apiUrl}/bookings`, {
       method: 'POST',
@@ -566,7 +566,7 @@ export async function sendBookingToPlatform(
       throw new Error(`API Error ${response.status}: ${response.statusText}`);
     }
 
-    console.log(`✅ Prenotazione inviata a ${platform}: ${bookingId}`);
+    console.log(`✅ Prenotazione inviata a ${platform}: ${booking.id}`);
   } catch (error) {
     console.error(`❌ Errore invio prenotazione a ${platform}:`, error);
     throw error;
