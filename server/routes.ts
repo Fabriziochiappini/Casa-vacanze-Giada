@@ -185,67 +185,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Availability routes
   app.get("/api/availability", async (req, res) => {
     try {
-      const { startDate, endDate } = req.query;
-      if (!startDate || !endDate) {
-        return res.status(400).json({ 
-          success: false, 
-          message: "startDate e endDate sono richiesti" 
-        });
-      }
-
-      let availability = await storage.getAvailabilityByDateRange(
-        startDate as string, 
-        endDate as string
-      );
-      
-      // If no availability data exists, create default availability
-      if (availability.length === 0) {
-        const start = new Date(startDate as string);
-        const end = new Date(endDate as string);
-        const defaultAvailability = [];
-        
-        for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
-          const dateStr = date.toISOString().split('T')[0];
-          const av = await storage.createAvailability({
-            date: dateStr,
-            available: true,
-            price: 8000, // €80 per night in cents
-            minStay: 1,
-            maxStay: 30
-          });
-          defaultAvailability.push(av);
-        }
-        availability = defaultAvailability;
-      }
-      
-      res.json(availability);
-    } catch (error) {
-      res.status(500).json({ 
-        success: false, 
-        message: "Errore nel recupero della disponibilità" 
-      });
-    }
-  });
-
-  // Availability routes
-  app.get("/api/availability", async (req, res) => {
-    try {
-      const roomId = req.query.roomId ? parseInt(req.query.roomId as string) : null;
+      const roomIdParam = req.query.roomId as string;
+      const roomId = roomIdParam ? parseInt(roomIdParam) : null;
       const startDate = req.query.startDate as string;
       const endDate = req.query.endDate as string;
       
-      console.log(`📋 API Availability request: roomId=${roomId}, startDate=${startDate}, endDate=${endDate}`);
-      
-      // Se roomId è nullo o undefined, forza ad usare null per evitare problemi
-      const safeRoomId = roomId || null;
-      
       if (startDate && endDate) {
-        const availability = await storage.getAvailabilityByDateRange(startDate, endDate, safeRoomId);
-        console.log(`✅ Returning ${availability.length} availability records for room ${safeRoomId}`);
+        const availability = await storage.getAvailabilityByDateRange(startDate, endDate, roomId);
         res.json(availability);
       } else {
-        const availability = await storage.getAvailability(safeRoomId);
-        console.log(`✅ Returning ${availability.length} availability records (no date range) for room ${safeRoomId}`);
+        const availability = await storage.getAvailability(roomId);
         res.json(availability);
       }
     } catch (error) {

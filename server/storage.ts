@@ -374,13 +374,11 @@ export class DatabaseStorage implements IStorage {
       )
       .orderBy(availability.date);
     
-    if (roomId) {
-      // Get bookings for specific room in date range
+    if (roomId && roomId !== null) {
+      // Get bookings for specific room
       const roomBookings = await db.select()
         .from(bookings)
         .where(eq(bookings.roomId, roomId));
-      
-      console.log(`🔍 Room ${roomId} bookings:`, roomBookings.map(b => ({id: b.id, checkIn: b.checkIn, checkOut: b.checkOut})));
       
       // Mark dates as unavailable if there are bookings for this specific room
       return baseAvailability.map(day => {
@@ -391,11 +389,10 @@ export class DatabaseStorage implements IStorage {
           return dayDate >= checkIn && dayDate < checkOut;
         });
         
-        console.log(`📅 Date ${day.date} for room ${roomId}: available=${day.available}, isBooked=${isBooked}, final=${day.available && !isBooked}`);
-        
         return {
           ...day,
-          available: day.available && !isBooked
+          available: day.available && !isBooked,
+          roomId: roomId // Ensure roomId is set in response
         };
       });
     }
