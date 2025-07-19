@@ -86,6 +86,9 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ IMPLEMENTED: Dynamic pricing based on selected room and property
 ✓ ADDED: Guest capacity validation per room type
 ✓ CORRECTED: Eliminated fake "Villa Marina" property, using only real Casa Vacanze Giada data
+✓ FIXED: Calendar availability now correctly filters by individual room selection
+✓ RESOLVED: Booking synchronization errors - all bookings now reach Beds24 successfully
+✓ IMPLEMENTED: Room-specific availability display - dates show occupied/free per selected room only
 
 ## User Preferences
 

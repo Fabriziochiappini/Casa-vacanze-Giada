@@ -125,7 +125,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Automatically sync with Beds24 in background
       setImmediate(async () => {
         try {
-          await sendBookingToPlatform(booking.id, 'beds24');
+          await sendBookingToPlatform('beds24', booking);
           await sendSyncSuccessNotification(booking);
         } catch (error) {
           console.error('Errore sync automatico con Beds24:', error);
@@ -334,7 +334,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/sync/booking/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      await sendBookingToPlatform(id, 'beds24');
+      const booking = await storage.getBooking(id);
+      if (!booking) {
+        return res.status(404).json({
+          success: false,
+          message: "Prenotazione non trovata"
+        });
+      }
+      await sendBookingToPlatform('beds24', booking);
       res.json({ 
         success: true, 
         message: "Prenotazione sincronizzata con Beds24" 
