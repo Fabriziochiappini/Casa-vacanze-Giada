@@ -236,13 +236,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`📋 API Availability request: roomId=${roomId}, startDate=${startDate}, endDate=${endDate}`);
       
+      // Se roomId è nullo o undefined, forza ad usare null per evitare problemi
+      const safeRoomId = roomId || null;
+      
       if (startDate && endDate) {
-        const availability = await storage.getAvailabilityByDateRange(startDate, endDate, roomId);
-        console.log(`✅ Returning ${availability.length} availability records for room ${roomId}`);
+        const availability = await storage.getAvailabilityByDateRange(startDate, endDate, safeRoomId);
+        console.log(`✅ Returning ${availability.length} availability records for room ${safeRoomId}`);
         res.json(availability);
       } else {
-        const availability = await storage.getAvailability(roomId);
-        console.log(`✅ Returning ${availability.length} availability records (no date range) for room ${roomId}`);
+        const availability = await storage.getAvailability(safeRoomId);
+        console.log(`✅ Returning ${availability.length} availability records (no date range) for room ${safeRoomId}`);
         res.json(availability);
       }
     } catch (error) {
