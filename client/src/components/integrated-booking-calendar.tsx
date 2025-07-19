@@ -130,7 +130,7 @@ export default function IntegratedBookingCalendar() {
 
   // Check if booking period is available
   const isBookingAvailable = () => {
-    if (!selectedCheckIn || !selectedCheckOut || !availability) return false;
+    if (!selectedCheckIn || !selectedCheckOut || !availability || !selectedRoom) return false;
     
     // Get dates between check-in and check-out (excluding checkout date)
     const bookingDays = eachDayOfInterval({ 
@@ -138,10 +138,21 @@ export default function IntegratedBookingCalendar() {
       end: addDays(selectedCheckOut, -1) 
     });
     
-    return bookingDays.every(day => {
+    const isAvailable = bookingDays.every(day => {
       const dayData = availabilityMap.get(format(day, 'yyyy-MM-dd'));
       return dayData?.available === true;
     });
+    
+    console.log(`🔍 Booking validation for ${selectedRoom.name}:`, {
+      dates: bookingDays.map(d => format(d, 'yyyy-MM-dd')),
+      availability: bookingDays.map(d => {
+        const dayData = availabilityMap.get(format(d, 'yyyy-MM-dd'));
+        return { date: format(d, 'yyyy-MM-dd'), available: dayData?.available };
+      }),
+      isAvailable
+    });
+    
+    return isAvailable;
   };
 
   // Handle date selection
@@ -150,6 +161,29 @@ export default function IntegratedBookingCalendar() {
     today.setHours(0, 0, 0, 0);
     
     if (isBefore(date, today)) return; // Can't select past dates
+    
+    // Check room selection first
+    if (!selectedRoom) {
+      toast({
+        title: language === 'it' ? 'Seleziona una stanza' : 'Select a room',
+        description: language === 'it' ? 'Devi prima selezionare una stanza per vedere la disponibilità.' : 'You must first select a room to see availability.',
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Check if date is available for the selected room
+    const dateStr = format(date, 'yyyy-MM-dd');
+    const dayData = availabilityMap.get(dateStr);
+    
+    if (!dayData?.available) {
+      toast({
+        title: language === 'it' ? 'Data non disponibile' : 'Date not available',
+        description: language === 'it' ? `La data ${format(date, 'dd/MM/yyyy')} non è disponibile per ${selectedRoom.name}.` : `The date ${format(date, 'MM/dd/yyyy')} is not available for ${selectedRoom.name}.`,
+        variant: "destructive"
+      });
+      return;
+    }
     
     if (!selectingCheckOut && !selectedCheckIn) {
       // First click: select check-in

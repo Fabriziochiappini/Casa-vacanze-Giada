@@ -234,14 +234,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const startDate = req.query.startDate as string;
       const endDate = req.query.endDate as string;
       
+      console.log(`📋 API Availability request: roomId=${roomId}, startDate=${startDate}, endDate=${endDate}`);
+      
       if (startDate && endDate) {
         const availability = await storage.getAvailabilityByDateRange(startDate, endDate, roomId);
+        console.log(`✅ Returning ${availability.length} availability records for room ${roomId}`);
         res.json(availability);
       } else {
         const availability = await storage.getAvailability(roomId);
+        console.log(`✅ Returning ${availability.length} availability records (no date range) for room ${roomId}`);
         res.json(availability);
       }
     } catch (error) {
+      console.error('❌ Availability error:', error);
       res.status(500).json({ 
         success: false, 
         message: "Errore nel recupero della disponibilità" 

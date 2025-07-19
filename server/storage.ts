@@ -380,6 +380,8 @@ export class DatabaseStorage implements IStorage {
         .from(bookings)
         .where(eq(bookings.roomId, roomId));
       
+      console.log(`🔍 Room ${roomId} bookings:`, roomBookings.map(b => ({id: b.id, checkIn: b.checkIn, checkOut: b.checkOut})));
+      
       // Mark dates as unavailable if there are bookings for this specific room
       return baseAvailability.map(day => {
         const dayDate = new Date(day.date);
@@ -388,6 +390,8 @@ export class DatabaseStorage implements IStorage {
           const checkOut = new Date(booking.checkOut);
           return dayDate >= checkIn && dayDate < checkOut;
         });
+        
+        console.log(`📅 Date ${day.date} for room ${roomId}: available=${day.available}, isBooked=${isBooked}, final=${day.available && !isBooked}`);
         
         return {
           ...day,
