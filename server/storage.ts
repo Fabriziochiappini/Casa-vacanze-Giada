@@ -427,6 +427,15 @@ export class DatabaseStorage implements IStorage {
     const [room] = await db.insert(rooms).values(insertRoom).returning();
     return room;
   }
+
+  async updateRoomPrice(roomId: number, price: number): Promise<Room | undefined> {
+    const [room] = await db
+      .update(rooms)
+      .set({ basePrice: price })
+      .where(eq(rooms.id, roomId))
+      .returning();
+    return room || undefined;
+  }
 }
 
 export const storage = new DatabaseStorage();

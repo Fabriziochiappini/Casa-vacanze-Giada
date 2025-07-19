@@ -78,10 +78,14 @@ This is a full-stack web application for Casa Vacanze Giada, a holiday rental pr
 ✓ IMPLEMENTED: Interactive date selection with real-time availability checking
 ✓ ACHIEVED: Complete booking system like industry-standard vacation rental sites
 ✓ COMPLETED: Multi-property system with property/room selector integration
-✓ CONFIGURED: Casa Vacanze Giada with 3 rooms (Suite Principale, Camera Matrimoniale, Camera Tripla)
-✓ CONFIGURED: Casa Vacanze Villa Marina with 3 rooms (Double, Triple, Twin)
+✓ CONFIGURED: Casa Vacanze Giada with 4 rooms using authentic Beds24 room IDs:
+  - Main Room (596605) - 6 guests - €85/night
+  - Double Room (596831) - 2 guests - €65/night  
+  - Triple Room (596832) - 3 guests - €95/night
+  - Twin Room (596833) - 2 guests - €70/night
 ✓ IMPLEMENTED: Dynamic pricing based on selected room and property
 ✓ ADDED: Guest capacity validation per room type
+✓ CORRECTED: Eliminated fake "Villa Marina" property, using only real Casa Vacanze Giada data
 
 ## User Preferences
 
