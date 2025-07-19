@@ -41,10 +41,8 @@ export default function PropertyRoomSelector({
   const { data: properties, isLoading: propertiesLoading, error: propertiesError } = useQuery({
     queryKey: ['/api/properties'],
     queryFn: async () => {
-      console.log('Fetching properties...');
       const response = await apiRequest('GET', '/api/properties');
       const data = await response.json() as Property[];
-      console.log('Properties data:', data);
       return data;
     }
   });
@@ -54,8 +52,11 @@ export default function PropertyRoomSelector({
     queryKey: ['/api/rooms', selectedProperty],
     queryFn: async () => {
       if (!selectedProperty) return [];
+      console.log('Fetching rooms for property:', selectedProperty);
       const response = await apiRequest('GET', `/api/rooms?propertyId=${selectedProperty}`);
-      return response.json() as Promise<Room[]>;
+      const data = await response.json() as Room[];
+      console.log('Rooms data:', data);
+      return data;
     },
     enabled: !!selectedProperty
   });
