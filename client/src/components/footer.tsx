@@ -63,11 +63,11 @@ export function Footer() {
             <Link href="/cookie-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
             <span className="text-ocean-800 hidden md:block">•</span>
             <a 
-              href="/download/booking-system-export.tar.gz" 
+              href="/download/complete-booking-system-source.md" 
               className="text-yellow-400 hover:text-yellow-300 text-sm transition-colors cursor-pointer font-semibold"
               download
             >
-              📥 Download Booking System
+              📥 Download Source Code
             </a>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
