@@ -1,5 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import path from "path";
+import fs from "fs";
 import { storage } from "./storage";
 import { insertContactSchema, insertBookingSchema, insertAvailabilitySchema } from "@shared/schema";
 import { z } from "zod";
@@ -474,6 +476,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: false, 
         message: error instanceof Error ? error.message : "Errore nell'invio della prenotazione" 
       });
+    }
+  });
+
+  // Download endpoint for files
+  app.get("/download/:filename", (req, res) => {
+    const filename = req.params.filename;
+    const filePath = path.join(process.cwd(), filename);
+    
+    if (fs.existsSync(filePath)) {
+      res.download(filePath, filename, (err) => {
+        if (err) {
+          console.error('Download error:', err);
+          res.status(500).send('Error downloading file');
+        }
+      });
+    } else {
+      res.status(404).send('File not found');
     }
   });
 
