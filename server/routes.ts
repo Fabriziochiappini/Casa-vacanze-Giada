@@ -317,9 +317,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Verify Beds24 connection and bookings
   app.get("/api/beds24/verify", async (req, res) => {
     try {
+      const token = process.env.BEDS24_ACCESS_TOKEN;
+      if (!token) {
+        return res.status(500).json({ success: false, message: "Token Beds24 non configurato" });
+      }
+      
       const headers = {
         'Content-Type': 'application/json',
-        'token': process.env.BEDS24_ACCESS_TOKEN
+        'token': token
       };
       
       // API V2 endpoint corretto per ottenere le prenotazioni  
@@ -469,7 +474,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      await sendBookingToPlatform(bookingId, platform);
+      await sendBookingToPlatform(parseInt(bookingId), platform);
       res.json({ success: true, message: `Prenotazione inviata a ${platform}` });
     } catch (error) {
       res.status(500).json({ 

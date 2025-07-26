@@ -61,6 +61,14 @@ export function Footer() {
             <Link href="/privacy-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Privacy Policy</span></Link>
             <span className="text-ocean-800 hidden md:block">•</span>
             <Link href="/cookie-policy"><span className="text-ocean-200 hover:text-white text-sm transition-colors cursor-pointer">Cookie Policy</span></Link>
+            <span className="text-ocean-800 hidden md:block">•</span>
+            <a 
+              href="/download/booking-system-export.tar.gz" 
+              className="text-yellow-400 hover:text-yellow-300 text-sm transition-colors cursor-pointer font-semibold"
+              download
+            >
+              📥 Download Booking System
+            </a>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-ocean-200 text-sm">
             <p>&copy; 2024 Casa Vacanze Giada. {t('footer.rights')}</p>
