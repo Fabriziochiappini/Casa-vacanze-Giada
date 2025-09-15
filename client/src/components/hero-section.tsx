@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
 import heroImage from "@assets/reggio-lungomare_1757954215510.jpg";
+import mobileHeroImage from "@assets/porto-di-reggio-calabria-foto-dallalto-hd_1757955735541.webp";
 
 export function HeroSection() {
   const { t } = useLanguage();
@@ -11,8 +12,17 @@ export function HeroSection() {
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-ocean-500/20 to-ocean-800/40 z-10"></div>
+      {/* Mobile Background - Porto di Reggio Calabria dall'alto */}
       <div 
-        className="absolute inset-0 bg-cover bg-center md:bg-fixed"
+        className="absolute inset-0 bg-cover bg-center md:hidden"
+        style={{
+          backgroundImage: `url(${mobileHeroImage})`
+        }}
+      ></div>
+      
+      {/* Desktop Background - Lungomare */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-fixed hidden md:block"
         style={{
           backgroundImage: `url(${heroImage})`
         }}
