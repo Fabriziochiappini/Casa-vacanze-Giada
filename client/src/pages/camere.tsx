@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Wifi, Tv, Coffee, Bath, BedDouble, Bed, Home, MapPin, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Wifi, Tv, Coffee, Bath, BedDouble, Bed, Home, MapPin, X, CalendarDays } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { useLanguage } from "@/contexts/language-context";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
