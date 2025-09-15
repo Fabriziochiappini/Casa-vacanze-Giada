@@ -12,7 +12,7 @@ export function HeroSection() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-ocean-500/20 to-ocean-800/40 z-10"></div>
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        className="absolute inset-0 bg-contain bg-center md:bg-cover md:bg-fixed bg-no-repeat"
         style={{
           backgroundImage: `url(${heroImage})`
         }}
