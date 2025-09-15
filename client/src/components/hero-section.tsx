@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import heroImage from "@assets/landscape_Arena_stretto_1757954108877.jpg";
 
 export function HeroSection() {
   const { t } = useLanguage();
@@ -13,7 +14,7 @@ export function HeroSection() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-fixed"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
+          backgroundImage: `url(${heroImage})`
         }}
       ></div>
       
