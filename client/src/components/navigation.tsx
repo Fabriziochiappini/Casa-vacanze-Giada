@@ -41,7 +41,6 @@ export function Navigation() {
     { href: "/chi-siamo", label: t('nav.about') },
     { href: "/servizi", label: t('nav.services') },
     { href: "/contatti", label: t('nav.contact') },
-    { href: "/#booking", label: t('booking.title') },
   ];
 
   const isActive = (href: string) => {
