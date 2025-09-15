@@ -40,6 +40,7 @@ export function Navigation() {
     { href: "/", label: t('nav.home') },
     { href: "/chi-siamo", label: t('nav.about') },
     { href: "/servizi", label: t('nav.services') },
+    { href: "/camere", label: t('nav.rooms') },
     { href: "/contatti", label: t('nav.contact') },
   ];
 
