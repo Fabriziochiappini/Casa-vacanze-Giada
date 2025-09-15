@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Wifi, Tv, Coffee, Bath, BedDouble, Bed, Home, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, Wifi, Tv, Coffee, Bath, BedDouble, Bed, Home, MapPin, X } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 interface RoomFeature {
   icon: React.ComponentType<any>;
@@ -18,19 +19,26 @@ interface Room {
   bathroom: string;
 }
 
-function ImageSlider({ images, roomName }: { images: string[]; roomName: string }) {
+function ImageSlider({ images, roomName, onImageClick }: { images: string[]; roomName: string; onImageClick?: (index: number) => void }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const nextImage = () => {
+  const nextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     setCurrentIndex((prev) => (prev + 1) % images.length);
   };
 
-  const prevImage = () => {
+  const prevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
-  const goToImage = (index: number) => {
+  const goToImage = (index: number, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     setCurrentIndex(index);
+  };
+
+  const handleImageClick = () => {
+    onImageClick?.(currentIndex);
   };
 
   return (
@@ -42,7 +50,8 @@ function ImageSlider({ images, roomName }: { images: string[]; roomName: string 
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -300 }}
           transition={{ duration: 0.3 }}
-          className="absolute inset-0"
+          className="absolute inset-0 cursor-pointer"
+          onClick={handleImageClick}
         >
           <img
             src={images[currentIndex]}
@@ -55,7 +64,7 @@ function ImageSlider({ images, roomName }: { images: string[]; roomName: string 
       {/* Navigation Arrows */}
       <button
         onClick={prevImage}
-        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-10"
         data-testid={`prev-image-${roomName.toLowerCase()}`}
       >
         <ChevronLeft size={20} />
@@ -63,18 +72,18 @@ function ImageSlider({ images, roomName }: { images: string[]; roomName: string 
 
       <button
         onClick={nextImage}
-        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 z-10"
         data-testid={`next-image-${roomName.toLowerCase()}`}
       >
         <ChevronRight size={20} />
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
         {images.map((_, index) => (
           <button
             key={index}
-            onClick={() => goToImage(index)}
+            onClick={(e) => goToImage(index, e)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
               index === currentIndex
                 ? "bg-white shadow-lg scale-125"
@@ -86,27 +95,166 @@ function ImageSlider({ images, roomName }: { images: string[]; roomName: string 
       </div>
 
       {/* Image Counter */}
-      <div className="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium">
+      <div className="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm font-medium z-10">
         {currentIndex + 1} / {images.length}
       </div>
     </div>
   );
 }
 
-function RoomCard({ room }: { room: Room }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-gray-200/50 hover:shadow-2xl transition-all duration-500"
-    >
-      {/* Image Slider */}
-      <ImageSlider images={room.images} roomName={room.name} />
+// Lightbox Component
+function ImageLightbox({ isOpen, onClose, images, roomName, initialIndex = 0 }: {
+  isOpen: boolean;
+  onClose: () => void;
+  images: string[];
+  roomName: string;
+  initialIndex?: number;
+}) {
+  const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
-      {/* Room Content */}
-      <div className="p-8">
+  // Update current index when initialIndex changes
+  useEffect(() => {
+    setCurrentIndex(initialIndex);
+  }, [initialIndex]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isOpen) return;
+      
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, images.length]);
+
+  const nextImage = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prevImage = () => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="fixed inset-0 w-screen h-screen max-w-none p-0 bg-black/95 border-none">
+        <div className="relative w-full h-full flex items-center justify-center">
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="absolute top-6 right-6 z-50 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 hover:scale-110"
+            data-testid="button-lightbox-close"
+            aria-label="Close lightbox"
+          >
+            <X size={24} />
+          </button>
+
+          {/* Image */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3 }}
+              className="relative max-w-[90vw] max-h-[90vh]"
+            >
+              <img
+                src={images[currentIndex]}
+                alt={`${roomName} - Image ${currentIndex + 1}`}
+                className="w-full h-full object-contain"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Navigation Arrows */}
+          {images.length > 1 && (
+            <>
+              <button
+                onClick={prevImage}
+                className="absolute left-6 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110"
+                data-testid="button-lightbox-prev"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={28} />
+              </button>
+
+              <button
+                onClick={nextImage}
+                className="absolute right-6 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110"
+                data-testid="button-lightbox-next"
+                aria-label="Next image"
+              >
+                <ChevronRight size={28} />
+              </button>
+            </>
+          )}
+
+          {/* Image Counter and Room Name */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/50 text-white px-6 py-3 rounded-full">
+            <div className="text-center">
+              <div className="text-lg font-semibold">{roomName}</div>
+              <div className="text-sm opacity-90">
+                {currentIndex + 1} of {images.length}
+              </div>
+            </div>
+          </div>
+
+          {/* Dots Indicator */}
+          {images.length > 1 && (
+            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex space-x-3">
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`w-4 h-4 rounded-full transition-all duration-300 ${
+                    index === currentIndex
+                      ? "bg-white shadow-lg scale-125"
+                      : "bg-white/50 hover:bg-white/75"
+                  }`}
+                  data-testid={`lightbox-dot-${index}`}
+                  aria-label={`Go to image ${index + 1}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function RoomCard({ room }: { room: Room }) {
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const handleImageClick = (index: number) => {
+    setLightboxIndex(index);
+    setIsLightboxOpen(true);
+  };
+
+  return (
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-gray-200/50 hover:shadow-2xl transition-all duration-500"
+      >
+        {/* Image Slider */}
+        <ImageSlider images={room.images} roomName={room.name} onImageClick={handleImageClick} />
+
+        {/* Room Content */}
+        <div className="p-8">
         {/* Room Name */}
         <div className="mb-6">
           <h3 className="text-3xl font-bold gradient-heading mb-2">{room.name}</h3>
@@ -144,6 +292,16 @@ function RoomCard({ room }: { room: Room }) {
         </div>
       </div>
     </motion.div>
+
+    {/* Lightbox */}
+    <ImageLightbox
+      isOpen={isLightboxOpen}
+      onClose={() => setIsLightboxOpen(false)}
+      images={room.images}
+      roomName={room.name}
+      initialIndex={lightboxIndex}
+    />
+  </>
   );
 }
 
