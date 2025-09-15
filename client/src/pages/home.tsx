@@ -18,8 +18,8 @@ export default function HomePage() {
   return (
     <>
       <SEO 
-        title="Casa Vacanze Giada - Reggio Calabria | Vacanze da Sogno"
-        description="Casa Vacanze Giada a Reggio Calabria - La tua oasi di relax dove il mare incontra il comfort. Prenota ora la tua vacanza da sogno in Calabria."
+        title="Casa Vacanze Giada Reggio Calabria | Le dee sullo Stretto"
+        description="Scopri Casa Vacanze Giada a Reggio Calabria: tradizione calabrese, comfort moderno e ospitalità unica. Soggiorna nel cuore della città e vivi un'esperienza indimenticabile sullo Stretto."
         image="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630"
       />
       
