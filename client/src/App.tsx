@@ -13,6 +13,7 @@ import { LanguageProvider } from "@/contexts/language-context";
 import Home from "@/pages/home";
 import ChiSiamo from "@/pages/chi-siamo";
 import Servizi from "@/pages/servizi";
+import { CamerePage } from "@/pages/camere";
 import Contatti from "@/pages/contatti";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import CookiePolicy from "@/pages/cookie-policy";
@@ -31,6 +32,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/chi-siamo" component={ChiSiamo} />
           <Route path="/servizi" component={Servizi} />
+          <Route path="/camere" component={CamerePage} />
           <Route path="/contatti" component={Contatti} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/cookie-policy" component={CookiePolicy} />

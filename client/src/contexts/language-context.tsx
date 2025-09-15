@@ -16,6 +16,7 @@ const translations = {
     'nav.home': 'Home',
     'nav.about': 'Chi Siamo',
     'nav.services': 'Servizi',
+    'nav.rooms': 'Camere',
     'nav.contact': 'Contatti',
     'nav.privacy': 'Privacy Policy',
     'nav.cookies': 'Cookie Policy',
@@ -131,8 +132,6 @@ const translations = {
     'about.team.concierge.desc': 'Servizio personalizzato per consigli, prenotazioni e tutto ciò che può rendere speciale il vostro soggiorno',
     
     // Booking Section
-    'booking.title': 'Prenota il tuo soggiorno',
-    'booking.subtitle': 'Seleziona le date e prenota direttamente online',
     'booking.badge': 'Prenotazione Online',
     'booking.calendar.title': 'Scegli le date',
     'booking.calendar.checkin': 'Arrivo',
@@ -180,6 +179,13 @@ const translations = {
     'services.main.title': 'Servizi Principali',
     'services.additional.title': 'Servizi Aggiuntivi',
     
+    // Rooms Page
+    'rooms.title': 'Le Nostre Camere',
+    'rooms.subtitle': 'Scopri le nostre eleganti camere ispirate alle dee della mitologia greca, ognuna con caratteristiche uniche per il tuo comfort',
+    'rooms.cta.title': 'Prenota la Tua Camera Ideale',
+    'rooms.cta.description': 'Ogni camera è stata progettata per offrirti il massimo comfort durante il tuo soggiorno a Reggio Calabria',
+    'rooms.cta.button': 'Contattaci per Prenotare',
+    
     // Common
     'common.loading': 'Caricamento...',
     'common.error': 'Errore',
@@ -217,6 +223,7 @@ const translations = {
     'nav.home': 'Home',
     'nav.about': 'About Us',
     'nav.services': 'Services',
+    'nav.rooms': 'Rooms',
     'nav.contact': 'Contact',
     'nav.privacy': 'Privacy Policy',
     'nav.cookies': 'Cookie Policy',
@@ -332,8 +339,6 @@ const translations = {
     'about.team.concierge.desc': 'Personalized service for advice, reservations and everything that can make your stay special',
     
     // Booking Section
-    'booking.title': 'Book your stay',
-    'booking.subtitle': 'Select dates and book directly online',
     'booking.badge': 'Online Booking',
     'booking.calendar.title': 'Choose dates',
     'booking.calendar.checkin': 'Check-in',
@@ -380,6 +385,13 @@ const translations = {
     'services.baby.desc': 'Crib, high chair and other baby accessories',
     'services.main.title': 'Main Services',
     'services.additional.title': 'Additional Services',
+    
+    // Rooms Page
+    'rooms.title': 'Our Rooms',
+    'rooms.subtitle': 'Discover our elegant rooms inspired by Greek mythology goddesses, each with unique features for your comfort',
+    'rooms.cta.title': 'Book Your Ideal Room',
+    'rooms.cta.description': 'Each room has been designed to offer you maximum comfort during your stay in Reggio Calabria',
+    'rooms.cta.button': 'Contact Us to Book',
     
     // Common
     'common.loading': 'Loading...',
