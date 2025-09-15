@@ -5,13 +5,13 @@ import { SiWhatsapp } from "react-icons/si";
 import { useLanguage } from "@/contexts/language-context";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-// Import delle immagini reali per Camera Artemide
-import artemideImg1 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (1)_1757953215818.jpeg";
-import artemideImg2 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (2)_1757953215820.jpeg";
-import artemideImg3 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (3)_1757953215820.jpeg";
-import artemideImg4 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (4)_1757953215821.jpeg";
-import artemideImg5 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04_1757953215821.jpeg";
-import artemideImg6 from "@assets/IMG-20250825-WA0053_1757953241776.jpg";
+// Import delle nuove immagini reali per Camera Artemide
+import artemideImg1 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (4)_1757953715935.jpeg";
+import artemideImg2 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04_1757953719941.jpeg";
+import artemideImg3 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (2)_1757953723696.jpeg";
+import artemideImg4 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (3)_1757953726811.jpeg";
+import artemideImg5 from "@assets/IMG-20250825-WA0053_1757953739781.jpg";
+import artemideImg6 from "@assets/IMG-20250825-WA0045_1757953744190.jpg";
 
 // Import delle immagini reali per Camera Atena
 import atenaImg1 from "@assets/IMG-20250825-WA0047_1757953333328.jpg";
@@ -336,14 +336,14 @@ function RoomCard({ room }: { room: Room }) {
 export function CamerePage() {
   const { t } = useLanguage();
 
-  // Immagini reali per Camera Artemide (riordinate: letto, interni, esterni)
+  // Nuove immagini reali per Camera Artemide (nell'ordine fornito)
   const artemideImages = [
-    artemideImg1, // Letto - Camera da letto principale
-    artemideImg2, // Interni - Zona living/soggiorno
-    artemideImg3, // Interni - Altri ambienti interni
-    artemideImg4, // Interni - Dettagli degli interni
-    artemideImg5, // Esterni - Vista esterna/balcone
-    artemideImg6, // Esterni - Vista panoramica
+    artemideImg1, // Immagine 1
+    artemideImg2, // Immagine 2
+    artemideImg3, // Immagine 3
+    artemideImg4, // Immagine 4
+    artemideImg5, // Immagine 5 - Ingresso
+    artemideImg6, // Immagine 6 - Vista panoramica dal balcone
   ];
 
   // Immagini reali per Camera Atena (riordinate: letto, interni, esterni)
