@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Wifi, Tv, Coffee, Bath, BedDouble, Bed, Home, MapPin, X } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 interface RoomFeature {
   icon: React.ComponentType<any>;
@@ -52,6 +52,7 @@ function ImageSlider({ images, roomName, onImageClick }: { images: string[]; roo
           transition={{ duration: 0.3 }}
           className="absolute inset-0 cursor-pointer"
           onClick={handleImageClick}
+          data-testid={`image-click-${roomName.toLowerCase().replace(' ', '-')}`}
         >
           <img
             src={images[currentIndex]}
@@ -110,6 +111,7 @@ function ImageLightbox({ isOpen, onClose, images, roomName, initialIndex = 0 }: 
   roomName: string;
   initialIndex?: number;
 }) {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   // Update current index when initialIndex changes
@@ -145,83 +147,91 @@ function ImageLightbox({ isOpen, onClose, images, roomName, initialIndex = 0 }: 
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="fixed inset-0 w-screen h-screen max-w-none p-0 bg-black/95 border-none">
+      <DialogContent className="fixed inset-0 left-0 top-0 translate-x-0 translate-y-0 w-screen h-screen max-w-none m-0 p-0 bg-black/95 border-none rounded-none overflow-hidden focus:outline-none">
+        {/* Hidden accessibility elements */}
+        <DialogTitle className="sr-only">{`${roomName} - ${t('rooms.lightbox.imageGallery')}`}</DialogTitle>
+        <DialogDescription className="sr-only">
+          {`${t('rooms.lightbox.viewing')} ${currentIndex + 1} ${t('rooms.lightbox.of')} ${images.length} ${roomName}`}
+        </DialogDescription>
+
         <div className="relative w-full h-full flex items-center justify-center">
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 z-50 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300 hover:scale-110"
+            className="absolute top-4 right-4 z-50 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-300 hover:scale-110 backdrop-blur-sm"
             data-testid="button-lightbox-close"
             aria-label="Close lightbox"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
 
-          {/* Image */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3 }}
-              className="relative max-w-[90vw] max-h-[90vh]"
-            >
-              <img
-                src={images[currentIndex]}
-                alt={`${roomName} - Image ${currentIndex + 1}`}
-                className="w-full h-full object-contain"
-              />
-            </motion.div>
-          </AnimatePresence>
+          {/* Image Container */}
+          <div className="relative w-full h-full flex items-center justify-center p-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                <img
+                  src={images[currentIndex]}
+                  alt={`${roomName} - Image ${currentIndex + 1}`}
+                  className="max-w-full max-h-full object-contain"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           {/* Navigation Arrows */}
           {images.length > 1 && (
             <>
               <button
                 onClick={prevImage}
-                className="absolute left-6 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110"
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-3 rounded-full shadow-xl transition-all duration-300 hover:scale-110 z-40"
                 data-testid="button-lightbox-prev"
                 aria-label="Previous image"
               >
-                <ChevronLeft size={28} />
+                <ChevronLeft size={24} />
               </button>
 
               <button
                 onClick={nextImage}
-                className="absolute right-6 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110"
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-gradient-to-r from-ocean-600 to-jade-600 hover:from-ocean-700 hover:to-jade-700 text-white p-3 rounded-full shadow-xl transition-all duration-300 hover:scale-110 z-40"
                 data-testid="button-lightbox-next"
                 aria-label="Next image"
               >
-                <ChevronRight size={28} />
+                <ChevronRight size={24} />
               </button>
             </>
           )}
 
           {/* Image Counter and Room Name */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/50 text-white px-6 py-3 rounded-full">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-lg backdrop-blur-sm">
             <div className="text-center">
-              <div className="text-lg font-semibold">{roomName}</div>
-              <div className="text-sm opacity-90">
-                {currentIndex + 1} of {images.length}
+              <div className="text-sm font-semibold">{roomName}</div>
+              <div className="text-xs opacity-90">
+                {currentIndex + 1} {t('rooms.lightbox.of')} {images.length}
               </div>
             </div>
           </div>
 
           {/* Dots Indicator */}
           {images.length > 1 && (
-            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex space-x-3">
+            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex space-x-2">
               {images.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-4 h-4 rounded-full transition-all duration-300 ${
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
                     index === currentIndex
                       ? "bg-white shadow-lg scale-125"
                       : "bg-white/50 hover:bg-white/75"
                   }`}
                   data-testid={`lightbox-dot-${index}`}
-                  aria-label={`Go to image ${index + 1}`}
+                  aria-label={`${t('rooms.lightbox.goToImage')} ${index + 1}`}
                 />
               ))}
             </div>
@@ -319,45 +329,45 @@ export function CamerePage() {
   const rooms: Room[] = [
     {
       id: "artemide",
-      name: "Camera Artemide",
-      bedType: "2 Letti Singoli",
-      bathroom: "Bagno Condiviso",
-      description: "Camera confortevole con due letti singoli, perfetta per amici o colleghi in viaggio.",
+      name: t('rooms.artemide.name'),
+      bedType: t('rooms.artemide.bedType'),
+      bathroom: t('rooms.artemide.bathroom'),
+      description: t('rooms.artemide.description'),
       images: placeholderImages,
       features: [
-        { icon: Wifi, label: "Wi-Fi" },
-        { icon: Bed, label: "2 Letti Singoli" },
-        { icon: Tv, label: "TV Internet" },
-        { icon: Bath, label: "Bagno Condiviso" },
+        { icon: Wifi, label: t('rooms.features.wifi') },
+        { icon: Bed, label: t('rooms.features.singleBeds') },
+        { icon: Tv, label: t('rooms.features.tvInternet') },
+        { icon: Bath, label: t('rooms.features.sharedBathroom') },
       ],
     },
     {
       id: "atena",
-      name: "Camera Atena",
-      bedType: "Letto Matrimoniale",
-      bathroom: "Bagno Condiviso",
-      description: "Camera elegante con letto matrimoniale e balcone con vista panoramica.",
+      name: t('rooms.atena.name'),
+      bedType: t('rooms.atena.bedType'),
+      bathroom: t('rooms.atena.bathroom'),
+      description: t('rooms.atena.description'),
       images: placeholderImages,
       features: [
-        { icon: Wifi, label: "Wi-Fi" },
-        { icon: BedDouble, label: "Letto Matrimoniale" },
-        { icon: Home, label: "Balcone" },
-        { icon: Tv, label: "TV" },
+        { icon: Wifi, label: t('rooms.features.wifi') },
+        { icon: BedDouble, label: t('rooms.features.doubleBed') },
+        { icon: Home, label: t('rooms.features.balcony') },
+        { icon: Tv, label: t('rooms.features.tv') },
       ],
     },
     {
       id: "persefone",
-      name: "Camera Persefone",
-      bedType: "Letto Matrimoniale",
-      bathroom: "Bagno Privato",
-      description: "Camera premium con tutti i comfort: bagno privato, balcone e angolo cucina per la massima indipendenza.",
+      name: t('rooms.persefone.name'),
+      bedType: t('rooms.persefone.bedType'),
+      bathroom: t('rooms.persefone.bathroom'),
+      description: t('rooms.persefone.description'),
       images: placeholderImages,
       features: [
-        { icon: Wifi, label: "Wi-Fi" },
-        { icon: BedDouble, label: "Letto Matrimoniale" },
-        { icon: Home, label: "Balcone" },
-        { icon: Bath, label: "Bagno Privato" },
-        { icon: Coffee, label: "Angolo Cucina" },
+        { icon: Wifi, label: t('rooms.features.wifi') },
+        { icon: BedDouble, label: t('rooms.features.doubleBed') },
+        { icon: Home, label: t('rooms.features.balcony') },
+        { icon: Bath, label: t('rooms.features.privateBathroom') },
+        { icon: Coffee, label: t('rooms.features.kitchenette') },
       ],
     },
   ];

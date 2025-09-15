@@ -186,6 +186,39 @@ const translations = {
     'rooms.cta.description': 'Ogni camera è stata progettata per offrirti il massimo comfort durante il tuo soggiorno a Reggio Calabria',
     'rooms.cta.button': 'Contattaci per Prenotare',
     
+    // Room Details
+    'rooms.artemide.name': 'Camera Artemide',
+    'rooms.artemide.description': 'Camera confortevole con due letti singoli, perfetta per amici o colleghi in viaggio.',
+    'rooms.artemide.bedType': '2 Letti Singoli',
+    'rooms.artemide.bathroom': 'Bagno Condiviso',
+    
+    'rooms.atena.name': 'Camera Atena',
+    'rooms.atena.description': 'Camera elegante con letto matrimoniale e balcone con vista panoramica.',
+    'rooms.atena.bedType': 'Letto Matrimoniale',
+    'rooms.atena.bathroom': 'Bagno Condiviso',
+    
+    'rooms.persefone.name': 'Camera Persefone',
+    'rooms.persefone.description': 'Camera premium con tutti i comfort: bagno privato, balcone e angolo cucina per la massima indipendenza.',
+    'rooms.persefone.bedType': 'Letto Matrimoniale',
+    'rooms.persefone.bathroom': 'Bagno Privato',
+    
+    // Room Features
+    'rooms.features.wifi': 'Wi-Fi',
+    'rooms.features.singleBeds': '2 Letti Singoli',
+    'rooms.features.doubleBed': 'Letto Matrimoniale',
+    'rooms.features.tvInternet': 'TV Internet',
+    'rooms.features.tv': 'TV',
+    'rooms.features.balcony': 'Balcone',
+    'rooms.features.sharedBathroom': 'Bagno Condiviso',
+    'rooms.features.privateBathroom': 'Bagno Privato',
+    'rooms.features.kitchenette': 'Angolo Cucina',
+    
+    // Lightbox
+    'rooms.lightbox.imageGallery': 'Galleria Immagini',
+    'rooms.lightbox.viewing': 'Visualizzazione immagine',
+    'rooms.lightbox.of': 'di',
+    'rooms.lightbox.goToImage': 'Vai all\'immagine',
+    
     // Common
     'common.loading': 'Caricamento...',
     'common.error': 'Errore',
@@ -392,6 +425,39 @@ const translations = {
     'rooms.cta.title': 'Book Your Ideal Room',
     'rooms.cta.description': 'Each room has been designed to offer you maximum comfort during your stay in Reggio Calabria',
     'rooms.cta.button': 'Contact Us to Book',
+    
+    // Room Details
+    'rooms.artemide.name': 'Artemide Room',
+    'rooms.artemide.description': 'Comfortable room with two single beds, perfect for friends or colleagues traveling together.',
+    'rooms.artemide.bedType': '2 Single Beds',
+    'rooms.artemide.bathroom': 'Shared Bathroom',
+    
+    'rooms.atena.name': 'Atena Room',
+    'rooms.atena.description': 'Elegant room with double bed and balcony with panoramic view.',
+    'rooms.atena.bedType': 'Double Bed',
+    'rooms.atena.bathroom': 'Shared Bathroom',
+    
+    'rooms.persefone.name': 'Persefone Room',
+    'rooms.persefone.description': 'Premium room with all comforts: private bathroom, balcony and kitchenette for maximum independence.',
+    'rooms.persefone.bedType': 'Double Bed',
+    'rooms.persefone.bathroom': 'Private Bathroom',
+    
+    // Room Features
+    'rooms.features.wifi': 'Wi-Fi',
+    'rooms.features.singleBeds': '2 Single Beds',
+    'rooms.features.doubleBed': 'Double Bed',
+    'rooms.features.tvInternet': 'Internet TV',
+    'rooms.features.tv': 'TV',
+    'rooms.features.balcony': 'Balcony',
+    'rooms.features.sharedBathroom': 'Shared Bathroom',
+    'rooms.features.privateBathroom': 'Private Bathroom',
+    'rooms.features.kitchenette': 'Kitchenette',
+    
+    // Lightbox
+    'rooms.lightbox.imageGallery': 'Image Gallery',
+    'rooms.lightbox.viewing': 'Viewing image',
+    'rooms.lightbox.of': 'of',
+    'rooms.lightbox.goToImage': 'Go to image',
     
     // Common
     'common.loading': 'Loading...',
