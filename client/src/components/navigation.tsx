@@ -66,7 +66,7 @@ export function Navigation() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="w-14 h-14 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-3">
+                <div className="w-20 h-20 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-4">
                   <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
                 </div>
                 <div>

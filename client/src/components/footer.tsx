@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-4 mb-4">
-              <div className="w-16 h-16 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-3">
+              <div className="w-24 h-24 bg-gradient-to-br from-ocean-400 to-jade-400 rounded-full flex items-center justify-center p-4">
                 <img src={logoPath} alt="Casa Vacanze Giada" className="w-full h-full object-contain" />
               </div>
               <h3 className="text-2xl font-bold">Casa Vacanze Giada</h3>
