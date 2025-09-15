@@ -5,6 +5,14 @@ import { SiWhatsapp } from "react-icons/si";
 import { useLanguage } from "@/contexts/language-context";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
+// Import delle immagini reali per Camera Artemide
+import artemideImg1 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (1)_1757953215818.jpeg";
+import artemideImg2 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (2)_1757953215820.jpeg";
+import artemideImg3 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (3)_1757953215820.jpeg";
+import artemideImg4 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (4)_1757953215821.jpeg";
+import artemideImg5 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04_1757953215821.jpeg";
+import artemideImg6 from "@assets/IMG-20250825-WA0053_1757953241776.jpg";
+
 interface RoomFeature {
   icon: React.ComponentType<any>;
   label: string;
@@ -319,7 +327,17 @@ function RoomCard({ room }: { room: Room }) {
 export function CamerePage() {
   const { t } = useLanguage();
 
-  // Placeholder images - will be replaced with actual room photos
+  // Immagini reali per Camera Artemide
+  const artemideImages = [
+    artemideImg1,
+    artemideImg2,
+    artemideImg3,
+    artemideImg4,
+    artemideImg5,
+    artemideImg6,
+  ];
+
+  // Placeholder images per le altre camere - saranno sostituite successivamente
   const placeholderImages = [
     "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=600&fit=crop&crop=center",
     "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=600&fit=crop&crop=center",
@@ -334,7 +352,7 @@ export function CamerePage() {
       bedType: t('rooms.artemide.bedType'),
       bathroom: t('rooms.artemide.bathroom'),
       description: t('rooms.artemide.description'),
-      images: placeholderImages,
+      images: artemideImages,
       features: [
         { icon: Wifi, label: t('rooms.features.wifi') },
         { icon: Bed, label: t('rooms.features.singleBeds') },
