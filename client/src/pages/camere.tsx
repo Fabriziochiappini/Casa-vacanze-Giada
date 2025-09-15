@@ -22,6 +22,15 @@ import atenaImg5 from "@assets/IMG-20250825-WA0045_1757953394717.jpg";
 import atenaImg6 from "@assets/IMG-20250825-WA0051_1757953413047.jpg";
 import atenaImg7 from "@assets/IMG-20250825-WA0035_1757953417261.jpg";
 
+// Import delle immagini reali per Camera Persefone
+import persefonImg1 from "@assets/WhatsApp Image 2025-09-12 at 19.17.05 (4)_1757953851126.jpeg";
+import persefonImg2 from "@assets/WhatsApp Image 2025-09-12 at 19.17.04 (1)_1757953904790.jpeg";
+import persefonImg3 from "@assets/WhatsApp Image 2025-09-12 at 19.17.04_1757953904790.jpeg";
+import persefonImg4 from "@assets/WhatsApp Image 2025-09-12 at 19.17.05 (3)_1757953904791.jpeg";
+import persefonImg5 from "@assets/WhatsApp Image 2025-09-12 at 19.17.05_1757953904791.jpeg";
+import persefonImg6 from "@assets/WhatsApp Image 2025-09-12 at 19.17.05 (1)_1757953921120.jpeg";
+import persefonImg7 from "@assets/WhatsApp Image 2025-09-12 at 19.17.05 (2)_1757953925486.jpeg";
+
 interface RoomFeature {
   icon: React.ComponentType<any>;
   label: string;
@@ -357,12 +366,15 @@ export function CamerePage() {
     atenaImg7, // Esterni - Vista dal balcone con edifici
   ];
 
-  // Placeholder images per Camera Persefone - sarà sostituita successivamente
-  const placeholderImages = [
-    "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=600&fit=crop&crop=center",
-    "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=600&fit=crop&crop=center",
-    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop&crop=center",
-    "https://images.unsplash.com/photo-1560448204-e1a3ecb4d097?w=800&h=600&fit=crop&crop=center",
+  // Immagini reali per Camera Persefone (nell'ordine fornito)
+  const persefonImages = [
+    persefonImg1, // Immagine 1
+    persefonImg2, // Immagine 2
+    persefonImg3, // Immagine 3
+    persefonImg4, // Immagine 4
+    persefonImg5, // Immagine 5
+    persefonImg6, // Immagine 6
+    persefonImg7, // Immagine 7
   ];
 
   const rooms: Room[] = [
@@ -400,7 +412,7 @@ export function CamerePage() {
       bedType: t('rooms.persefone.bedType'),
       bathroom: t('rooms.persefone.bathroom'),
       description: t('rooms.persefone.description'),
-      images: placeholderImages,
+      images: persefonImages,
       features: [
         { icon: Wifi, label: t('rooms.features.wifi') },
         { icon: BedDouble, label: t('rooms.features.doubleBed') },
