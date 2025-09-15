@@ -20,8 +20,8 @@ export function HeroSection() {
       
       {/* Content */}
       <div className="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
-        {/* Transparent blurred background for text */}
-        <div className="absolute inset-0 bg-black/30 backdrop-blur-sm rounded-3xl -z-10"></div>
+        {/* Transparent background for text - blur only on desktop */}
+        <div className="absolute inset-0 bg-black/30 md:backdrop-blur-sm rounded-3xl -z-10"></div>
         <div className="relative z-10 py-12 px-8">
         <motion.h1 
           className="text-4xl md:text-6xl font-bold mb-6 text-white"
