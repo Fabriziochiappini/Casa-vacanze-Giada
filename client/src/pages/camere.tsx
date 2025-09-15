@@ -346,15 +346,15 @@ export function CamerePage() {
     artemideImg6,
   ];
 
-  // Immagini reali per Camera Atena
+  // Immagini reali per Camera Atena (riordinate: letto, interni, esterni)
   const atenaImages = [
-    atenaImg1,
-    atenaImg2,
-    atenaImg3,
-    atenaImg4,
-    atenaImg5,
-    atenaImg6,
-    atenaImg7,
+    atenaImg1, // Letto - Camera da letto con copriletto rosso
+    atenaImg2, // Interni - Soggiorno/cucina con tavolo e TV
+    atenaImg3, // Interni - Bagno moderno con doccia
+    atenaImg4, // Interni - Ingresso con porta blindata
+    atenaImg5, // Esterni - Vista panoramica dal balcone verso il mare
+    atenaImg6, // Esterni - Vista dal balcone con paesaggio urbano
+    atenaImg7, // Esterni - Vista dal balcone con edifici
   ];
 
   // Placeholder images per Camera Persefone - sarà sostituita successivamente
