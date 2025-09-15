@@ -431,7 +431,7 @@ export function CamerePage() {
               <div className="flex gap-4 justify-center">
                 <motion.a
                   href="/"
-                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-600 to-jade-600 text-white font-semibold rounded-xl hover:from-ocean-700 hover:to-jade-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-700 to-jade-700 text-white font-semibold rounded-xl hover:from-ocean-800 hover:to-jade-800 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   data-testid="booking-cta-button"
