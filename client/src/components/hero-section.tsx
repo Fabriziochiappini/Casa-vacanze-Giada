@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
-import heroImage from "@assets/landscape_Arena_stretto_1757954108877.jpg";
+import heroImage from "@assets/reggio-lungomare_1757954215510.jpg";
 
 export function HeroSection() {
   const { t } = useLanguage();
