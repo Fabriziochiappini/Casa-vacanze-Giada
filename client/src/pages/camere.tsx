@@ -336,14 +336,14 @@ function RoomCard({ room }: { room: Room }) {
 export function CamerePage() {
   const { t } = useLanguage();
 
-  // Immagini reali per Camera Artemide
+  // Immagini reali per Camera Artemide (riordinate: letto, interni, esterni)
   const artemideImages = [
-    artemideImg1,
-    artemideImg2,
-    artemideImg3,
-    artemideImg4,
-    artemideImg5,
-    artemideImg6,
+    artemideImg1, // Letto - Camera da letto principale
+    artemideImg2, // Interni - Zona living/soggiorno
+    artemideImg3, // Interni - Altri ambienti interni
+    artemideImg4, // Interni - Dettagli degli interni
+    artemideImg5, // Esterni - Vista esterna/balcone
+    artemideImg6, // Esterni - Vista panoramica
   ];
 
   // Immagini reali per Camera Atena (riordinate: letto, interni, esterni)
