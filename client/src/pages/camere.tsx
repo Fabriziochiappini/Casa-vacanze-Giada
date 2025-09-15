@@ -13,6 +13,15 @@ import artemideImg4 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04 (4)_1757
 import artemideImg5 from "@assets/WhatsApp Image 2025-09-13 at 15.50.04_1757953215821.jpeg";
 import artemideImg6 from "@assets/IMG-20250825-WA0053_1757953241776.jpg";
 
+// Import delle immagini reali per Camera Atena
+import atenaImg1 from "@assets/IMG-20250825-WA0047_1757953333328.jpg";
+import atenaImg2 from "@assets/IMG-20250825-WA0044_1757953358249.jpg";
+import atenaImg3 from "@assets/IMG-20250825-WA0041_1757953385131.jpg";
+import atenaImg4 from "@assets/IMG-20250825-WA0053_1757953388330.jpg";
+import atenaImg5 from "@assets/IMG-20250825-WA0045_1757953394717.jpg";
+import atenaImg6 from "@assets/IMG-20250825-WA0051_1757953413047.jpg";
+import atenaImg7 from "@assets/IMG-20250825-WA0035_1757953417261.jpg";
+
 interface RoomFeature {
   icon: React.ComponentType<any>;
   label: string;
@@ -337,7 +346,18 @@ export function CamerePage() {
     artemideImg6,
   ];
 
-  // Placeholder images per le altre camere - saranno sostituite successivamente
+  // Immagini reali per Camera Atena
+  const atenaImages = [
+    atenaImg1,
+    atenaImg2,
+    atenaImg3,
+    atenaImg4,
+    atenaImg5,
+    atenaImg6,
+    atenaImg7,
+  ];
+
+  // Placeholder images per Camera Persefone - sarà sostituita successivamente
   const placeholderImages = [
     "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=600&fit=crop&crop=center",
     "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=600&fit=crop&crop=center",
@@ -366,7 +386,7 @@ export function CamerePage() {
       bedType: t('rooms.atena.bedType'),
       bathroom: t('rooms.atena.bathroom'),
       description: t('rooms.atena.description'),
-      images: placeholderImages,
+      images: atenaImages,
       features: [
         { icon: Wifi, label: t('rooms.features.wifi') },
         { icon: BedDouble, label: t('rooms.features.doubleBed') },
