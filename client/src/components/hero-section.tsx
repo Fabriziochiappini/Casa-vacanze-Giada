@@ -14,7 +14,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-ocean-500/20 to-ocean-800/40 z-10"></div>
       {/* Mobile Background - Porto di Reggio Calabria dall'alto */}
       <div 
-        className="absolute inset-0 bg-cover bg-center md:hidden"
+        className="absolute inset-0 bg-cover bg-center bg-fixed md:hidden"
         style={{
           backgroundImage: `url(${mobileHeroImage})`
         }}
