@@ -4,6 +4,7 @@ import { SEO } from "@/lib/seo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 import { useLanguage } from "@/contexts/language-context";
+import reggioLungomare from "@assets/reggio-lungomare_1757954291883.jpg";
 
 export default function ChiSiamo() {
   const { t } = useLanguage();
@@ -41,8 +42,8 @@ export default function ChiSiamo() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-ocean-500/20 to-jade-500/20 rounded-2xl blur-xl"></div>
                 <img 
-                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                  alt="Casa Vacanze Giada" 
+                  src={reggioLungomare} 
+                  alt="Lungomare di Reggio Calabria - Casa Vacanze Giada" 
                   className="relative rounded-2xl shadow-2xl w-full h-96 object-cover border border-white/20"
                 />
               </motion.div>
