@@ -219,6 +219,10 @@ const translations = {
     'rooms.lightbox.of': 'di',
     'rooms.lightbox.goToImage': 'Vai all\'immagine',
     
+    // Room Action Buttons
+    'rooms.actions.book': 'Prenota Ora',
+    'rooms.actions.whatsapp': 'Contatta WhatsApp',
+    
     // Common
     'common.loading': 'Caricamento...',
     'common.error': 'Errore',
@@ -458,6 +462,10 @@ const translations = {
     'rooms.lightbox.viewing': 'Viewing image',
     'rooms.lightbox.of': 'of',
     'rooms.lightbox.goToImage': 'Go to image',
+    
+    // Room Action Buttons
+    'rooms.actions.book': 'Book Now',
+    'rooms.actions.whatsapp': 'Contact WhatsApp',
     
     // Common
     'common.loading': 'Loading...',

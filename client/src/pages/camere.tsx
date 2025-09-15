@@ -427,16 +427,34 @@ export function CamerePage() {
               <p className="text-gray-600 mb-8 text-lg max-w-2xl mx-auto">
                 {t('rooms.cta.description')}
               </p>
-              <motion.a
-                href="/contatti"
-                className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-600 to-jade-600 text-white font-semibold rounded-xl hover:from-ocean-700 hover:to-jade-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                data-testid="contact-cta-button"
-              >
-                <MapPin size={20} className="mr-2" />
-                {t('rooms.cta.button')}
-              </motion.a>
+              <div className="flex gap-4 justify-center">
+                <motion.a
+                  href="/"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-ocean-600 to-jade-600 text-white font-semibold rounded-xl hover:from-ocean-700 hover:to-jade-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  data-testid="booking-cta-button"
+                >
+                  <CalendarDays size={20} className="mr-2" />
+                  {t('rooms.actions.book')}
+                </motion.a>
+                
+                <motion.button
+                  onClick={() => {
+                    const message = encodeURIComponent(t('whatsapp.message'));
+                    const phoneNumber = "393279824261";
+                    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                    window.open(whatsappUrl, '_blank');
+                  }}
+                  className="inline-flex items-center px-8 py-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  data-testid="whatsapp-cta-button"
+                >
+                  <SiWhatsapp size={20} className="mr-2" />
+                  {t('rooms.actions.whatsapp')}
+                </motion.button>
+              </div>
             </div>
           </motion.div>
         </div>
