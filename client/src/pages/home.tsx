@@ -89,8 +89,8 @@ export default function HomePage() {
 
       <Gallery />
       
-      {/* Modern Booking System */}
-      <ModernBookingSystem />
+      {/* Modern Booking System - Hidden for now */}
+      {/* <ModernBookingSystem /> */}
       
       <Reviews />
       <FAQ />
