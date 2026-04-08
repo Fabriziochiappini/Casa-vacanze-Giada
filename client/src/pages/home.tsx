@@ -7,7 +7,6 @@ import { Gallery } from "@/components/gallery";
 import { Reviews } from "@/components/reviews";
 import { FAQ } from "@/components/faq";
 
-import ModernBookingSystem from "@/components/modern-booking-system";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { DynamicBackground } from "@/components/dynamic-background";
 import { useLanguage } from "@/contexts/language-context";
